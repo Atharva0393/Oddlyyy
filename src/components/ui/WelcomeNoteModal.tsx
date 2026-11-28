@@ -256,15 +256,18 @@ export const WelcomeNoteModal: React.FC = () => {
     try {
       const hasDismissed = sessionStorage.getItem("oddlyyy_welcome_dismissed");
       if (!hasDismissed) {
-        // Appears smoothly within the first 1-2 seconds of opening
+        // Appears smoothly 3.5 seconds after opening
         const timer = setTimeout(() => {
           setIsOpen(true);
-        }, 500);
+        }, 3500);
         return () => clearTimeout(timer);
       }
     } catch {
-      // In case storage is unavailable, default to showing once
-      setIsOpen(true);
+      // In case storage is unavailable, default to showing once after 3.5 seconds
+      const timer = setTimeout(() => {
+        setIsOpen(true);
+      }, 3500);
+      return () => clearTimeout(timer);
     }
   }, [pathname]);
 
