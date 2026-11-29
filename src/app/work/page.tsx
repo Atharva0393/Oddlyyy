@@ -5,6 +5,7 @@ import {
   type ProjectCardData,
 } from "@/components/sections/work/EditorialProjectCard";
 import { CtaSection } from "@/components/sections/CtaSection";
+import { Reveal, ClipReveal } from "@/components/motion";
 import { cn } from "@/lib/utils";
 import { getAbsoluteUrl, siteConfig } from "@/lib/siteConfig";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -133,20 +134,24 @@ export default function WorkPage() {
                 ------------------------------------------------------------------- */}
             <aside className="w-full lg:w-[38%] xl:w-[35%] shrink-0 lg:sticky lg:top-28 xl:top-32 self-start lg:h-[530px] xl:h-[550px] flex flex-col justify-center space-y-6 lg:space-y-7">
               {/* Main Heading */}
-              <h1 className="font-primary font-bold text-4xl sm:text-5xl lg:text-5xl xl:text-6xl tracking-tight text-ink leading-[1.04]">
-                Work that does{" "}
-                <span className="font-recoleta italic text-terracotta font-normal block mt-1">
-                  the talking.
-                </span>
-              </h1>
+              <ClipReveal immediate delay={0.05}>
+                <h1 className="font-primary font-bold text-4xl sm:text-5xl lg:text-5xl xl:text-6xl tracking-tight text-ink leading-[1.04]">
+                  Work that does{" "}
+                  <span className="font-recoleta italic text-terracotta font-normal block mt-1">
+                    the talking.
+                  </span>
+                </h1>
+              </ClipReveal>
 
               {/* Supporting Editorial Paragraph */}
-              <p className="text-base sm:text-lg lg:text-[1.15rem] text-ink/75 leading-relaxed font-primary font-normal max-w-md pt-1">
-                No two briefs are alike, and that&apos;s exactly how we like it. Here&apos;s a look at the ideas we&apos;ve shaped, the problems we&apos;ve solved, and the digital experiences we&apos;ve brought to life.
-              </p>
+              <Reveal immediate delay={0.14} y={14}>
+                <p className="text-base sm:text-lg lg:text-[1.15rem] text-ink/75 leading-relaxed font-primary font-normal max-w-md pt-1">
+                  No two briefs are alike, and that&apos;s exactly how we like it. Here&apos;s a look at the ideas we&apos;ve shaped, the problems we&apos;ve solved, and the digital experiences we&apos;ve brought to life.
+                </p>
+              </Reveal>
 
               {/* Decorative Handwritten Annotation with Arrow */}
-              <div className="pt-2 sm:pt-4 flex items-center gap-3 text-terracotta select-none">
+              <Reveal immediate delay={0.22} y={10} className="pt-2 sm:pt-4 flex items-center gap-3 text-terracotta select-none">
                 <svg
                   width="42"
                   height="30"
@@ -165,7 +170,7 @@ export default function WorkPage() {
                 <span className="font-caveat text-xl sm:text-2xl font-medium tracking-wide">
                   scroll to reveal projects
                 </span>
-              </div>
+              </Reveal>
             </aside>
 
             {/* -------------------------------------------------------------------

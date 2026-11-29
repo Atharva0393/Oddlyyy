@@ -16,6 +16,7 @@ import {
   HandAnnotation,
   YellowNote,
 } from "@/components/ui/notebook";
+import { Reveal, ClipReveal, Magnetic } from "@/components/motion";
 import { projectsData } from "@/content/projects";
 
 const serviceOptions = [
@@ -373,23 +374,25 @@ function ContactFormInner() {
 
             {/* Submit Button */}
             <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex items-center gap-2 px-8 py-4 bg-[#222126] text-[#F7F6F0] font-bold text-sm sm:text-base uppercase tracking-wider rounded-md border border-[#222126] shadow-[4px_4px_0px_#FFD84D] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#FFD84D]" />
-                    <span>SENDING NOTE...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>SEND IT OUR WAY</span>
-                    <ArrowRight className="w-4 h-4 text-[#FFD84D]" />
-                  </>
-                )}
-              </button>
+              <Magnetic strength={0.16}>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#222126] text-[#F7F6F0] font-bold text-sm sm:text-base uppercase tracking-wider rounded-md border border-[#222126] shadow-[4px_4px_0px_#FFD84D] hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#FFD84D] active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin text-[#FFD84D]" />
+                      <span>SENDING NOTE...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>SEND IT OUR WAY</span>
+                      <ArrowRight className="w-4 h-4 text-[#FFD84D]" />
+                    </>
+                  )}
+                </button>
+              </Magnetic>
 
               <HandAnnotation arrow="left" color="text-terracotta" rotate={-2}>
                 we read every note ✦
@@ -408,30 +411,34 @@ export const NotebookContactView: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Header Section */}
         <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16 space-y-4">
-          <h1 className="font-primary font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#222126] uppercase leading-[0.9] tracking-tight">
-            GOT SOMETHING <br />
-            <span className="font-recoleta italic font-normal text-terracotta lowercase">
-              good in mind?
-            </span>
-          </h1>
+          <ClipReveal immediate delay={0.05}>
+            <h1 className="font-primary font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#222126] uppercase leading-[0.9] tracking-tight">
+              GOT SOMETHING <br />
+              <span className="font-recoleta italic font-normal text-terracotta lowercase">
+                good in mind?
+              </span>
+            </h1>
+          </ClipReveal>
 
-          <p className="font-primary text-lg sm:text-xl text-[#222126]/80 max-w-xl mx-auto leading-relaxed">
-            Tell us what you&apos;re thinking. Big idea, small idea, half-formed
-            idea. We&apos;re listening.
-          </p>
+          <Reveal immediate delay={0.14} y={12}>
+            <p className="font-primary text-lg sm:text-xl text-[#222126]/80 max-w-xl mx-auto leading-relaxed">
+              Tell us what you&apos;re thinking. Big idea, small idea, half-formed
+              idea. We&apos;re listening.
+            </p>
+          </Reveal>
         </div>
 
         {/* 2-Column Grid: Form + Studio Scrapbook Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: The Interactive Form */}
-          <div className="lg:col-span-7">
+          <Reveal immediate delay={0.18} y={16} className="lg:col-span-7">
             <Suspense fallback={<div className="p-8 text-center font-mono">Loading form...</div>}>
               <ContactFormInner />
             </Suspense>
-          </div>
+          </Reveal>
 
           {/* Right Column: Studio Contact Plate & Sticky Notes */}
-          <div className="lg:col-span-5 space-y-8">
+          <Reveal immediate delay={0.24} y={16} className="lg:col-span-5 space-y-8">
             {/* Direct Email Card */}
             <div className="relative bg-[#FAF7F2] border border-[#222126] rounded-xl p-6 sm:p-7 shadow-[4px_4px_0px_#222126] rotate-1">
               <WashiTape color="mint" className="absolute -top-3 right-8" angle={3} />
@@ -464,7 +471,7 @@ export const NotebookContactView: React.FC = () => {
                 <p>✦ Capacity: Selected client partnerships</p>
               </div>
             </YellowNote>
-          </div>
+          </Reveal>
         </div>
       </div>
     </div>

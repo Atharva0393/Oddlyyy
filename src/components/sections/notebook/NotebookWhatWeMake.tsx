@@ -7,6 +7,7 @@ import {
   WashiTape,
   HandAnnotation,
 } from "@/components/ui/notebook";
+import { Reveal, ClipReveal, StaggerGroup, StaggerItem } from "@/components/motion";
 
 export const NotebookWhatWeMake: React.FC = () => {
   return (
@@ -14,21 +15,23 @@ export const NotebookWhatWeMake: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <h2 className="font-primary font-black text-5xl sm:text-6xl md:text-7xl text-[#222126] tracking-tight uppercase leading-[0.9]">
-            WHAT WE MAKE.
-          </h2>
+          <ClipReveal>
+            <h2 className="font-primary font-black text-5xl sm:text-6xl md:text-7xl text-[#222126] tracking-tight uppercase leading-[0.9]">
+              WHAT WE MAKE.
+            </h2>
+          </ClipReveal>
 
-          <div className="flex items-center gap-3">
+          <Reveal delay={0.12} y={14} className="flex items-center gap-3">
             <HandAnnotation arrow="down-left" color="text-terracotta" className="font-recoleta italic">
               crafted with taste &amp; rigor
             </HandAnnotation>
-          </div>
+          </Reveal>
         </div>
 
         {/* Scrapbook Board: 3 Distinct Pieces */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-6 lg:gap-8 items-stretch">
+        <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-6 lg:gap-8 items-stretch">
           {/* Card 1: Web & Digital Products */}
-          <div className="relative bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#222126] flex flex-col justify-between transition-transform hover:-translate-y-1 duration-200">
+          <StaggerItem className="relative bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#222126] flex flex-col justify-between transition-all hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#222126] duration-200">
             <WashiTape
               color="mint"
               className="absolute -top-3 left-6"
@@ -66,10 +69,10 @@ export const NotebookWhatWeMake: React.FC = () => {
               <span>Explore Digital &amp; Dev</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-          </div>
+          </StaggerItem>
 
           {/* Card 2: Brand Identity Systems */}
-          <div className="relative bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#FFD84D] flex flex-col justify-between transition-transform hover:-translate-y-1 duration-200">
+          <StaggerItem className="relative bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#FFD84D] flex flex-col justify-between transition-all hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#FFD84D] duration-200">
             <WashiTape
               color="yellow"
               className="absolute -top-3 left-1/2 -translate-x-1/2"
@@ -107,10 +110,10 @@ export const NotebookWhatWeMake: React.FC = () => {
               <span>Explore Branding</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-          </div>
+          </StaggerItem>
 
           {/* Card 3: AI & Automation */}
-          <div className="relative bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#222126] flex flex-col justify-between transition-transform hover:-translate-y-1 duration-200">
+          <StaggerItem className="relative bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#222126] flex flex-col justify-between transition-all hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#222126] duration-200">
             <WashiTape
               color="pink"
               className="absolute -top-3 right-6"
@@ -148,15 +151,15 @@ export const NotebookWhatWeMake: React.FC = () => {
               <span>Explore AI &amp; Automation</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGroup>
 
         {/* Bottom studio promise note */}
-        <div className="mt-12 sm:mt-16 w-full max-w-5xl mx-auto">
+        <Reveal delay={0.18} y={16} className="mt-12 sm:mt-16 w-full max-w-5xl mx-auto">
           <div className="rounded-2xl sm:rounded-[22px] bg-[#F7F5EE] border border-[#222126]/10 p-2.5 sm:p-3.5">
             <Link
               href="/services"
-              className="group flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 w-full bg-[#FFD84D] hover:bg-[#FFD13B] border border-[#222126] px-5 sm:px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200"
+              className="group flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 w-full bg-[#FFD84D] hover:bg-[#FFD13B] border border-[#222126] px-5 sm:px-8 py-3.5 sm:py-4 rounded-full transition-all duration-200 hover:-translate-y-0.5"
             >
               <div className="flex items-center gap-2">
                 <span className="font-recoleta italic text-base sm:text-lg md:text-xl text-[#222126] font-normal tracking-tight">
@@ -175,7 +178,7 @@ export const NotebookWhatWeMake: React.FC = () => {
               </div>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

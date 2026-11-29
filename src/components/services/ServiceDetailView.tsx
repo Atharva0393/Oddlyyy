@@ -48,6 +48,7 @@ import { ServiceDetailConfig } from "@/content/service-details";
 import { ProjectItem } from "@/types";
 import { cn } from "@/lib/utils";
 import { NoticeBoardPin, PinColor, WashiTape } from "@/components/ui/notebook";
+import { Reveal, ClipReveal, Magnetic } from "@/components/motion";
 
 // Dynamic Icon Helper
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -157,40 +158,48 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
             {/* Left Column: Compact Information Hierarchy */}
             <div className="lg:col-span-7 space-y-5">
               {/* Prominent Service Title */}
-              <h1 className="font-primary font-bold text-3xl sm:text-5xl md:text-6xl text-ink tracking-tight leading-[1.08]">
-                {service.name}
-              </h1>
+              <ClipReveal immediate delay={0.05}>
+                <h1 className="font-primary font-bold text-3xl sm:text-5xl md:text-6xl text-ink tracking-tight leading-[1.08]">
+                  {service.name}
+                </h1>
+              </ClipReveal>
 
               {/* Editorial Tagline */}
-              <p className="font-recoleta italic text-xl sm:text-2xl md:text-3xl text-terracotta leading-snug">
-                {service.tagline}
-              </p>
+              <Reveal immediate delay={0.14} y={12}>
+                <p className="font-recoleta italic text-xl sm:text-2xl md:text-3xl text-terracotta leading-snug">
+                  {service.tagline}
+                </p>
+              </Reveal>
 
               {/* Concise Supporting Description */}
-              <p className="text-sm sm:text-base md:text-lg text-ink/75 leading-relaxed font-primary max-w-xl">
-                {service.introDescription}
-              </p>
+              <Reveal immediate delay={0.2} y={12}>
+                <p className="text-sm sm:text-base md:text-lg text-ink/75 leading-relaxed font-primary max-w-xl">
+                  {service.introDescription}
+                </p>
+              </Reveal>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-3">
-                <Link
-                  href={`/contact?service=${service.slug}`}
-                  className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#FAF3EE] border-2 border-ink text-ink font-primary font-bold text-sm sm:text-base shadow-ink-offset hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
-                >
-                  <span>{service.primaryCtaLabel}</span>
-                </Link>
-              </div>
+              <Reveal immediate delay={0.26} y={12} className="flex flex-wrap items-center gap-3.5 pt-3">
+                <Magnetic strength={0.16}>
+                  <Link
+                    href={`/contact?service=${service.slug}`}
+                    className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#FAF3EE] border-2 border-ink text-ink font-primary font-bold text-sm sm:text-base shadow-ink-offset hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+                  >
+                    <span>{service.primaryCtaLabel}</span>
+                  </Link>
+                </Magnetic>
+              </Reveal>
             </div>
 
             {/* Right Column: Tactile Service Card Showcase */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end pt-4 lg:pt-0">
+            <Reveal immediate delay={0.16} y={16} className="lg:col-span-5 flex justify-center lg:justify-end pt-4 lg:pt-0">
               <ServiceTactileCard
                 slug={service.slug}
                 index={service.index}
                 title={service.name}
                 description={service.tagline}
               />
-            </div>
+            </Reveal>
           </div>
         </SectionContainer>
       </section>

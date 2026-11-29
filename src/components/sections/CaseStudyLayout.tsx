@@ -27,6 +27,7 @@ import {
   HandwrittenNote,
 } from "@/components/ui";
 import { CtaSection } from "./CtaSection";
+import { Reveal, ClipReveal, ImageReveal } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 export interface CaseStudyLayoutProps {
@@ -285,17 +286,21 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
           </div>
 
           {/* Project Title */}
-          <h1 className="font-primary font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-ink leading-[1.05]">
-            {project.projectName}
-          </h1>
+          <ClipReveal immediate delay={0.05}>
+            <h1 className="font-primary font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-ink leading-[1.05]">
+              {project.projectName}
+            </h1>
+          </ClipReveal>
 
           {/* Project Summary / Pitch */}
-          <p className="text-lg sm:text-xl md:text-2xl text-ink/80 leading-relaxed max-w-3xl font-primary">
-            {project.description}
-          </p>
+          <Reveal immediate delay={0.14} y={12}>
+            <p className="text-lg sm:text-xl md:text-2xl text-ink/80 leading-relaxed max-w-3xl font-primary">
+              {project.description}
+            </p>
+          </Reveal>
 
           {/* Project Tag Pills */}
-          <div className="flex flex-wrap gap-2 pt-2">
+          <Reveal immediate delay={0.2} y={10} className="flex flex-wrap gap-2 pt-2">
             {project.technologiesUsed?.map((tech, index) => (
               <Tag
                 key={tech}
@@ -305,13 +310,15 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
                 {tech}
               </Tag>
             ))}
-          </div>
+          </Reveal>
         </div>
       </SectionContainer>
 
       {/* Section 1 Visual Showcase (Large Immersive Frame) */}
       <SectionContainer paddingY="sm">
-        <ProjectHeroGraphic project={project} />
+        <ImageReveal delay={0.12}>
+          <ProjectHeroGraphic project={project} />
+        </ImageReveal>
       </SectionContainer>
 
       {/* ---------------------------------------------------- */}
@@ -399,34 +406,36 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
       {/* SECTION 04: THE CHALLENGE                            */}
       {/* ---------------------------------------------------- */}
       <SectionContainer paddingY="lg" className="border-t border-ink/10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-          <div className="lg:col-span-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-terracotta font-bold">
-              01 / The Challenge
-            </span>
-            <h2 className="font-primary font-bold text-3xl sm:text-4xl text-ink tracking-tight mt-2">
-              Breaking the predictable pattern.
-            </h2>
-          </div>
+        <Reveal y={18}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+            <div className="lg:col-span-4">
+              <span className="text-xs font-mono uppercase tracking-widest text-terracotta font-bold">
+                01 / The Challenge
+              </span>
+              <h2 className="font-primary font-bold text-3xl sm:text-4xl text-ink tracking-tight mt-2">
+                Breaking the predictable pattern.
+              </h2>
+            </div>
 
-          <div className="lg:col-span-8 space-y-6">
-            <p className="text-lg sm:text-xl text-ink/85 leading-relaxed font-primary">
-              {project.challenge}
-            </p>
-
-            {/* Pull Quote Callout Box */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-lavender/40 border border-ink/15 relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-2 h-full bg-terracotta" />
-              <p className="font-recoleta italic font-normal text-xl sm:text-2xl text-ink leading-snug">
-                &ldquo;Digital products should reward curiosity and make complex interactions feel completely natural. We build from that conviction.&rdquo;
+            <div className="lg:col-span-8 space-y-6">
+              <p className="text-lg sm:text-xl text-ink/85 leading-relaxed font-primary">
+                {project.challenge}
               </p>
-              <div className="flex items-center gap-2 mt-4 text-xs font-mono text-ink/60">
-                <span className="font-bold text-terracotta">&bull;</span>
-                <span>Oddlyyy Engineering Philosophy</span>
+
+              {/* Pull Quote Callout Box */}
+              <div className="p-6 sm:p-8 rounded-2xl bg-lavender/40 border border-ink/15 relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-2 h-full bg-terracotta" />
+                <p className="font-recoleta italic font-normal text-xl sm:text-2xl text-ink leading-snug">
+                  &ldquo;Digital products should reward curiosity and make complex interactions feel completely natural. We build from that conviction.&rdquo;
+                </p>
+                <div className="flex items-center gap-2 mt-4 text-xs font-mono text-ink/60">
+                  <span className="font-bold text-terracotta">&bull;</span>
+                  <span>Oddlyyy Engineering Philosophy</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </SectionContainer>
 
       {/* ---------------------------------------------------- */}

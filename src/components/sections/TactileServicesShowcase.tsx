@@ -2,11 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BinderClip } from "@/components/ui/notebook/BinderClip";
 import { WashiTape } from "@/components/ui/notebook/WashiTape";
+import { Reveal, ClipReveal, StaggerGroup, StaggerItem, MOTION_EASINGS } from "@/components/motion";
 
 // --- Torn Perforated Paper Top Edge Component ---
 const PerforatedTopEdge: React.FC<{
@@ -522,36 +523,49 @@ export const TactileServicesShowcase: React.FC = () => {
           {/* LEFT COLUMN: Editorial Headline & Overview */}
           <div className="lg:col-span-4 flex flex-col justify-between pt-2 lg:sticky lg:top-28">
             <div>
-              <h1 className="font-primary font-bold text-5xl sm:text-6xl lg:text-[72px] leading-[0.95] tracking-tight text-ink">
-                Six<br />
-                ways to<br />
-                build<br />
-                what&apos;s<br />
-                <span className="relative inline-block font-recoleta italic text-terracotta text-6xl sm:text-7xl lg:text-[86px] font-normal -mt-1 pb-1">
-                  next.
-                  {/* Hand-drawn sketch underline scribble */}
-                  <svg
-                    className="absolute -bottom-2 left-0 w-full h-4 text-terracotta overflow-visible"
-                    viewBox="0 0 160 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 14 Q 45 4, 80 14 T 156 12" />
-                    <path d="M12 17 Q 50 8, 90 16 T 148 15" opacity="0.6" />
-                  </svg>
-                </span>
-              </h1>
+              <ClipReveal immediate delay={0.05}>
+                <h1 className="font-primary font-bold text-5xl sm:text-6xl lg:text-[72px] leading-[0.95] tracking-tight text-ink">
+                  Six<br />
+                  ways to<br />
+                  build<br />
+                  what&apos;s<br />
+                  <span className="relative inline-block font-recoleta italic text-terracotta text-6xl sm:text-7xl lg:text-[86px] font-normal -mt-1 pb-1">
+                    next.
+                    {/* Hand-drawn sketch underline scribble */}
+                    <svg
+                      className="absolute -bottom-2 left-0 w-full h-4 text-terracotta overflow-visible"
+                      viewBox="0 0 160 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                    >
+                      <motion.path
+                        d="M4 14 Q 45 4, 80 14 T 156 12"
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 1 }}
+                        transition={{ duration: 0.65, delay: 0.35, ease: MOTION_EASINGS.editorial }}
+                      />
+                      <motion.path
+                        d="M12 17 Q 50 8, 90 16 T 148 15"
+                        opacity="0.6"
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 0.6 }}
+                        transition={{ duration: 0.55, delay: 0.5, ease: MOTION_EASINGS.editorial }}
+                      />
+                    </svg>
+                  </span>
+                </h1>
+              </ClipReveal>
 
               {/* Supporting Statement with vertical terracotta bar */}
-              <div className="mt-8 flex items-start gap-3.5 max-w-sm">
+              <Reveal immediate delay={0.18} y={14} className="mt-8 flex items-start gap-3.5 max-w-sm">
                 <div className="w-[3px] self-stretch bg-terracotta rounded-full shrink-0" />
                 <p className="font-primary text-sm sm:text-base text-ink/75 leading-relaxed font-normal">
                   Design, technology and strategy working together to turn ideas into real impact.
                 </p>
-              </div>
+              </Reveal>
 
               {/* Hand-drawn curved sketch arrow */}
               <div className="mt-6 ml-8 text-terracotta hidden sm:block">
@@ -574,15 +588,15 @@ export const TactileServicesShowcase: React.FC = () => {
 
           {/* RIGHT COLUMN: 3x2 Grid of Tactile Paper Service Compositions */}
           <div className="lg:col-span-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-7 lg:gap-8 pt-4">
+            <StaggerGroup staggerDelay={0.07} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-7 lg:gap-8 pt-4">
               {SERVICES_CONFIG.map((service) => {
                 return (
-                  <Link
-                    key={service.href}
-                    href={service.href}
-                    aria-label={`Explore ${service.title}`}
-                    className="block group h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded"
-                  >
+                  <StaggerItem key={service.href} className="h-full">
+                    <Link
+                      href={service.href}
+                      aria-label={`Explore ${service.title}`}
+                      className="block group h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded"
+                    >
                     {/* Outer Card Wrapper with negative space for top clip */}
                     <motion.div
                       whileHover="hover"
@@ -701,9 +715,10 @@ export const TactileServicesShowcase: React.FC = () => {
                       </motion.div>
                     </motion.div>
                   </Link>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </StaggerGroup>
           </div>
         </div>
       </div>

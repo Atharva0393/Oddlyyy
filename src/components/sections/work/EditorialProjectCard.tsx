@@ -137,6 +137,11 @@ export const EditorialProjectCard: React.FC<EditorialProjectCardProps> = ({
           tabIndex={-1}
           aria-hidden="true"
         >
+          {/* Desktop Contextual Hover Pill */}
+          <div className="hidden md:flex items-center gap-1.5 absolute bottom-3.5 right-3.5 z-30 px-3 py-1.5 rounded-full bg-[#222126] text-[#F7F6F0] border border-[#222126] shadow-[2px_2px_0px_#FFD84D] font-mono text-[11px] font-bold uppercase tracking-wider opacity-0 translate-y-2 group-hover/img:opacity-100 group-hover/img:translate-y-0 transition-all duration-200 pointer-events-none">
+            <span>View Case Study</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#FFD84D]" />
+          </div>
           {isChess ? (
             /* Bespoke The Chess Project Digital Platform Experience */
             <div className="relative w-full h-full bg-[#FFFFFF] p-4 sm:p-5 md:p-6 lg:p-7 flex flex-col justify-between text-[#111113] select-none transition-transform duration-500 ease-out group-hover/img:scale-[1.015]">
