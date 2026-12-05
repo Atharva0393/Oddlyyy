@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import ShinyButton from "@/components/ui/shiny-button";
 import { ArrowLeft, ArrowUpRight, Check, ChevronDown } from "lucide-react";
@@ -18,8 +17,8 @@ import {
   TiltedPaper,
   Magnetic,
 } from "@/components/motion";
-import { ServiceInteractiveModule } from "./ServiceInteractiveModule";
 import { InnerClosingCta } from "./InnerClosingCta";
+import HowItWorks from "@/components/ui/how-it-works";
 
 export interface RedesignServiceDetailProps {
   service: ServiceDetailConfig;
@@ -102,7 +101,6 @@ const SLUG_THEMES: Record<string, DisciplineTheme> = {
  */
 export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
   service,
-  relatedProjects,
 }) => {
   const prefersReduced = !!useReducedMotion();
   const pageRef = useRef<HTMLDivElement>(null);
@@ -196,101 +194,47 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
                 <span>All Services</span>
               </Link>
 
-              <div className="flex flex-wrap items-center gap-2">
-                {theme.experimentalCards && (
-                  <span className="rounded-full border border-[#5F0032] bg-[#EAA2E5] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#240012] -rotate-2">
-                    EXPERIMENTAL SANDBOX
-                  </span>
-                )}
-                <span
-                  className={`rounded-full px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] ${theme.badgeBg}`}
-                >
-                  {service.index} / 07 · {service.badge}
+              {theme.experimentalCards && (
+                <span className="rounded-full border border-[#5F0032] bg-[#EAA2E5] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#240012] -rotate-2">
+                  EXPERIMENTAL SANDBOX
                 </span>
+              )}
+            </div>
+
+            <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <h1 className="font-display text-[clamp(2.75rem,5.5vw,5rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#5F0032]">
+                  <SplitText text={service.name} immediate stagger={0.04} />
+                </h1>
+                <p
+                  style={{ color: theme.accentHex }}
+                  className="mt-4 font-serif text-xl italic sm:text-2xl"
+                >
+                  {service.tagline}
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 lg:flex lg:justify-end">
+                <Magnetic strength={0.18}>
+                  <Link
+                    href={`/contact?service=${service.slug}`}
+                    className="inline-flex items-center gap-2.5 rounded-full bg-[#5F0032] px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#E8F9A2] shadow-[4px_4px_0px_#240012] transition-transform hover:-translate-y-0.5"
+                  >
+                    <span>
+                      {service.primaryCtaLabel.replace("↗", "").trim()}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-[#E8F9A2]" />
+                  </Link>
+                </Magnetic>
               </div>
             </div>
 
-            {theme.heroInteractive ? (
-              <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-                <div className="lg:col-span-6">
-                  <h1 className="font-display text-[clamp(2.75rem,5.5vw,4.75rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#5F0032]">
-                    <SplitText text={service.name} immediate stagger={0.04} />
-                  </h1>
-                  <p
-                    style={{ color: theme.accentHex }}
-                    className="mt-4 font-serif text-xl italic sm:text-2xl"
-                  >
-                    {service.tagline}
-                  </p>
-                  <p className="mt-5 text-[17px] leading-[1.6] text-[#240012]/90 sm:text-[18px]">
-                    {service.introDescription}
-                  </p>
-                  <div className="mt-7">
-                    <Magnetic strength={0.18}>
-                      <ShinyButton href={`/contact?service=${service.slug}`} variant="blue" size="md">
-                        <span>
-                          {service.primaryCtaLabel.replace("↗", "").trim()}
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 text-[#E8F9A2]" />
-                      </ShinyButton>
-                    </Magnetic>
-                  </div>
-                </div>
-                <div className="lg:col-span-6">
-                  <ServiceInteractiveModule
-                    slug={service.slug}
-                    serviceName={service.name}
-                  />
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-                  <div className="lg:col-span-8">
-                    <h1 className="font-display text-[clamp(2.75rem,5.5vw,5rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#5F0032]">
-                      <SplitText text={service.name} immediate stagger={0.04} />
-                    </h1>
-                    <p
-                      style={{ color: theme.accentHex }}
-                      className="mt-4 font-serif text-xl italic sm:text-2xl"
-                    >
-                      {service.tagline}
-                    </p>
-                  </div>
-
-                  <div className="lg:col-span-4 lg:flex lg:justify-end">
-                    <Magnetic strength={0.18}>
-                      <Link
-                        href={`/contact?service=${service.slug}`}
-                        className="inline-flex items-center gap-2.5 rounded-full bg-[#5F0032] px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#E8F9A2] shadow-[4px_4px_0px_#240012] transition-transform hover:-translate-y-0.5"
-                      >
-                        <span>
-                          {service.primaryCtaLabel.replace("↗", "").trim()}
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 text-[#E8F9A2]" />
-                      </Link>
-                    </Magnetic>
-                  </div>
-                </div>
-
-                <p className="mt-6 max-w-3xl text-[17px] leading-[1.6] text-[#240012]/90 sm:text-[19px]">
-                  {service.introDescription}
-                </p>
-              </>
-            )}
+            <p className="mt-6 max-w-3xl text-[17px] leading-[1.6] text-[#240012]/90 sm:text-[19px]">
+              {service.introDescription}
+            </p>
           </div>
         </div>
       </section>
-
-      {/* 2. FULL-WIDTH INTERACTIVE STAGE (for disciplines where interactive module sits below hero) */}
-      {!theme.heroInteractive && (
-        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-          <ServiceInteractiveModule
-            slug={service.slug}
-            serviceName={service.name}
-          />
-        </section>
-      )}
 
       {/* 3. PROBLEMS WE SOLVE (MERINO EDITORIAL CONTRAST BAND) */}
       {problemsSolved.length > 0 && (
@@ -380,101 +324,13 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
           )}
         </div>
 
-        <div
-          data-process-list
-          className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"
-        >
-          {service.process.map((step) => (
-            <div
-              key={step.step}
-              data-process-step
-              className="flex flex-col justify-between rounded-[22px] border border-[#EAA2E5]/25 bg-[#5F0032] p-6 text-[#EFEFEF]"
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-2xl font-black text-[#E8F9A2]">
-                    {step.step}
-                  </span>
-                  {step.tag && (
-                    <span className="rounded-full bg-[#3D0020] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[#EAA2E5]">
-                      {step.tag}
-                    </span>
-                  )}
-                </div>
-                <h3 className="mt-4 font-sans text-xl font-bold text-[#EFEFEF]">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#EFEFEF]/85">
-                  {step.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <HowItWorks
+          features={service.process.map((step) => ({
+            title: step.title,
+            description: step.description,
+          }))}
+        />
       </section>
-
-      {/* 6. RELEVANT CASE STUDIES */}
-      {relatedProjects.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#5F0032] sm:text-4xl">
-                Built in this{" "}
-                <span className="font-serif italic font-normal text-[#240012]">
-                  discipline.
-                </span>
-              </h2>
-            </div>
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#5F0032] hover:underline"
-            >
-              <span>All case studies</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {relatedProjects.map((project) => (
-              <TiltedPaper key={project.slug} maxTilt={4}>
-                <Link
-                  href={`/work/${project.slug}`}
-                  className="group flex flex-col overflow-hidden rounded-[24px] border border-[#5F0032]/15 bg-[#EFEFEF] p-5 text-[#240012] transition-colors hover:border-[#5F0032]/50"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#240012]/10">
-                    <Image
-                      src={
-                        project.images.cover ||
-                        "/images/projects/the-chess-project-cover.png"
-                      }
-                      alt={project.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="mt-5 flex items-end justify-between gap-4">
-                    <div>
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#5F0032]">
-                        {project.projectCategory}
-                      </span>
-                      <h3 className="mt-1 font-sans text-2xl font-black text-[#240012]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm text-[#240012]/75">
-                        {project.summary}
-                      </p>
-                    </div>
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#5F0032]/25 text-[#5F0032] group-hover:border-[#5F0032] group-hover:bg-[#5F0032] group-hover:text-[#E8F9A2]">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                </Link>
-              </TiltedPaper>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* 7. FAQ ACCORDION */}
       {service.faqs && service.faqs.length > 0 && (

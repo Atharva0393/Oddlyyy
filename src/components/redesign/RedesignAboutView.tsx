@@ -14,6 +14,7 @@ import {
   TiltedPaper,
 } from "@/components/motion";
 import { InnerClosingCta } from "./InnerClosingCta";
+import HowItWorks from "@/components/ui/how-it-works";
 
 const PHILOSOPHY_PILLARS = [
   {
@@ -278,24 +279,12 @@ export const RedesignAboutView: React.FC = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {HOW_WE_WORK.map((item) => (
-            <div
-              key={item.step}
-              className="rounded-[22px] border border-[#5F0032]/15 bg-[#EFEFEF] p-6 text-[#240012]"
-            >
-              <span className="font-mono text-2xl font-black text-[#5F0032]">
-                {item.step}
-              </span>
-              <h3 className="mt-4 font-sans text-xl font-bold text-[#240012]">
-                {item.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#240012]/80">
-                {item.desc}
-              </p>
-            </div>
-          ))}
-        </div>
+        <HowItWorks
+          features={HOW_WE_WORK.map((item) => ({
+            title: item.title,
+            description: item.desc,
+          }))}
+        />
       </section>
 
       {/* 6. OUR PEOPLE (FACTUAL REMOTE-FIRST MAKERS) */}

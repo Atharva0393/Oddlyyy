@@ -233,19 +233,6 @@ export const RedesignHero: React.FC = () => {
 
         {/* CENTER HEADLINE COMPOSITION */}
         <div className="relative z-20 my-auto py-4 md:py-2 md:text-center">
-          {/* Restrained Floating Service Labels (Desktop) */}
-          <div className="hidden lg:flex items-center justify-center gap-3 mb-5">
-            {["WEB & DIGITAL", "AI & AUTOMATION", "BRAND SYSTEMS"].map((tag) => (
-              <span
-                key={tag}
-                data-silk-anchor
-                className="rounded-full border border-[#5F0032]/25 bg-[#EFEFEF]/85 px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#5F0032] backdrop-blur-sm"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
           <h1 className="font-display uppercase tracking-[-0.02em] leading-[0.92] text-[#5F0032] select-none">
             <span className="flex flex-col md:flex-row md:items-center md:justify-center gap-2 md:gap-5 text-[clamp(2.85rem,11vw,5.25rem)] md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem]">
               <SplitText text="WE MAKE" immediate stagger={0.05} />
