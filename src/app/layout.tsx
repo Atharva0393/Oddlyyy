@@ -136,7 +136,7 @@ export default function RootLayout({
       <head>
         <JsonLd data={[orgSchema, webSiteSchema]} />
       </head>
-      <body className="bg-[#F7D7B0] text-[#2B1810] font-primary antialiased selection:bg-[#D53F2D] selection:text-[#FFF6EC] min-h-screen flex flex-col justify-between overflow-x-clip">
+      <body className="bg-[#FFF4E8] text-[#2B1810] font-primary antialiased selection:bg-[#D53F2D] selection:text-[#FFF6EC] min-h-screen flex flex-col justify-between overflow-x-clip">
         <SilkMeshSiteBackground />
         <SmoothScroll />
         <Header />

@@ -58,7 +58,7 @@ export const Header: React.FC = () => {
           isHome
             ? isFloatingHome
               ? "py-3 bg-transparent pointer-events-none"
-              : "bg-[#F7D7B0]/85 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#771D14]/12"
+              : "bg-[#FFF4E8]/85 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#771D14]/12"
             : cn(
                 "border-b border-[#771D14]/14 bg-[#FFF6EC]/92 backdrop-blur-md",
                 isScrolled ? "shadow-sm py-2" : "py-2.5 sm:py-3"

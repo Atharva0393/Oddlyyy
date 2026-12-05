@@ -150,7 +150,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
           args={[1.72, 0.095, isMobile ? 16 : 28, isMobile ? 48 : 96]}
         />
         <meshPhysicalMaterial
-          color="#F7D7B0"
+          color="#FFF4E8"
           roughness={0.12}
           metalness={0.2}
           clearcoat={1}

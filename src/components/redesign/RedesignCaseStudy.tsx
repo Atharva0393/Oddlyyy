@@ -43,7 +43,7 @@ const CASE_ART_DIRECTION: Record<string, CaseStudyArtDirection> = {
   },
   "meraki-designs": {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(247,215,176,0.65)_0%,#FFFFFF_62%,#F4B99D_100%)]",
+      "bg-[radial-gradient(circle_at_50%_18%,rgba(255,244,232,0.65)_0%,#FFFFFF_62%,#F4B99D_100%)]",
     accentText: "text-[#D53F2D]",
     pillBg: "bg-[#2B1810] text-[#FFF6EC]",
     surfaceCard: "border-[#2B1810]/12 bg-[#FFF6EC] text-[#2B1810]",
@@ -51,7 +51,7 @@ const CASE_ART_DIRECTION: Record<string, CaseStudyArtDirection> = {
   },
   "chicago-yachts": {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(244,185,157,0.4)_0%,#FFFFFF_60%,#F7D7B0_100%)]",
+      "bg-[radial-gradient(circle_at_50%_18%,rgba(244,185,157,0.4)_0%,#FFFFFF_60%,#FFF4E8_100%)]",
     accentText: "text-[#D53F2D]",
     pillBg: "bg-[#D53F2D] text-[#FFF6EC]",
     surfaceCard: "border-[#2B1810]/12 bg-[#FFF6EC] text-[#2B1810]",
@@ -59,7 +59,7 @@ const CASE_ART_DIRECTION: Record<string, CaseStudyArtDirection> = {
   },
   payzero: {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(247,215,176,0.6)_0%,#FFFFFF_62%,#F4B99D_100%)]",
+      "bg-[radial-gradient(circle_at_50%_18%,rgba(255,244,232,0.6)_0%,#FFFFFF_62%,#F4B99D_100%)]",
     accentText: "text-[#D53F2D]",
     pillBg: "bg-[#2B1810] text-[#FFF6EC]",
     surfaceCard: "border-[#2B1810]/12 bg-[#FFF6EC] text-[#2B1810]",
@@ -130,7 +130,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/work"
-                className="inline-flex items-center gap-2 rounded-full border border-[#2B1810]/25 bg-[#FFF6EC]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#2B1810] transition-colors hover:bg-[#D53F2D] hover:text-[#F7D7B0]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#2B1810]/25 bg-[#FFF6EC]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#2B1810] transition-colors hover:bg-[#D53F2D] hover:text-[#FFF4E8]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>All Work</span>
@@ -163,7 +163,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
                 <Magnetic strength={0.18}>
                   <ShinyButton href={`/contact?project=${project.slug}`} variant="blue" size="sm">
                     <span>Build Similar</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#F7D7B0]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#FFF4E8]" />
                   </ShinyButton>
                 </Magnetic>
               </div>
@@ -308,7 +308,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-[24px] border border-[#2B1810]/15 bg-[#2B1810] p-6 sm:p-8 text-[#FFF6EC]">
-            <h2 className="font-display text-2xl uppercase tracking-[-0.015em] text-[#F7D7B0] sm:text-[26px]">
+            <h2 className="font-display text-2xl uppercase tracking-[-0.015em] text-[#FFF4E8] sm:text-[26px]">
               DELIVERABLES
             </h2>
             <ul className="mt-5 space-y-3">
@@ -317,7 +317,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
                   key={item}
                   className="flex items-start gap-3 text-[15px] leading-[1.55] text-[#FFF6EC]/95 sm:text-[16px]"
                 >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F7D7B0]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FFF4E8]" />
                   <span>{item}</span>
                 </li>
               ))}

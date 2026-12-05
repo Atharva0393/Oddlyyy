@@ -871,7 +871,7 @@ export default function PushpinTearFooter({
   // ---- colours ----------------------------------------------------------------
   const pinBase = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(pinColor) ? pinColor : "#D53F2D"
   // flaps are the back of the sheet: warm off-white / light beige paper
-  const flapBase = mixHex(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(paper) ? paper : "#FFF6EC", "#F7D7B0", 0.45)
+  const flapBase = mixHex(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(paper) ? paper : "#FFF6EC", "#FFF4E8", 0.45)
   const vars = {
     height: typeof height === "number" ? height + "px" : height,
     "--tpf-sheet": sheet,

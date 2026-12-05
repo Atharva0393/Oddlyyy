@@ -25,7 +25,7 @@ const PROJECT_THEME: Record<
   "the-chess-project": {
     cardBg: "bg-[#FFF6EC]",
     text: "text-[#2B1810]",
-    badgeBg: "bg-[#F7D7B0] text-[#771D14]",
+    badgeBg: "bg-[#FFF4E8] text-[#771D14]",
   },
   "meraki-designs": {
     cardBg: "bg-[#F4B99D]",
@@ -160,7 +160,7 @@ export const RedesignWorkOverview: React.FC = () => {
             const theme = PROJECT_THEME[project.slug] ?? {
               cardBg: "bg-[#FFF6EC]",
               text: "text-[#2B1810]",
-              badgeBg: "bg-[#F7D7B0] text-[#771D14]",
+              badgeBg: "bg-[#FFF4E8] text-[#771D14]",
             };
 
             return (

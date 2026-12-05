@@ -68,7 +68,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
               ? { duration: 0.1 }
               : { duration: 0.24, ease: MOTION_EASINGS.editorial }
           }
-          className="fixed inset-0 z-50 md:hidden flex flex-col justify-between bg-[#F7D7B0] text-[#2B1810]"
+          className="fixed inset-0 z-50 md:hidden flex flex-col justify-between bg-[#FFF4E8] text-[#2B1810]"
         >
           {/* Top Bar with Brand & Close Button */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-[#771D14]/14 bg-[#FFF6EC]/92 backdrop-blur-sm">

@@ -232,7 +232,7 @@ export const ServiceInteractiveModule: React.FC<
           {brandTab === "palette" && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
               {[
-                { name: "Light Beige", hex: "#F7D7B0", light: true },
+                { name: "Light Beige", hex: "#FFF4E8", light: true },
                 { name: "Soft Peach", hex: "#F4B99D", light: true },
                 { name: "Muted Coral", hex: "#E76A5C", light: false },
                 { name: "Signature Red", hex: "#D53F2D", light: false },

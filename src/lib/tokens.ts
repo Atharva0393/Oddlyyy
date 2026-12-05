@@ -6,7 +6,7 @@
 export const colors = {
   // Primary Background & 7-Shade Beige-to-Red System
   palette: {
-    beige: "#F7D7B0",
+    beige: "#FFF4E8",
     peachSoft: "#F4B99D",
     peachWarm: "#F19A7F",
     coral: "#E76A5C",
@@ -15,9 +15,9 @@ export const colors = {
     burgundy: "#771D14",
   },
   cream: {
-    DEFAULT: "#F7D7B0",
+    DEFAULT: "#FFF4E8",
     50: "#FFF6EC",
-    100: "#F7D7B0",
+    100: "#FFF4E8",
     200: "#F4B99D",
     300: "#F19A7F",
   },
@@ -48,9 +48,9 @@ export const colors = {
   },
   // Supporting Background (Warm Beige)
   mint: {
-    DEFAULT: "#F7D7B0",
+    DEFAULT: "#FFF4E8",
     hover: "#F4B99D",
-    tint: "rgba(247, 215, 176, 0.5)",
+    tint: "rgba(255, 244, 232, 0.5)",
     dark: "#2B1810",
   },
 } as const;

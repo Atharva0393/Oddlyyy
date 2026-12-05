@@ -146,7 +146,7 @@ export function StudioLab() {
                 </Link>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#771D14]/14 bg-[#F7D7B0]/65 px-5 py-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#771D14]/14 bg-[#FFF4E8]/65 px-5 py-4">
                 <span className="font-primary text-sm font-medium text-[#2B1810]">
                   Have a challenge of your own?
                 </span>
@@ -182,12 +182,12 @@ export function StudioLab() {
                     className={`group flex flex-col items-start rounded-2xl border px-4 py-3 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D53F2D] ${
                       isActive
                         ? "border-[#D53F2D] bg-[#D53F2D] text-[#FFF6EC] shadow-[0_10px_24px_rgba(213,63,45,0.22)]"
-                        : "border-[#771D14]/16 bg-[#F7D7B0]/45 text-[#2B1810] hover:border-[#D53F2D] hover:bg-[#F4B99D]/60"
+                        : "border-[#771D14]/16 bg-[#FFF4E8]/45 text-[#2B1810] hover:border-[#D53F2D] hover:bg-[#F4B99D]/60"
                     }`}
                   >
                     <span
                       className={`font-mono text-[10px] font-bold uppercase tracking-[0.18em] ${
-                        isActive ? "text-[#F7D7B0]" : "text-[#A82D1E]"
+                        isActive ? "text-[#FFF4E8]" : "text-[#A82D1E]"
                       }`}
                     >
                       {stage.num}

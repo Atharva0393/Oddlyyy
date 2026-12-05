@@ -72,7 +72,7 @@ export const RedesignHero: React.FC = () => {
     >
       <div
         ref={cardRef}
-        className="relative max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-[#F7D7B0] border border-[#771D14]/14 overflow-hidden px-5 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-11 text-[#2B1810] min-h-[calc(100svh-5.75rem)] flex flex-col justify-between will-change-transform shadow-[0_24px_80px_rgba(119,29,20,0.08)]"
+        className="relative max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-[#FFF4E8] border border-[#771D14]/14 overflow-hidden px-5 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-11 text-[#2B1810] min-h-[calc(100svh-5.75rem)] flex flex-col justify-between will-change-transform shadow-[0_24px_80px_rgba(119,29,20,0.08)]"
       >
         <InteractiveAsterisk containerRef={cardRef} />
 

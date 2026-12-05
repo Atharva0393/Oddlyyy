@@ -37,15 +37,15 @@ interface DisciplineTheme {
 const SLUG_THEMES: Record<string, DisciplineTheme> = {
   "digital-platforms": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.38)_0%,#FFFFFF_55%,#F7D7B0_100%)]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.38)_0%,#FFFFFF_55%,#FFF4E8_100%)]",
     accentHex: "#2B1810",
-    badgeBg: "bg-[#D53F2D] text-[#F7D7B0]",
+    badgeBg: "bg-[#D53F2D] text-[#FFF4E8]",
     heroInteractive: false,
     deliverablesCols: "md:grid-cols-2 lg:grid-cols-3",
   },
   "ai-automation": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(247,215,176,0.55)_0%,#FFFFFF_60%,#F4B99D_100%)]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(255,244,232,0.55)_0%,#FFFFFF_60%,#F4B99D_100%)]",
     accentHex: "#2B1810",
     badgeBg: "bg-[#D53F2D] text-[#FFF6EC]",
     heroInteractive: false,
@@ -53,15 +53,15 @@ const SLUG_THEMES: Record<string, DisciplineTheme> = {
   },
   "brand-identity": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.45)_0%,#FFFFFF_65%,#F7D7B0_100%)]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.45)_0%,#FFFFFF_65%,#FFF4E8_100%)]",
     accentHex: "#2B1810",
-    badgeBg: "bg-[#D53F2D] text-[#F7D7B0]",
+    badgeBg: "bg-[#D53F2D] text-[#FFF4E8]",
     heroInteractive: true,
     deliverablesCols: "md:grid-cols-2 lg:grid-cols-3",
   },
   "content-campaigns": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.45)_0%,#FFFFFF_58%,#F7D7B0_100%)]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.45)_0%,#FFFFFF_58%,#FFF4E8_100%)]",
     accentHex: "#2B1810",
     badgeBg: "bg-[#D53F2D] text-[#FFF6EC]",
     heroInteractive: false,
@@ -69,16 +69,16 @@ const SLUG_THEMES: Record<string, DisciplineTheme> = {
   },
   "the-odd-jobs": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.35)_0%,#F7D7B0_55%,#FFFFFF_100%)]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.35)_0%,#FFF4E8_55%,#FFFFFF_100%)]",
     accentHex: "#2B1810",
-    badgeBg: "bg-[#D53F2D] text-[#F7D7B0]",
+    badgeBg: "bg-[#D53F2D] text-[#FFF4E8]",
     heroInteractive: false,
     experimentalCards: true,
     deliverablesCols: "md:grid-cols-2 lg:grid-cols-3",
   },
   "business-systems": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(247,215,176,0.4)_0%,#FFFFFF_60%,#F4B99D_100%)]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(255,244,232,0.4)_0%,#FFFFFF_60%,#F4B99D_100%)]",
     accentHex: "#2B1810",
     badgeBg: "bg-[#D53F2D] text-[#FFF6EC]",
     heroInteractive: false,
@@ -86,9 +86,9 @@ const SLUG_THEMES: Record<string, DisciplineTheme> = {
   },
   "mobile-app-development": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.4)_0%,#FFFFFF_60%,#F7D7B0_100%)]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(244,185,157,0.4)_0%,#FFFFFF_60%,#FFF4E8_100%)]",
     accentHex: "#2B1810",
-    badgeBg: "bg-[#D53F2D] text-[#F7D7B0]",
+    badgeBg: "bg-[#D53F2D] text-[#FFF4E8]",
     heroInteractive: true,
     deliverablesCols: "md:grid-cols-2 lg:grid-cols-3",
   },
@@ -188,7 +188,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-[#2B1810]/25 bg-[#FFF6EC]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#2B1810] transition-colors hover:bg-[#D53F2D] hover:text-[#F7D7B0]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#2B1810]/25 bg-[#FFF6EC]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#2B1810] transition-colors hover:bg-[#D53F2D] hover:text-[#FFF4E8]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>All Services</span>
@@ -218,12 +218,12 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
                 <Magnetic strength={0.18}>
                   <Link
                     href={`/contact?service=${service.slug}`}
-                    className="inline-flex items-center gap-2.5 rounded-full bg-[#D53F2D] px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#F7D7B0] shadow-[4px_4px_0px_#2B1810] transition-transform hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2.5 rounded-full bg-[#D53F2D] px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#FFF4E8] shadow-[4px_4px_0px_#2B1810] transition-transform hover:-translate-y-0.5"
                   >
                     <span>
                       {service.primaryCtaLabel.replace("↗", "").trim()}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#F7D7B0]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#FFF4E8]" />
                   </Link>
                 </Magnetic>
               </div>

@@ -4,7 +4,7 @@ import React from "react";
 import SilkMeshShaderHero from "@/components/ui/silk-mesh-shader-hero";
 
 const ODDLYYY_SILK_PALETTE = {
-  colors: ["#F7D7B0", "#FFF6EC", "#F4B99D", "#F19A7F"] as [
+  colors: ["#FFF4E8", "#FFF9F2", "#FDE8D7", "#F4B99D"] as [
     string,
     string,
     string,
@@ -33,7 +33,7 @@ export const SilkMeshSiteBackground: React.FC = () => {
         className="h-full w-full"
       />
       {/* Soft Light Beige veil so the continuous canvas stays calm and foreground Deep Espresso typography stays crisp */}
-      <div className="pointer-events-none absolute inset-0 bg-[#F7D7B0]/65" />
+      <div className="pointer-events-none absolute inset-0 bg-[#FFF4E8]/75" />
     </div>
   );
 };

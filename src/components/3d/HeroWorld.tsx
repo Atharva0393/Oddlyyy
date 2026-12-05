@@ -18,7 +18,7 @@ const StaticHeroFallback: React.FC = () => (
     className="w-full h-full flex items-center justify-center"
   >
     <div className="w-28 h-28 md:w-44 md:h-44 rounded-full bg-[#FFF6EC] border-2 border-[#D53F2D] shadow-[0_24px_60px_rgba(119,29,20,0.14)] flex items-center justify-center">
-      <div className="w-14 h-14 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-[#F7D7B0] to-[#F4B99D] border-2 border-[#771D14] -rotate-12 shadow-[6px_6px_0px_#771D14] flex items-center justify-center text-2xl md:text-3xl font-bold text-[#771D14]">
+      <div className="w-14 h-14 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-[#FFF4E8] to-[#F4B99D] border-2 border-[#771D14] -rotate-12 shadow-[6px_6px_0px_#771D14] flex items-center justify-center text-2xl md:text-3xl font-bold text-[#771D14]">
         ✳
       </div>
     </div>
@@ -61,7 +61,7 @@ export const HeroWorld: React.FC<HeroWorldProps> = ({
         <Lightformer
           form="rect"
           intensity={1.5}
-          color="#F7D7B0"
+          color="#FFF4E8"
           position={[-5, 2, 2]}
           scale={[5, 4, 1]}
           target={[0, 0, 0]}

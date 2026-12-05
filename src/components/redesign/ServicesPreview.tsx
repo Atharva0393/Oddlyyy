@@ -262,7 +262,7 @@ export function ServicesPreview() {
                       {activeService.deliverables.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-[#771D14]/14 bg-[#F7D7B0] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#2B1810]"
+                          className="rounded-full border border-[#771D14]/14 bg-[#FFF4E8] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#2B1810]"
                         >
                           {item}
                         </span>

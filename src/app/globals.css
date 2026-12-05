@@ -68,7 +68,7 @@
 @layer base {
   :root {
     /* Official Seven-Shade Beige-to-Red Editorial Palette (Sampled from Swatch) */
-    --palette-beige: #F7D7B0;
+    --palette-beige: #FFF4E8;
     --palette-peach-soft: #F4B99D;
     --palette-peach-warm: #F19A7F;
     --palette-coral: #E76A5C;
@@ -77,7 +77,7 @@
     --palette-burgundy: #771D14;
 
     /* Semantic Design Tokens */
-    --color-background: #F7D7B0;
+    --color-background: #FFF4E8;
     --color-background-soft: #F4B99D;
     --color-surface: #FFF6EC;
     --color-surface-soft: #F4B99D;
@@ -108,11 +108,11 @@
     --muted-blue-grey: #633C2E;
     --notebook-yellow: #F4B99D;
     --notebook-pink: #F19A7F;
-    --notebook-mint: #F7D7B0;
+    --notebook-mint: #FFF4E8;
     --notebook-blue: #D53F2D;
     --notebook-lavender: #F4B99D;
     --accent-lavender: #E76A5C;
-    --bg-mint: #F7D7B0;
+    --bg-mint: #FFF4E8;
 
     /* Global Typography Architecture: Anton (Condensed Display) x Bodoni Moda (Editorial Serif) x DM Sans (Body) */
     --font-display: var(--font-anton), 'Arial Narrow', Impact, sans-serif;
@@ -124,7 +124,7 @@
     --font-retro: var(--font-yellowtail), var(--font-accent), cursive;
 
     /* Standard component color tokens */
-    --background: #F7D7B0;
+    --background: #FFF4E8;
     --foreground: #2B1810;
     --surface: #FFF6EC;
     --color-foreground: #2B1810;
@@ -165,12 +165,12 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #F7D7B0;
+    background-color: #FFF4E8;
     color: #2B1810;
   }
 
   body {
-    background-color: #F7D7B0;
+    background-color: #FFF4E8;
     color: #2B1810;
     font-family: var(--font-primary);
     min-height: 100vh;

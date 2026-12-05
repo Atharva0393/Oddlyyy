@@ -134,7 +134,7 @@ export const RedesignAboutView: React.FC = () => {
   return (
     <div ref={pageRef} className="bg-transparent text-[#2B1810]">
       {/* 1. FULL-BLEED ABOUT ODDLYYY MANIFESTO HERO */}
-      <section className="relative min-h-[72svh] overflow-hidden border-b border-[#2B1810]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(244,185,157,0.34)_0%,rgba(255,246,236,0.85)_48%,#F7D7B0_100%)] px-4 pb-14 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-20 flex flex-col justify-end">
+      <section className="relative min-h-[72svh] overflow-hidden border-b border-[#2B1810]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(244,185,157,0.34)_0%,rgba(255,246,236,0.85)_48%,#FFF4E8_100%)] px-4 pb-14 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-20 flex flex-col justify-end">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -148,7 +148,7 @@ export const RedesignAboutView: React.FC = () => {
         <div className="relative z-10 mx-auto w-full max-w-[1440px]">
           <h1 className="max-w-5xl font-display text-6xl uppercase tracking-[-0.02em] leading-[0.92] text-[#2B1810] sm:text-7xl lg:text-[6.25rem]">
             <SplitText text="WE WERE NEVER" immediate stagger={0.05} />{" "}
-            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-normal lowercase text-[#F7D7B0]">
+            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-normal lowercase text-[#FFF4E8]">
               really into normal.
             </span>
           </h1>
@@ -307,7 +307,7 @@ export const RedesignAboutView: React.FC = () => {
 
           <ShinyButton href="/work" variant="blue" size="md" className="w-fit shrink-0">
             <span>See what we have shipped</span>
-            <ArrowUpRight className="h-4 w-4 text-[#F7D7B0]" />
+            <ArrowUpRight className="h-4 w-4 text-[#FFF4E8]" />
           </ShinyButton>
         </div>
       </section>

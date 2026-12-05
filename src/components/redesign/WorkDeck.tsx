@@ -37,7 +37,7 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     coverImage: "/images/projects/the-chess-project-cover.png",
     cardBg: "bg-[#FFF6EC]",
     cardText: "text-[#2B1810]",
-    badgeBg: "bg-[#F7D7B0] text-[#771D14]",
+    badgeBg: "bg-[#FFF4E8] text-[#771D14]",
     restRotation: -3.5,
     restOffsetY: 16,
   },

@@ -55,7 +55,7 @@ const SERVICE_CARD_COPY: Record<
       "Custom AI Pipelines",
     ],
     ctaLabel: "EXPLORE AI & AUTOMATION",
-    glowColor: "#F7D7B0",
+    glowColor: "#FFF4E8",
   },
   "brand-identity": {
     headline: "BRAND IDENTITY",
@@ -109,7 +109,7 @@ const SERVICE_CARD_COPY: Record<
       "Unusual Briefs",
     ],
     ctaLabel: "EXPLORE THE ODD JOBS",
-    glowColor: "#F7D7B0",
+    glowColor: "#FFF4E8",
   },
   "business-systems": {
     headline: "BUSINESS SYSTEMS",
@@ -234,7 +234,7 @@ export const RedesignServicesOverview: React.FC = () => {
         data-services-wheel-pin
         className="mx-auto max-w-[1440px] px-2.5 pt-2 pb-6 sm:px-5"
       >
-        <div className="relative w-full overflow-hidden rounded-[28px] md:rounded-[36px] border border-[#771D14]/16 bg-[radial-gradient(circle_at_50%_45%,rgba(255,246,236,0.94)_0%,rgba(247,215,176,0.88)_72%,rgba(244,185,157,0.35)_100%)] shadow-[0_24px_60px_rgba(119,29,20,0.10)] md:h-[calc(100svh-5.75rem)] md:min-h-[38rem]">
+        <div className="relative w-full overflow-hidden rounded-[28px] md:rounded-[36px] border border-[#771D14]/16 bg-[radial-gradient(circle_at_50%_45%,rgba(255,246,236,0.94)_0%,rgba(255,244,232,0.88)_72%,rgba(244,185,157,0.35)_100%)] shadow-[0_24px_60px_rgba(119,29,20,0.10)] md:h-[calc(100svh-5.75rem)] md:min-h-[38rem]">
           <WorksWheel
             items={SERVICE_WHEEL_ITEMS}
             label="Services '26"

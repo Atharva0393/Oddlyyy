@@ -119,7 +119,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
       <div className="absolute inset-0 bg-gradient-to-t from-[#2B1810]/90 via-[#2B1810]/15 to-transparent flex items-end justify-between gap-2 p-4 sm:p-5">
         <div>
           {card.item.category && (
-            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#F7D7B0] mb-1">
+            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#FFF4E8] mb-1">
               {card.item.category}
             </span>
           )}
@@ -128,7 +128,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
           </span>
         </div>
         {card.item.href && (
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F7D7B0] text-[#2B1810] transition-transform duration-300 group-hover:scale-110">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF4E8] text-[#2B1810] transition-transform duration-300 group-hover:scale-110">
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         )}
@@ -167,7 +167,7 @@ export interface PerspectiveTunnelHeroProps {
 
 /**
  * Scroll-driven 3D Z-space perspective tunnel showcase for the Oddlyyy Work page.
- * Styled in Tidal (#F7D7B0), Gallery (#FFFFFF), Lavender Rose (#F4B99D), and Mulberry Wood (#2B1810).
+ * Styled in Tidal (#FFF4E8), Gallery (#FFFFFF), Lavender Rose (#F4B99D), and Mulberry Wood (#2B1810).
  */
 export default function PerspectiveTunnelHero({
   items = DEFAULT_ITEMS,
@@ -246,7 +246,7 @@ export default function PerspectiveTunnelHero({
           </p>
           <h1 className="mt-3 font-display text-6xl uppercase tracking-[-0.02em] text-[#2B1810] sm:text-7xl">
             {headlineTop}{" "}
-            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-normal lowercase text-[#F7D7B0]">
+            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-normal lowercase text-[#FFF4E8]">
               {headlineAccent}
             </span>
           </h1>
@@ -273,7 +273,7 @@ export default function PerspectiveTunnelHero({
       className="relative h-[320vh] w-full bg-transparent"
     >
       <div
-        className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(255,246,236,0.75)_0%,rgba(247,215,176,0.92)_62%,rgba(244,185,157,0.35)_100%)] text-[#2B1810] select-none"
+        className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(255,246,236,0.75)_0%,rgba(255,244,232,0.92)_62%,rgba(244,185,157,0.35)_100%)] text-[#2B1810] select-none"
         style={{
           perspective: stage.isMobile ? "900px" : "1200px",
           transformStyle: "preserve-3d",
@@ -310,7 +310,7 @@ export default function PerspectiveTunnelHero({
           ) : null}
           <h1 className="font-display text-6xl uppercase tracking-[-0.02em] leading-[0.9] text-[#2B1810] sm:text-7xl md:text-8xl">
             {headlineTop}{" "}
-            <span className="mt-2 inline-block rounded-full bg-[#D53F2D] px-6 py-0.5 font-serif italic font-normal lowercase text-[#F7D7B0] shadow-[0_12px_32px_rgba(119,29,20,0.22)]">
+            <span className="mt-2 inline-block rounded-full bg-[#D53F2D] px-6 py-0.5 font-serif italic font-normal lowercase text-[#FFF4E8] shadow-[0_12px_32px_rgba(119,29,20,0.22)]">
               {headlineAccent}
             </span>
           </h1>

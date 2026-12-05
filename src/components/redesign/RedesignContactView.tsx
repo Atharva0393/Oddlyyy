@@ -260,7 +260,7 @@ function ContactFormInner() {
                 onClick={() => toggleService(srv)}
                 className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-all ${
                   isSelected
-                    ? "border-[#2B1810] bg-[#D53F2D] font-bold text-[#F7D7B0] shadow-[0_6px_18px_rgba(119,29,20,0.28)]"
+                    ? "border-[#2B1810] bg-[#D53F2D] font-bold text-[#FFF4E8] shadow-[0_6px_18px_rgba(119,29,20,0.28)]"
                     : "border-[#2B1810]/20 bg-white text-[#2B1810]/80 hover:border-[#2B1810] hover:bg-[#F4B99D]/20"
                 }`}
               >
@@ -381,7 +381,7 @@ function ContactFormInner() {
             ) : (
               <>
                 <span>Send Inquiry</span>
-                <ArrowUpRight className="h-4 w-4 text-[#F7D7B0]" />
+                <ArrowUpRight className="h-4 w-4 text-[#FFF4E8]" />
               </>
             )}
           </ShinyButton>
@@ -399,7 +399,7 @@ export const RedesignContactView: React.FC = () => {
   return (
     <div className="bg-transparent text-[#2B1810]">
       {/* 1. FULL-BLEED CONTACT HERO */}
-      <section className="relative overflow-hidden border-b border-[#2B1810]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(244,185,157,0.34)_0%,rgba(255,246,236,0.86)_48%,#F7D7B0_100%)] px-4 pb-12 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-16">
+      <section className="relative overflow-hidden border-b border-[#2B1810]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(244,185,157,0.34)_0%,rgba(255,246,236,0.86)_48%,#FFF4E8_100%)] px-4 pb-12 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -413,7 +413,7 @@ export const RedesignContactView: React.FC = () => {
         <div className="relative z-10 mx-auto max-w-[1440px]">
           <h1 className="max-w-5xl font-display text-6xl uppercase tracking-[-0.02em] leading-[0.92] text-[#2B1810] sm:text-7xl lg:text-[5.75rem]">
             <SplitText text="LET'S BUILD" immediate stagger={0.05} />{" "}
-            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-normal lowercase text-[#F7D7B0]">
+            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-normal lowercase text-[#FFF4E8]">
               something unmistakable.
             </span>
           </h1>
@@ -439,15 +439,15 @@ export const RedesignContactView: React.FC = () => {
 
           <aside className="space-y-5 lg:sticky lg:top-28 lg:col-span-4">
             <div className="rounded-[24px] border border-[#2B1810]/15 bg-[#2B1810] p-6 sm:p-7 text-[#FFF6EC]">
-              <h2 className="font-display text-2xl uppercase tracking-[-0.015em] text-[#F7D7B0]">
+              <h2 className="font-display text-2xl uppercase tracking-[-0.015em] text-[#FFF4E8]">
                 STUDIO DESK
               </h2>
               <div className="mt-5 space-y-4">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="flex items-start gap-3 text-[15px] text-[#FFF6EC]/95 transition-colors hover:text-[#F7D7B0] sm:text-[16px]"
+                  className="flex items-start gap-3 text-[15px] text-[#FFF6EC]/95 transition-colors hover:text-[#FFF4E8] sm:text-[16px]"
                 >
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#F7D7B0]" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#FFF4E8]" />
                   <span>{siteConfig.email}</span>
                 </a>
                 <div className="flex items-start gap-3 text-[15px] text-[#FFF6EC]/90 sm:text-[16px]">

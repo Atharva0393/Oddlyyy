@@ -18,7 +18,7 @@ const config: Config = {
     extend: {
       colors: {
         beige: {
-          DEFAULT: "#F7D7B0",
+          DEFAULT: "#FFF4E8",
           soft: "#F4B99D",
         },
         peach: {
@@ -43,14 +43,14 @@ const config: Config = {
         cream: {
           DEFAULT: "#FFF6EC",
           50: "#FFF6EC",
-          100: "#F7D7B0",
+          100: "#FFF4E8",
           200: "#F4B99D",
           300: "#F19A7F",
         },
         ink: {
           DEFAULT: "#2B1810",
           50: "#FFF6EC",
-          100: "#F7D7B0",
+          100: "#FFF4E8",
           200: "#F4B99D",
           300: "#633C2E",
           800: "#2B1810",
@@ -71,9 +71,9 @@ const config: Config = {
           dark: "#A82D1E",
         },
         mint: {
-          DEFAULT: "#F7D7B0",
+          DEFAULT: "#FFF4E8",
           hover: "#F4B99D",
-          tint: "rgba(247, 215, 176, 0.5)",
+          tint: "rgba(255, 244, 232, 0.5)",
           dark: "#2B1810",
         },
         border: "var(--border)",
