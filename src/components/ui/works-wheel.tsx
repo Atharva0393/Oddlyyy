@@ -258,14 +258,14 @@ export function WorksWheel({
   const activeItem = items[active];
 
   const renderServiceCard = (item: WorksWheelItem) => (
-    <span className="relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#020D33]/12 bg-[#FFFFFF] p-6 sm:p-8 text-[#020D33] shadow-[0_16px_40px_-14px_rgba(2,13,51,0.10)] transition-all duration-300 group-hover:border-[#116AF8]/45 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+    <span className="relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#020D33]/12 bg-[#FAF8F3] p-6 sm:p-8 text-[#020D33] shadow-[0_16px_40px_-14px_rgba(2,13,51,0.10)] transition-all duration-300 group-hover:border-[#116AF8]/45 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
       {/* TOP: Prominent Service Card Title + Subtle Explore Link */}
       <span className="flex items-start justify-between gap-4">
         <h3 className="font-display text-[26px] sm:text-[30px] lg:text-[32px] uppercase tracking-[-0.02em] leading-[0.98] text-[#020D33]">
           {item.title}
         </h3>
         {action && item.href ? (
-          <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#020D33]/15 bg-[#EAFBFF] px-3 py-1 font-sans text-[13px] font-medium text-[#020D33] transition-colors group-hover:border-[#116AF8] group-hover:bg-[#116AF8] group-hover:text-[#FFFFFF]">
+          <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#020D33]/15 bg-[#EAE4D8] px-3 py-1 font-sans text-[13px] font-medium text-[#020D33] transition-colors group-hover:border-[#116AF8] group-hover:bg-[#116AF8] group-hover:text-[#FFFFFF]">
             <span>{action}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
@@ -280,7 +280,7 @@ export function WorksWheel({
           </p>
         ) : null}
         {item.description ? (
-          <p className="text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.55] text-[#33466F]">
+          <p className="text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.55] text-[#35445F]">
             {item.description}
           </p>
         ) : null}
@@ -342,7 +342,7 @@ export function WorksWheel({
         role="listbox"
         aria-label={label}
         aria-activedescendant={`works-wheel-${active}`}
-        className="hidden md:block absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#CDF5FD] active:cursor-grabbing"
+        className="hidden md:block absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#F3EFE6] active:cursor-grabbing"
         style={{ perspective: `${metrics.depth}px` }}
         onPointerDown={(event) => {
           drag.current = event.clientY;

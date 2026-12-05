@@ -176,7 +176,7 @@ function ContactFormInner() {
         data-contact-success
         className="rounded-[26px] border border-[#020D33]/15 bg-[#020D33] p-8 text-center sm:p-14"
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FFFFFF] text-[#020D33]">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FAF8F3] text-[#020D33]">
           <CheckCircle2 className="h-7 w-7" />
         </div>
         <h2 className="mt-5 font-display text-4xl font-bold tracking-[-0.03em] text-[#FFFFFF] sm:text-5xl">
@@ -211,7 +211,7 @@ function ContactFormInner() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-[26px] border border-[#020D33]/15 bg-[#FFFFFF] p-6 sm:p-10 text-[#020D33] shadow-[0_24px_70px_rgba(2,13,51,0.35)]"
+      className="rounded-[26px] border border-[#020D33]/15 bg-[#FAF8F3] p-6 sm:p-10 text-[#020D33] shadow-[0_24px_70px_rgba(2,13,51,0.35)]"
     >
       {/* Hidden Honeypot Trap */}
       <div className="sr-only" aria-hidden="true">
@@ -228,7 +228,7 @@ function ContactFormInner() {
       </div>
 
       {selectedProject && (
-        <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-[#020D33]/25 bg-[#A0E9FF]/30 px-4 py-3">
+        <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-[#020D33]/25 bg-[#EAE4D8]/30 px-4 py-3">
           <p className="font-mono text-xs uppercase tracking-wider text-[#020D33] font-bold">
             Reference project: {selectedProject.title}
           </p>
@@ -260,8 +260,8 @@ function ContactFormInner() {
                 onClick={() => toggleService(srv)}
                 className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-all ${
                   isSelected
-                    ? "border-[#020D33] bg-[#116AF8] font-bold text-[#CDF5FD] shadow-[0_6px_18px_rgba(2,13,51,0.28)]"
-                    : "border-[#020D33]/20 bg-white text-[#020D33]/80 hover:border-[#020D33] hover:bg-[#A0E9FF]/20"
+                    ? "border-[#020D33] bg-[#116AF8] font-bold text-[#F3EFE6] shadow-[0_6px_18px_rgba(2,13,51,0.28)]"
+                    : "border-[#020D33]/20 bg-white text-[#020D33]/80 hover:border-[#020D33] hover:bg-[#EAE4D8]/20"
                 }`}
               >
                 {srv}
@@ -287,7 +287,7 @@ function ContactFormInner() {
             placeholder="Alex Rivera"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="mt-2 w-full rounded-xl border border-[#020D33]/20 bg-white px-4 py-3.5 text-sm text-[#020D33] placeholder:text-[#020D33]/40 focus:border-[#020D33] focus:outline-none focus:ring-2 focus:ring-[#A0E9FF]/45"
+            className="mt-2 w-full rounded-xl border border-[#020D33]/20 bg-white px-4 py-3.5 text-sm text-[#020D33] placeholder:text-[#020D33]/40 focus:border-[#020D33] focus:outline-none focus:ring-2 focus:ring-[#EAE4D8]/45"
           />
         </div>
 
@@ -307,7 +307,7 @@ function ContactFormInner() {
             onChange={(e) =>
               setFormData({ ...formData, email: e.target.value })
             }
-            className="mt-2 w-full rounded-xl border border-[#020D33]/20 bg-white px-4 py-3.5 text-sm text-[#020D33] placeholder:text-[#020D33]/40 focus:border-[#020D33] focus:outline-none focus:ring-2 focus:ring-[#A0E9FF]/45"
+            className="mt-2 w-full rounded-xl border border-[#020D33]/20 bg-white px-4 py-3.5 text-sm text-[#020D33] placeholder:text-[#020D33]/40 focus:border-[#020D33] focus:outline-none focus:ring-2 focus:ring-[#EAE4D8]/45"
           />
         </div>
       </div>
@@ -327,7 +327,7 @@ function ContactFormInner() {
           onChange={(e) =>
             setFormData({ ...formData, company: e.target.value })
           }
-          className="mt-2 w-full rounded-xl border border-[#020D33]/20 bg-white px-4 py-3.5 text-sm text-[#020D33] placeholder:text-[#020D33]/40 focus:border-[#020D33] focus:outline-none focus:ring-2 focus:ring-[#A0E9FF]/45"
+          className="mt-2 w-full rounded-xl border border-[#020D33]/20 bg-white px-4 py-3.5 text-sm text-[#020D33] placeholder:text-[#020D33]/40 focus:border-[#020D33] focus:outline-none focus:ring-2 focus:ring-[#EAE4D8]/45"
         />
       </div>
 
@@ -347,14 +347,14 @@ function ContactFormInner() {
           onChange={(e) =>
             setFormData({ ...formData, message: e.target.value })
           }
-          className="mt-2 w-full rounded-xl border border-[#020D33]/20 bg-white px-4 py-3.5 text-sm text-[#020D33] placeholder:text-[#020D33]/40 focus:border-[#020D33] focus:outline-none focus:ring-2 focus:ring-[#A0E9FF]/45"
+          className="mt-2 w-full rounded-xl border border-[#020D33]/20 bg-white px-4 py-3.5 text-sm text-[#020D33] placeholder:text-[#020D33]/40 focus:border-[#020D33] focus:outline-none focus:ring-2 focus:ring-[#EAE4D8]/45"
         />
       </div>
 
       {errorMessage && (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#020D33]/40 bg-[#A0E9FF]/30 px-4 py-3 text-sm text-[#020D33]"
+          className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#020D33]/40 bg-[#EAE4D8]/30 px-4 py-3 text-sm text-[#020D33]"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#020D33]" />
           <span>{errorMessage}</span>
@@ -381,7 +381,7 @@ function ContactFormInner() {
             ) : (
               <>
                 <span>Send Inquiry</span>
-                <ArrowUpRight className="h-4 w-4 text-[#CDF5FD]" />
+                <ArrowUpRight className="h-4 w-4 text-[#F3EFE6]" />
               </>
             )}
           </ShinyButton>
@@ -399,7 +399,7 @@ export const RedesignContactView: React.FC = () => {
   return (
     <div className="bg-transparent text-[#020D33]">
       {/* 1. FULL-BLEED CONTACT HERO */}
-      <section className="relative overflow-hidden border-b border-[#020D33]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(160,233,255,0.34)_0%,rgba(255,255,255,0.86)_48%,#CDF5FD_100%)] px-4 pb-12 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-16">
+      <section className="relative overflow-hidden border-b border-[#020D33]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(234,228,216,0.34)_0%,rgba(255,255,255,0.86)_48%,#F3EFE6_100%)] px-4 pb-12 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -413,7 +413,7 @@ export const RedesignContactView: React.FC = () => {
         <div className="relative z-10 mx-auto max-w-[1440px]">
           <h1 className="max-w-5xl font-display text-6xl uppercase tracking-[-0.02em] leading-[0.92] text-[#020D33] sm:text-7xl lg:text-[5.75rem]">
             <SplitText text="LET'S BUILD" immediate stagger={0.05} />{" "}
-            <span className="inline-block rounded-full bg-[#116AF8] px-5 py-0.5 font-serif italic font-normal lowercase text-[#CDF5FD]">
+            <span className="inline-block rounded-full bg-[#116AF8] px-5 py-0.5 font-serif italic font-normal lowercase text-[#F3EFE6]">
               something unmistakable.
             </span>
           </h1>
@@ -430,7 +430,7 @@ export const RedesignContactView: React.FC = () => {
           <div className="lg:col-span-8">
             <Suspense
               fallback={
-                <div className="h-[480px] rounded-[26px] border border-[#020D33]/15 bg-[#FFFFFF] animate-pulse" />
+                <div className="h-[480px] rounded-[26px] border border-[#020D33]/15 bg-[#FAF8F3] animate-pulse" />
               }
             >
               <ContactFormInner />
@@ -439,25 +439,25 @@ export const RedesignContactView: React.FC = () => {
 
           <aside className="space-y-5 lg:sticky lg:top-28 lg:col-span-4">
             <div className="rounded-[24px] border border-[#020D33]/15 bg-[#020D33] p-6 sm:p-7 text-[#FFFFFF]">
-              <h2 className="font-display text-2xl uppercase tracking-[-0.015em] text-[#CDF5FD]">
+              <h2 className="font-display text-2xl uppercase tracking-[-0.015em] text-[#F3EFE6]">
                 STUDIO DESK
               </h2>
               <div className="mt-5 space-y-4">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="flex items-start gap-3 text-[15px] text-[#FFFFFF]/95 transition-colors hover:text-[#CDF5FD] sm:text-[16px]"
+                  className="flex items-start gap-3 text-[15px] text-[#FFFFFF]/95 transition-colors hover:text-[#F3EFE6] sm:text-[16px]"
                 >
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#CDF5FD]" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#F3EFE6]" />
                   <span>{siteConfig.email}</span>
                 </a>
                 <div className="flex items-start gap-3 text-[15px] text-[#FFFFFF]/90 sm:text-[16px]">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A0E9FF]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#EAE4D8]" />
                   <span>Remote-First Creative Studio (Operating Globally)</span>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-[24px] border border-[#020D33]/12 bg-[#EAFBFF] p-6 text-[#020D33] sm:p-7">
+            <div className="rounded-[24px] border border-[#020D33]/12 bg-[#EAE4D8] p-6 text-[#020D33] sm:p-7">
               <h2 className="font-sans text-2xl font-black tracking-tight">
                 Direct to the makers.
               </h2>

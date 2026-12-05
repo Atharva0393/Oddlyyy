@@ -21,19 +21,19 @@ const PHILOSOPHY_PILLARS = [
     num: "01",
     title: "Question Everything",
     note: "Obvious is overrated. We challenge category defaults before opening a design tool.",
-    bg: "bg-[#FFFFFF] text-[#020D33]",
+    bg: "bg-[#FAF8F3] text-[#020D33]",
   },
   {
     num: "02",
     title: "Break The Pattern",
     note: "Blending in is the riskiest move a brand can make. Distinctiveness is the point.",
-    bg: "bg-[#EAFBFF] text-[#020D33]",
+    bg: "bg-[#EAE4D8] text-[#020D33]",
   },
   {
     num: "03",
     title: "Sweat The Small Stuff",
     note: "Typography rhythm, hover physics, and micro-interactions separate craft from templates.",
-    bg: "bg-[#FFFFFF] text-[#020D33]",
+    bg: "bg-[#FAF8F3] text-[#020D33]",
   },
   {
     num: "04",
@@ -134,7 +134,7 @@ export const RedesignAboutView: React.FC = () => {
   return (
     <div ref={pageRef} className="bg-transparent text-[#020D33]">
       {/* 1. FULL-BLEED ABOUT ODDLYYY MANIFESTO HERO */}
-      <section className="relative min-h-[72svh] overflow-hidden border-b border-[#020D33]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(160,233,255,0.34)_0%,rgba(255,255,255,0.85)_48%,#CDF5FD_100%)] px-4 pb-14 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-20 flex flex-col justify-end">
+      <section className="relative min-h-[72svh] overflow-hidden border-b border-[#020D33]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(234,228,216,0.34)_0%,rgba(255,255,255,0.85)_48%,#F3EFE6_100%)] px-4 pb-14 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-20 flex flex-col justify-end">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -148,7 +148,7 @@ export const RedesignAboutView: React.FC = () => {
         <div className="relative z-10 mx-auto w-full max-w-[1440px]">
           <h1 className="max-w-5xl font-display text-6xl uppercase tracking-[-0.02em] leading-[0.92] text-[#020D33] sm:text-7xl lg:text-[6.25rem]">
             <SplitText text="WE WERE NEVER" immediate stagger={0.05} />{" "}
-            <span className="inline-block rounded-full bg-[#116AF8] px-5 py-0.5 font-serif italic font-normal lowercase text-[#CDF5FD]">
+            <span className="inline-block rounded-full bg-[#116AF8] px-5 py-0.5 font-serif italic font-normal lowercase text-[#F3EFE6]">
               really into normal.
             </span>
           </h1>
@@ -162,7 +162,7 @@ export const RedesignAboutView: React.FC = () => {
 
       {/* 2. WHY WE STARTED (CRISP GALLERY EDITORIAL CONTRAST) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid grid-cols-1 gap-8 rounded-[28px] border border-[#020D33]/15 bg-[#FFFFFF] p-7 text-[#020D33] shadow-[0_24px_60px_rgba(2,13,51,0.14)] sm:p-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 rounded-[28px] border border-[#020D33]/15 bg-[#FAF8F3] p-7 text-[#020D33] shadow-[0_24px_60px_rgba(2,13,51,0.14)] sm:p-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#020D33]">
               THE INTERNET GOT{" "}
@@ -232,7 +232,7 @@ export const RedesignAboutView: React.FC = () => {
             <div>
               <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#FFFFFF] sm:text-5xl">
                 Serious craft.{" "}
-                <span className="font-serif italic font-normal text-[#A0E9FF]">
+                <span className="font-serif italic font-normal text-[#EAE4D8]">
                   zero stiffness.
                 </span>
               </h2>
@@ -246,8 +246,8 @@ export const RedesignAboutView: React.FC = () => {
                   onClick={() => setActiveTrait(idx)}
                   className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
                     activeTrait === idx
-                      ? "border-[#FFFFFF] bg-[#FFFFFF] font-bold text-[#020D33]"
-                      : "border-[#FFFFFF]/25 bg-[#020D33]/25 text-[#FFFFFF]/85 hover:border-[#A0E9FF]"
+                      ? "border-[#FFFFFF] bg-[#FAF8F3] font-bold text-[#020D33]"
+                      : "border-[#FFFFFF]/25 bg-[#020D33]/25 text-[#FFFFFF]/85 hover:border-[#EAE4D8]"
                   }`}
                 >
                   {trait.label}
@@ -256,8 +256,8 @@ export const RedesignAboutView: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-[#A0E9FF]/20 bg-[#020D33] p-6 sm:p-8">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#A0E9FF]">
+          <div className="mt-8 rounded-2xl border border-[#EAE4D8]/20 bg-[#020D33] p-6 sm:p-8">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#EAE4D8]">
               <Sparkles className="h-4 w-4" />
               <span>{currentTrait.label}</span>
             </div>
@@ -289,7 +289,7 @@ export const RedesignAboutView: React.FC = () => {
 
       {/* 6. OUR PEOPLE (FACTUAL REMOTE-FIRST MAKERS) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="flex flex-col justify-between gap-8 rounded-[26px] border border-[#020D33]/15 bg-[#FFFFFF] p-7 sm:p-12 text-[#020D33] lg:flex-row lg:items-center">
+        <div className="flex flex-col justify-between gap-8 rounded-[26px] border border-[#020D33]/15 bg-[#FAF8F3] p-7 sm:p-12 text-[#020D33] lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#020D33] sm:text-5xl">
               DESIGNED &amp; ENGINEERED{" "}
@@ -307,7 +307,7 @@ export const RedesignAboutView: React.FC = () => {
 
           <ShinyButton href="/work" variant="blue" size="md" className="w-fit shrink-0">
             <span>See what we have shipped</span>
-            <ArrowUpRight className="h-4 w-4 text-[#CDF5FD]" />
+            <ArrowUpRight className="h-4 w-4 text-[#F3EFE6]" />
           </ShinyButton>
         </div>
       </section>
@@ -319,7 +319,7 @@ export const RedesignAboutView: React.FC = () => {
         headline={
           <>
             READY TO MAKE SOMETHING{" "}
-            <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
+            <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#EAE4D8] decoration-2 underline-offset-[8px]">
               memorable?
             </span>
           </>

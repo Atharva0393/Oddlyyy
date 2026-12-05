@@ -108,7 +108,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
   );
 
   const cardContent = (
-    <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-[#FFFFFF] shadow-[0_24px_60px_rgba(2,13,51,0.24)] ring-1 ring-[#020D33]/20 transition-all duration-500 hover:ring-2 hover:ring-[#020D33] hover:shadow-[0_28px_75px_rgba(2,13,51,0.34)]">
+    <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-[#FAF8F3] shadow-[0_24px_60px_rgba(2,13,51,0.24)] ring-1 ring-[#020D33]/20 transition-all duration-500 hover:ring-2 hover:ring-[#020D33] hover:shadow-[0_28px_75px_rgba(2,13,51,0.34)]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={card.item.src}
@@ -119,7 +119,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
       <div className="absolute inset-0 bg-gradient-to-t from-[#020D33]/90 via-[#020D33]/15 to-transparent flex items-end justify-between gap-2 p-4 sm:p-5">
         <div>
           {card.item.category && (
-            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#CDF5FD] mb-1">
+            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#F3EFE6] mb-1">
               {card.item.category}
             </span>
           )}
@@ -128,7 +128,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
           </span>
         </div>
         {card.item.href && (
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#CDF5FD] text-[#020D33] transition-transform duration-300 group-hover:scale-110">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F3EFE6] text-[#020D33] transition-transform duration-300 group-hover:scale-110">
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         )}
@@ -167,7 +167,7 @@ export interface PerspectiveTunnelHeroProps {
 
 /**
  * Scroll-driven 3D Z-space perspective tunnel showcase for the Oddlyyy Work page.
- * Styled in Tidal (#CDF5FD), Gallery (#FFFFFF), Lavender Rose (#A0E9FF), and Mulberry Wood (#020D33).
+ * Styled in Tidal (#F3EFE6), Gallery (#FFFFFF), Lavender Rose (#EAE4D8), and Mulberry Wood (#020D33).
  */
 export default function PerspectiveTunnelHero({
   items = DEFAULT_ITEMS,
@@ -246,7 +246,7 @@ export default function PerspectiveTunnelHero({
           </p>
           <h1 className="mt-3 font-display text-6xl uppercase tracking-[-0.02em] text-[#020D33] sm:text-7xl">
             {headlineTop}{" "}
-            <span className="inline-block rounded-full bg-[#116AF8] px-5 py-0.5 font-serif italic font-normal lowercase text-[#CDF5FD]">
+            <span className="inline-block rounded-full bg-[#116AF8] px-5 py-0.5 font-serif italic font-normal lowercase text-[#F3EFE6]">
               {headlineAccent}
             </span>
           </h1>
@@ -256,7 +256,7 @@ export default function PerspectiveTunnelHero({
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <div key={item.title} className="aspect-[4/5] overflow-hidden rounded-2xl border border-[#020D33]/20 bg-[#FFFFFF]">
+            <div key={item.title} className="aspect-[4/5] overflow-hidden rounded-2xl border border-[#020D33]/20 bg-[#FAF8F3]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.src} alt={item.title} className="h-full w-full object-cover" />
             </div>
@@ -273,7 +273,7 @@ export default function PerspectiveTunnelHero({
       className="relative h-[320vh] w-full bg-transparent"
     >
       <div
-        className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.75)_0%,rgba(205,245,253,0.92)_62%,rgba(160,233,255,0.35)_100%)] text-[#020D33] select-none"
+        className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.75)_0%,rgba(243,239,230,0.92)_62%,rgba(234,228,216,0.35)_100%)] text-[#020D33] select-none"
         style={{
           perspective: stage.isMobile ? "900px" : "1200px",
           transformStyle: "preserve-3d",
@@ -291,7 +291,7 @@ export default function PerspectiveTunnelHero({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(160,233,255,0.28)_0%,transparent_65%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(234,228,216,0.28)_0%,transparent_65%)]"
         />
 
         {/* Depth Ring Guides */}
@@ -310,7 +310,7 @@ export default function PerspectiveTunnelHero({
           ) : null}
           <h1 className="font-display text-6xl uppercase tracking-[-0.02em] leading-[0.9] text-[#020D33] sm:text-7xl md:text-8xl">
             {headlineTop}{" "}
-            <span className="mt-2 inline-block rounded-full bg-[#116AF8] px-6 py-0.5 font-serif italic font-normal lowercase text-[#CDF5FD] shadow-[0_12px_32px_rgba(2,13,51,0.22)]">
+            <span className="mt-2 inline-block rounded-full bg-[#116AF8] px-6 py-0.5 font-serif italic font-normal lowercase text-[#F3EFE6] shadow-[0_12px_32px_rgba(2,13,51,0.22)]">
               {headlineAccent}
             </span>
           </h1>

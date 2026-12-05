@@ -43,9 +43,9 @@ export const Header: React.FC = () => {
           isHome
             ? isFloatingHome
               ? "py-3 bg-transparent pointer-events-none"
-              : "bg-[#CDF5FD]/85 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#020D33]/10"
+              : "bg-[#F3EFE6]/85 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#020D33]/10"
             : cn(
-                "border-b border-[#020D33]/12 bg-[#FFFFFF]/92 backdrop-blur-md",
+                "border-b border-[#020D33]/12 bg-[#FAF8F3]/92 backdrop-blur-md",
                 isScrolled ? "shadow-sm py-2" : "py-2.5 sm:py-3"
               )
         )}
@@ -54,7 +54,7 @@ export const Header: React.FC = () => {
           className={cn(
             "mx-auto flex items-center justify-between transition-all duration-300",
             isFloatingHome
-              ? "max-w-4xl px-4 sm:px-5 py-2 gap-3 lg:gap-5 rounded-full bg-[#FFFFFF]/92 backdrop-blur-md border border-[#020D33]/12 shadow-[0_12px_36px_rgba(2,13,51,0.10)] pointer-events-auto"
+              ? "max-w-4xl px-4 sm:px-5 py-2 gap-3 lg:gap-5 rounded-full bg-[#FAF8F3]/92 backdrop-blur-md border border-[#020D33]/12 shadow-[0_12px_36px_rgba(2,13,51,0.10)] pointer-events-auto"
               : "max-w-7xl px-4 sm:px-6 lg:px-8"
           )}
         >
@@ -110,7 +110,7 @@ export const Header: React.FC = () => {
                       className={cn(
                         "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-150 -z-10",
                         isHome ? "rounded-full" : "rounded-t-md",
-                        "bg-[#A0E9FF]/45"
+                        "bg-[#EAE4D8]/80"
                       )}
                       aria-hidden="true"
                     />
@@ -119,7 +119,7 @@ export const Header: React.FC = () => {
                     className={cn(
                       "w-1.5 h-1.5 rounded-full transition-colors duration-150",
                       active
-                        ? "bg-[#A0E9FF]"
+                        ? "bg-[#CDF5FD]"
                         : "bg-[#020D33]/35 group-hover:bg-[#116AF8]"
                     )}
                   />
@@ -137,7 +137,7 @@ export const Header: React.FC = () => {
               size="xs"
             >
               <span>{isHome ? "Let's Talk" : primaryNavCta.label}</span>
-              <span className="inline-block transition-transform duration-200 text-[#A0E9FF]">
+              <span className="inline-block transition-transform duration-200 text-[#CDF5FD]">
                 ✦
               </span>
             </ShinyButton>
@@ -154,7 +154,7 @@ export const Header: React.FC = () => {
               onClick={() => setIsMobileMenuOpen(true)}
               aria-expanded={isMobileMenuOpen}
               aria-label="Open mobile navigation menu"
-              className="w-9 h-9 rounded-full border border-[#020D33]/20 bg-[#FFFFFF] flex items-center justify-center text-[#020D33] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#116AF8]"
+              className="w-9 h-9 rounded-full border border-[#020D33]/20 bg-[#FAF8F3] flex items-center justify-center text-[#020D33] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#116AF8]"
             >
               <Menu className="w-4 h-4" />
             </button>

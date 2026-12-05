@@ -35,34 +35,34 @@ interface CaseStudyArtDirection {
 const CASE_ART_DIRECTION: Record<string, CaseStudyArtDirection> = {
   "the-chess-project": {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(160,233,255,0.45)_0%,#FFFFFF_58%,#EAFBFF_100%)]",
+      "bg-[radial-gradient(circle_at_50%_18%,rgba(234,228,216,0.45)_0%,#FFFFFF_58%,#EAE4D8_100%)]",
     accentText: "text-[#116AF8]",
     pillBg: "bg-[#116AF8] text-[#FFFFFF]",
-    surfaceCard: "border-[#020D33]/12 bg-[#FFFFFF] text-[#020D33]",
+    surfaceCard: "border-[#020D33]/12 bg-[#FAF8F3] text-[#020D33]",
     editorialTag: "EDTECH ECOSYSTEM / LIVEKIT + VIDEO LEARNING",
   },
   "meraki-designs": {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(205,245,253,0.65)_0%,#FFFFFF_62%,#EAFBFF_100%)]",
+      "bg-[radial-gradient(circle_at_50%_18%,rgba(243,239,230,0.65)_0%,#FFFFFF_62%,#EAE4D8_100%)]",
     accentText: "text-[#116AF8]",
     pillBg: "bg-[#020D33] text-[#FFFFFF]",
-    surfaceCard: "border-[#020D33]/12 bg-[#FFFFFF] text-[#020D33]",
+    surfaceCard: "border-[#020D33]/12 bg-[#FAF8F3] text-[#020D33]",
     editorialTag: "SPATIAL ARCHITECTURE / EDITORIAL EXPERIENCE",
   },
   "chicago-yachts": {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(160,233,255,0.4)_0%,#FFFFFF_60%,#CDF5FD_100%)]",
+      "bg-[radial-gradient(circle_at_50%_18%,rgba(234,228,216,0.4)_0%,#FFFFFF_60%,#F3EFE6_100%)]",
     accentText: "text-[#116AF8]",
     pillBg: "bg-[#116AF8] text-[#FFFFFF]",
-    surfaceCard: "border-[#020D33]/12 bg-[#FFFFFF] text-[#020D33]",
+    surfaceCard: "border-[#020D33]/12 bg-[#FAF8F3] text-[#020D33]",
     editorialTag: "LUXURY MARITIME / CHARTER BOOKING ENGINE",
   },
   payzero: {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(205,245,253,0.6)_0%,#FFFFFF_62%,#EAFBFF_100%)]",
+      "bg-[radial-gradient(circle_at_50%_18%,rgba(243,239,230,0.6)_0%,#FFFFFF_62%,#EAE4D8_100%)]",
     accentText: "text-[#116AF8]",
     pillBg: "bg-[#020D33] text-[#FFFFFF]",
-    surfaceCard: "border-[#020D33]/12 bg-[#FFFFFF] text-[#020D33]",
+    surfaceCard: "border-[#020D33]/12 bg-[#FAF8F3] text-[#020D33]",
     editorialTag: "RENEWABLE ENERGY / CORPORATE PLATFORM",
   },
 };
@@ -130,7 +130,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/work"
-                className="inline-flex items-center gap-2 rounded-full border border-[#020D33]/25 bg-[#FFFFFF]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#020D33] transition-colors hover:bg-[#116AF8] hover:text-[#CDF5FD]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#020D33]/25 bg-[#FAF8F3]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#020D33] transition-colors hover:bg-[#116AF8] hover:text-[#F3EFE6]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>All Work</span>
@@ -163,7 +163,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
                 <Magnetic strength={0.18}>
                   <ShinyButton href={`/contact?project=${project.slug}`} variant="blue" size="sm">
                     <span>Build Similar</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#CDF5FD]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#F3EFE6]" />
                   </ShinyButton>
                 </Magnetic>
               </div>
@@ -212,7 +212,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div
           data-case-media
-          className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] border border-[#020D33]/20 bg-[#FFFFFF] shadow-2xl"
+          className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] border border-[#020D33]/20 bg-[#FAF8F3] shadow-2xl"
         >
           <Image
             src={coverImage}
@@ -289,7 +289,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
               <div
                 key={`${imgSrc}-${idx}`}
                 data-case-media
-                className="relative aspect-[16/10] overflow-hidden rounded-[22px] border border-[#020D33]/20 bg-[#FFFFFF]"
+                className="relative aspect-[16/10] overflow-hidden rounded-[22px] border border-[#020D33]/20 bg-[#FAF8F3]"
               >
                 <Image
                   src={imgSrc}
@@ -308,7 +308,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-[24px] border border-[#020D33]/15 bg-[#020D33] p-6 sm:p-8 text-[#FFFFFF]">
-            <h2 className="font-display text-2xl uppercase tracking-[-0.015em] text-[#CDF5FD] sm:text-[26px]">
+            <h2 className="font-display text-2xl uppercase tracking-[-0.015em] text-[#F3EFE6] sm:text-[26px]">
               DELIVERABLES
             </h2>
             <ul className="mt-5 space-y-3">
@@ -317,14 +317,14 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
                   key={item}
                   className="flex items-start gap-3 text-[15px] leading-[1.55] text-[#FFFFFF]/95 sm:text-[16px]"
                 >
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#CDF5FD]" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F3EFE6]" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[24px] border border-[#020D33]/15 bg-[#FFFFFF] p-6 sm:p-8 text-[#020D33]">
+          <div className="flex flex-col justify-between rounded-[24px] border border-[#020D33]/15 bg-[#FAF8F3] p-6 sm:p-8 text-[#020D33]">
             <div>
               <h2 className="font-display text-2xl uppercase tracking-[-0.015em] text-[#020D33] sm:text-[26px]">
                 TECHNOLOGIES &amp; ARCHITECTURE
@@ -375,7 +375,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
             <TiltedPaper key={rel.slug} maxTilt={4}>
               <Link
                 href={`/work/${rel.slug}`}
-                className="group flex flex-col overflow-hidden rounded-[22px] border border-[#020D33]/15 bg-[#FFFFFF] p-5 text-[#020D33] transition-colors hover:border-[#020D33]"
+                className="group flex flex-col overflow-hidden rounded-[22px] border border-[#020D33]/15 bg-[#FAF8F3] p-5 text-[#020D33] transition-colors hover:border-[#020D33]"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#020D33]/10">
                   <Image
@@ -410,7 +410,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
         headline={
           <>
             Inspired by{" "}
-            <span className="font-serif italic font-normal text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
+            <span className="font-serif italic font-normal text-[#020D33] underline decoration-[#EAE4D8] decoration-2 underline-offset-[8px]">
               {project.title}?
             </span>
           </>

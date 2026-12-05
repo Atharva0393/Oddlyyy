@@ -42,9 +42,9 @@ const Card = ({
   colors: customColors,
 }: CardProps) => {
   const defaultBgColors = {
-    gallery: "bg-[#FFFFFF]",
-    tidal: "bg-[#EAFBFF]",
-    lavender: "bg-[#CDF5FD]/65",
+    gallery: "bg-[#FAF8F3]",
+    tidal: "bg-[#EAE4D8]",
+    lavender: "bg-[#F3EFE6]/65",
   };
   const defaultTextColors = {
     gallery: "text-[#020D33]",
@@ -78,7 +78,7 @@ const Card = ({
           <h3 className="mb-2.5 font-display text-[26px] uppercase leading-[1.02] tracking-[-0.015em] text-[#020D33]">
             {title}
           </h3>
-          <p className="font-primary text-[15px] leading-[1.58] text-[#33466F]">
+          <p className="font-primary text-[15px] leading-[1.58] text-[#35445F]">
             {description}
           </p>
         </div>
@@ -160,7 +160,7 @@ export default function HowItWorks({
   return (
     <LazyMotion features={domAnimation}>
       <div
-        className={`relative overflow-hidden rounded-[28px] border border-[#020D33]/12 bg-[#FFFFFF]/80 px-5 py-10 sm:px-8 md:py-16 ${className}`}
+        className={`relative overflow-hidden rounded-[28px] border border-[#020D33]/12 bg-[#FAF8F3]/80 px-5 py-10 sm:px-8 md:py-16 ${className}`}
       >
         {/* Subtle notebook rule texture */}
         <div

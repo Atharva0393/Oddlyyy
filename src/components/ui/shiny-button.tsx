@@ -44,28 +44,28 @@ const VARIANT_PRESETS: Record<
   }
 > = {
   cream: {
-    fillColor: "#FFFFFF",
+    fillColor: "#FAF8F3",
     insetColor: "rgba(2, 13, 51, 0.14)",
     labelColor: "#020D33",
     accentColor: "#116AF8",
-    accentSoftColor: "#A0E9FF",
+    accentSoftColor: "#EAE4D8",
   },
   dark: {
     fillColor: "#020D33",
-    insetColor: "rgba(255, 255, 255, 0.18)",
-    labelColor: "#FFFFFF",
-    accentColor: "#A0E9FF",
+    insetColor: "rgba(250, 248, 243, 0.18)",
+    labelColor: "#FAF8F3",
+    accentColor: "#CDF5FD",
     accentSoftColor: "#20BCED",
   },
   blue: {
     fillColor: "#116AF8",
-    insetColor: "rgba(255, 255, 255, 0.22)",
-    labelColor: "#FFFFFF",
-    accentColor: "#A0E9FF",
+    insetColor: "rgba(250, 248, 243, 0.22)",
+    labelColor: "#FAF8F3",
+    accentColor: "#CDF5FD",
     accentSoftColor: "#20BCED",
   },
   ghost: {
-    fillColor: "#EAFBFF",
+    fillColor: "#EAE4D8",
     insetColor: "rgba(2, 13, 51, 0.16)",
     labelColor: "#020D33",
     accentColor: "#116AF8",

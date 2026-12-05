@@ -71,7 +71,7 @@ export function RedesignCapabilityTicker() {
     <section
       ref={sectionRef}
       aria-label="Oddlyyy capabilities"
-      className="overflow-hidden border-y border-[#020D33]/12 bg-[#FFFFFF]/90 py-5 sm:py-6"
+      className="overflow-hidden border-y border-[#020D33]/12 bg-[#FAF8F3]/90 py-5 sm:py-6"
     >
       {isReduced ? (
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-3 px-5 sm:px-8">

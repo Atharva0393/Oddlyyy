@@ -29,7 +29,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Bespoke Next.js, WebGL, and interactive product websites engineered for speed and memorability.",
     deliverables: ["Design Systems", "3D & Motion Web", "Custom CMS & E-commerce"],
-    accentBg: "bg-[#FFFFFF] text-[#020D33]",
+    accentBg: "bg-[#FAF8F3] text-[#020D33]",
   },
   {
     slug: "ai-automation",
@@ -38,7 +38,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Practical AI agents, internal knowledge tools, and workflow pipelines that remove repetitive manual work.",
     deliverables: ["Custom AI Agents", "RAG & Knowledge Bases", "API Orchestration"],
-    accentBg: "bg-[#EAFBFF] text-[#020D33]",
+    accentBg: "bg-[#EAE4D8] text-[#020D33]",
   },
   {
     slug: "brand-identity",
@@ -47,7 +47,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Distinctive visual systems, typography, logos, and art direction that refuse to blend into category templates.",
     deliverables: ["Visual Identity", "Logo & Marks", "Brand Guidelines"],
-    accentBg: "bg-[#FFFFFF] text-[#020D33]",
+    accentBg: "bg-[#FAF8F3] text-[#020D33]",
   },
   {
     slug: "content-campaigns",
@@ -56,7 +56,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Launch narratives, editorial copywriting, and campaign assets built to earn attention without generic noise.",
     deliverables: ["Launch Campaigns", "Art Direction", "Editorial Copy"],
-    accentBg: "bg-[#EAFBFF] text-[#020D33]",
+    accentBg: "bg-[#EAE4D8] text-[#020D33]",
   },
   {
     slug: "the-odd-jobs",
@@ -65,7 +65,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Experimental prototypes, interactive microsites, and unconventional creative engineering challenges.",
     deliverables: ["R&D Prototypes", "Interactive Stunts", "Custom Integrations"],
-    accentBg: "bg-[#FFFFFF] text-[#020D33]",
+    accentBg: "bg-[#FAF8F3] text-[#020D33]",
   },
   {
     slug: "business-systems",
@@ -74,7 +74,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Tailored internal dashboards, portals, and operational tooling designed around how your team actually works.",
     deliverables: ["Client Portals", "Internal Dashboards", "Workflow Tooling"],
-    accentBg: "bg-[#EAFBFF] text-[#020D33]",
+    accentBg: "bg-[#EAE4D8] text-[#020D33]",
   },
   {
     slug: "mobile-app-development",
@@ -83,7 +83,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Fast, tactile iOS and Android applications crafted with native-feeling motion and clean backend architecture.",
     deliverables: ["iOS & Android", "Product UX", "API & Sync"],
-    accentBg: "bg-[#FFFFFF] text-[#020D33]",
+    accentBg: "bg-[#FAF8F3] text-[#020D33]",
   },
 ];
 
@@ -198,7 +198,7 @@ export function ServicesPreview() {
                   >
                     <span
                       className={`font-mono text-xs font-bold transition-colors duration-300 ${
-                        isSelected ? "text-[#116AF8]" : "text-[#33466F]"
+                        isSelected ? "text-[#116AF8]" : "text-[#35445F]"
                       }`}
                     >
                       {service.num}
@@ -207,7 +207,7 @@ export function ServicesPreview() {
                       className={`font-sans text-xl font-bold tracking-tight transition-colors duration-300 sm:text-2xl ${
                         isSelected
                           ? "text-[#020D33]"
-                          : "text-[#33466F] group-hover:text-[#116AF8]"
+                          : "text-[#35445F] group-hover:text-[#116AF8]"
                       }`}
                     >
                       {service.title}
@@ -262,7 +262,7 @@ export function ServicesPreview() {
                       {activeService.deliverables.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-[#020D33]/12 bg-[#CDF5FD] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#020D33]"
+                          className="rounded-full border border-[#020D33]/12 bg-[#F3EFE6] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#020D33]"
                         >
                           {item}
                         </span>

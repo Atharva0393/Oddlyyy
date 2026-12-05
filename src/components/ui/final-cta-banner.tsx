@@ -44,8 +44,8 @@ export default function FinalCtaBanner({
 }: FinalCtaBannerProps) {
   const surfaceBg =
     surface === "tidal"
-      ? "bg-[#EAFBFF] border-[#116AF8]/20"
-      : "bg-[#FFFFFF] border-[#020D33]/12";
+      ? "bg-[#EAE4D8] border-[#020D33]/12"
+      : "bg-[#FAF8F3] border-[#020D33]/12";
 
   if (variant === "inline") {
     return (
@@ -64,7 +64,7 @@ export default function FinalCtaBanner({
               {heading}
             </h2>
             {body && (
-              <p className="mt-2 font-primary text-[15px] leading-[1.6] text-[#33466F] sm:text-[16px]">
+              <p className="mt-2 font-primary text-[15px] leading-[1.6] text-[#35445F] sm:text-[16px]">
                 {body}
               </p>
             )}
@@ -73,7 +73,7 @@ export default function FinalCtaBanner({
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <ShinyButton href={primaryHref} variant="blue" size="sm">
               <span>{primaryLabel}</span>
-              <ArrowUpRight className="h-4 w-4 text-[#A0E9FF]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-[#EAE4D8]" aria-hidden="true" />
             </ShinyButton>
           </div>
         </div>
@@ -102,14 +102,14 @@ export default function FinalCtaBanner({
 
             <div className="lg:col-span-5 lg:border-l lg:border-[#020D33]/12 lg:pl-10">
               {body && (
-                <p className="font-primary text-[17px] leading-[1.6] text-[#33466F] sm:text-[18px]">
+                <p className="font-primary text-[17px] leading-[1.6] text-[#35445F] sm:text-[18px]">
                   {body}
                 </p>
               )}
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <ShinyButton href={primaryHref} variant="blue" size="md">
                   <span>{primaryLabel}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#A0E9FF]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-[#EAE4D8]" aria-hidden="true" />
                 </ShinyButton>
                 {secondaryLabel && secondaryHref && (
                   <ShinyButton href={secondaryHref} variant="cream" size="md">
@@ -142,7 +142,7 @@ export default function FinalCtaBanner({
           </h2>
 
           {body && (
-            <p className="mt-5 max-w-xl font-primary text-[17px] leading-[1.6] text-[#33466F] sm:text-[19px]">
+            <p className="mt-5 max-w-xl font-primary text-[17px] leading-[1.6] text-[#35445F] sm:text-[19px]">
               {body}
             </p>
           )}
@@ -150,7 +150,7 @@ export default function FinalCtaBanner({
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <ShinyButton href={primaryHref} variant="blue" size="lg">
               <span>{primaryLabel}</span>
-              <ArrowUpRight className="h-4 w-4 text-[#A0E9FF]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-[#EAE4D8]" aria-hidden="true" />
             </ShinyButton>
             {secondaryLabel && secondaryHref && (
               <ShinyButton href={secondaryHref} variant="cream" size="lg">

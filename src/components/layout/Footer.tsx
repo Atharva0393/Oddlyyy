@@ -12,8 +12,8 @@ export const Footer: React.FC = () => {
       name="Be the exception."
       logoHref="/"
       logo={<OddlyyyLogo size="sm" variant="ink" interactive={false} />}
-      sheet="#CDF5FD"
-      paper="#EAFBFF"
+      sheet="#EAE4D8"
+      paper="#FAF8F3"
       sheetInk="#020D33"
       paperInk="#020D33"
       pinColor="#116AF8"

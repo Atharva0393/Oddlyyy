@@ -130,7 +130,7 @@ export function StudioProof() {
       aria-labelledby="studio-proof-heading"
       className="bg-transparent px-2.5 sm:px-5 py-6"
     >
-      <div className="mx-auto max-w-[1440px] rounded-[28px] md:rounded-[36px] border border-[#020D33]/12 bg-[#FFFFFF] px-6 py-14 text-[#020D33] sm:px-10 sm:py-18 lg:px-14 lg:py-24 shadow-[0_24px_80px_rgba(2,13,51,0.08)]">
+      <div className="mx-auto max-w-[1440px] rounded-[28px] md:rounded-[36px] border border-[#020D33]/12 bg-[#FAF8F3] px-6 py-14 text-[#020D33] sm:px-10 sm:py-18 lg:px-14 lg:py-24 shadow-[0_24px_80px_rgba(2,13,51,0.08)]">
         {/* Upper Editorial Headline */}
         <div className="border-b border-[#020D33]/12 pb-12 text-center lg:pb-14">
           <h2
@@ -168,7 +168,7 @@ export function StudioProof() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-block h-2.5 w-2.5 rounded-full bg-[#A0E9FF] ring-1 ring-[#116AF8]/35 transition-colors duration-300 group-hover:bg-[#116AF8]"
+                    className="inline-block h-2.5 w-2.5 rounded-full bg-[#EAE4D8] ring-1 ring-[#116AF8]/35 transition-colors duration-300 group-hover:bg-[#116AF8]"
                   />
                 </div>
 
@@ -182,7 +182,7 @@ export function StudioProof() {
                   {point.title}
                 </h3>
 
-                <p className="mt-3 font-primary text-[16px] leading-[1.6] text-[#33466F] sm:text-[17px]">
+                <p className="mt-3 font-primary text-[16px] leading-[1.6] text-[#35445F] sm:text-[17px]">
                   {point.description}
                 </p>
               </div>

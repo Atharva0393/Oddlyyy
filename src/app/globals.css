@@ -67,35 +67,35 @@
 
 @layer base {
   :root {
-    /* Official Airy Blue Brand Tokens */
-    --color-background: #CDF5FD;
-    --color-background-soft: #A0E9FF;
-    --color-surface: #FFFFFF;
-    --color-surface-secondary: #EAFBFF;
+    /* Official Warm Editorial Beige × Deep Navy × Electric Blue Brand Tokens */
+    --color-background: #F3EFE6;
+    --color-background-soft: #EAE4D8;
+    --color-surface: #FAF8F3;
+    --color-surface-secondary: #EAE4D8;
     --color-primary: #116AF8;
     --color-secondary: #20BCED;
-    --color-accent: #A0E9FF;
+    --color-accent: #CDF5FD;
     --color-text: #020D33;
-    --color-text-muted: #33466F;
+    --color-text-muted: #35445F;
     --color-border: rgba(2, 13, 51, 0.12);
 
-    --bg-paper: #FFFFFF;
-    --bg-paper-warm: #EAFBFF;
-    --bg-cream: #FFFFFF;
+    --bg-paper: #FAF8F3;
+    --bg-paper-warm: #EAE4D8;
+    --bg-cream: #FAF8F3;
     --text-ink: #020D33;
     --accent-terracotta: #116AF8;
     --electric-blue: #116AF8;
     --deep-cobalt: #020D33;
     --secondary-blue: #20BCED;
-    --soft-lavender: #A0E9FF;
-    --muted-blue-grey: #33466F;
-    --notebook-yellow: #EAFBFF;
-    --notebook-pink: #A0E9FF;
-    --notebook-mint: #CDF5FD;
+    --soft-lavender: #CDF5FD;
+    --muted-blue-grey: #35445F;
+    --notebook-yellow: #EAE4D8;
+    --notebook-pink: #CDF5FD;
+    --notebook-mint: #F3EFE6;
     --notebook-blue: #116AF8;
-    --notebook-lavender: #A0E9FF;
+    --notebook-lavender: #CDF5FD;
     --accent-lavender: #20BCED;
-    --bg-mint: #CDF5FD;
+    --bg-mint: #F3EFE6;
 
     /* Global Typography Architecture: Anton (Condensed Display) x Bodoni Moda (Editorial Serif) x DM Sans (Body) */
     --font-display: var(--font-anton), 'Arial Narrow', Impact, sans-serif;
@@ -106,28 +106,28 @@
     --font-welcome: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-retro: var(--font-yellowtail), var(--font-accent), cursive;
 
-    /* Standard component color tokens (Pale Blue canvas with Deep Navy & Electric Blue contrast) */
-    --background: #CDF5FD;
+    /* Standard component color tokens (Warm Beige canvas with Deep Navy & Bright Blue accents) */
+    --background: #F3EFE6;
     --foreground: #020D33;
-    --surface: #FFFFFF;
+    --surface: #FAF8F3;
     --color-foreground: #020D33;
-    --color-muted-foreground: #33466F;
-    --color-card: #FFFFFF;
+    --color-muted-foreground: #35445F;
+    --color-card: #FAF8F3;
 
-    --card: #FFFFFF;
+    --card: #FAF8F3;
     --card-foreground: #020D33;
-    --popover: #FFFFFF;
+    --popover: #FAF8F3;
     --popover-foreground: #020D33;
     --primary: #116AF8;
-    --primary-foreground: #FFFFFF;
-    --secondary: #A0E9FF;
+    --primary-foreground: #FAF8F3;
+    --secondary: #EAE4D8;
     --secondary-foreground: #020D33;
-    --muted: #EAFBFF;
-    --muted-foreground: #33466F;
-    --accent: #A0E9FF;
+    --muted: #EAE4D8;
+    --muted-foreground: #35445F;
+    --accent: #CDF5FD;
     --accent-foreground: #020D33;
     --destructive: #116AF8;
-    --destructive-foreground: #FFFFFF;
+    --destructive-foreground: #FAF8F3;
     --border: rgba(2, 13, 51, 0.12);
     --input: rgba(2, 13, 51, 0.18);
     --ring: #116AF8;
@@ -135,8 +135,8 @@
     /* Chart / Accent tokens */
     --chart-1: #116AF8;
     --chart-2: #20BCED;
-    --chart-3: #A0E9FF;
-    --chart-4: #FFFFFF;
+    --chart-3: #CDF5FD;
+    --chart-4: #FAF8F3;
     --chart-5: #020D33;
   }
 
@@ -148,12 +148,12 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #CDF5FD;
+    background-color: #F3EFE6;
     color: #020D33;
   }
 
   body {
-    background-color: #CDF5FD;
+    background-color: #F3EFE6;
     color: #020D33;
     font-family: var(--font-primary);
     min-height: 100vh;
@@ -162,14 +162,14 @@
 
   ::selection {
     background-color: #116AF8;
-    color: #FFFFFF;
+    color: #FAF8F3;
   }
 }
 
 @layer utilities {
   /* Notebook Ruled Background */
   .bg-notebook-ruled {
-    background-color: #FFFFFF;
+    background-color: #FAF8F3;
     background-image: repeating-linear-gradient(
       transparent,
       transparent 31px,
@@ -180,11 +180,11 @@
   }
 
   .bg-notebook-paper {
-    background-color: #FFFFFF;
+    background-color: #FAF8F3;
   }
 
   .bg-notebook-warm {
-    background-color: #EAFBFF;
+    background-color: #EAE4D8;
   }
 
   /* Typography Utilities: Recoleta x Berthold Pairing */

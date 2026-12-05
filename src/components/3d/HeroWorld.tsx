@@ -17,8 +17,8 @@ const StaticHeroFallback: React.FC = () => (
     data-hero-fallback
     className="w-full h-full flex items-center justify-center"
   >
-    <div className="w-28 h-28 md:w-44 md:h-44 rounded-full bg-[#FFFFFF] border-2 border-[#116AF8] shadow-[0_24px_60px_rgba(2,13,51,0.16)] flex items-center justify-center">
-      <div className="w-14 h-14 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-[#CDF5FD] to-[#A0E9FF] border-2 border-[#020D33] -rotate-12 shadow-[6px_6px_0px_#020D33] flex items-center justify-center text-2xl md:text-3xl font-bold text-[#020D33]">
+    <div className="w-28 h-28 md:w-44 md:h-44 rounded-full bg-[#FAF8F3] border-2 border-[#116AF8] shadow-[0_24px_60px_rgba(2,13,51,0.14)] flex items-center justify-center">
+      <div className="w-14 h-14 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-[#F3EFE6] to-[#EAE4D8] border-2 border-[#020D33] -rotate-12 shadow-[6px_6px_0px_#020D33] flex items-center justify-center text-2xl md:text-3xl font-bold text-[#020D33]">
         ✳
       </div>
     </div>
@@ -53,7 +53,7 @@ export const HeroWorld: React.FC<HeroWorldProps> = ({
         <Lightformer
           form="rect"
           intensity={2.4}
-          color="#FFFFFF"
+          color="#FAF8F3"
           position={[4, 4, 4]}
           scale={[6, 4, 1]}
           target={[0, 0, 0]}
@@ -61,14 +61,14 @@ export const HeroWorld: React.FC<HeroWorldProps> = ({
         <Lightformer
           form="rect"
           intensity={1.5}
-          color="#A0E9FF"
+          color="#F3EFE6"
           position={[-5, 2, 2]}
           scale={[5, 4, 1]}
           target={[0, 0, 0]}
         />
         <Lightformer
           form="ring"
-          intensity={1.2}
+          intensity={1.0}
           color="#116AF8"
           position={[0, -4, 3]}
           scale={[5, 5, 1]}
@@ -77,14 +77,14 @@ export const HeroWorld: React.FC<HeroWorldProps> = ({
       </Environment>
 
       {/* 3-point studio lighting */}
-      <ambientLight intensity={0.65} color="#EAFBFF" />
-      <directionalLight position={[4, 5, 6]} intensity={1.7} color="#FFFFFF" />
+      <ambientLight intensity={0.65} color="#FAF8F3" />
+      <directionalLight position={[4, 5, 6]} intensity={1.7} color="#FAF8F3" />
       <directionalLight
         position={[-5, -2, 3]}
         intensity={0.9}
-        color="#A0E9FF"
+        color="#EAE4D8"
       />
-      <pointLight position={[0, -3.5, 2.5]} intensity={1.1} color="#20BCED" />
+      <pointLight position={[0, -3.5, 2.5]} intensity={0.9} color="#20BCED" />
 
       <CameraRig
         scrollProgressRef={scrollProgressRef}

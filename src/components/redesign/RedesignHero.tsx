@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { ArrowUpRight, Play } from "lucide-react";
 import ShinyButton from "@/components/ui/shiny-button";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -15,35 +14,20 @@ import {
   GSAP_MEDIA,
 } from "@/components/motion";
 
-const SilkSpiderCursor = dynamic(
-  () => import("@/components/ui/silk-spider-cursor"),
-  { ssr: false }
-);
-
 const CYCLING_WORDS = ["digital", "websites", "brands", "systems"];
 
 const MOBILE_PROOF = [
-  { title: "07 Disciplines", sub: "Web, AI, Brand & Apps", bg: "bg-[#FFFFFF] text-[#020D33]" },
-  { title: "Direct Makers", sub: "Zero account layers", bg: "bg-[#EAFBFF] text-[#020D33]" },
-  { title: "04 Flagships", sub: "Live client builds", bg: "bg-[#CDF5FD] text-[#020D33]" },
-  { title: "Remote-First", sub: "Independent studio", bg: "bg-[#FFFFFF] text-[#020D33]" },
+  { title: "07 Disciplines", sub: "Web, AI, Brand & Apps", bg: "bg-[#FAF8F3] text-[#020D33]" },
+  { title: "Direct Makers", sub: "Zero account layers", bg: "bg-[#EAE4D8] text-[#020D33]" },
+  { title: "04 Flagships", sub: "Live client builds", bg: "bg-[#F3EFE6] text-[#020D33]" },
+  { title: "Remote-First", sub: "Independent studio", bg: "bg-[#FAF8F3] text-[#020D33]" },
 ];
 
 export const RedesignHero: React.FC = () => {
   const prefersReduced = !!useReducedMotion();
   const [wordIndex, setWordIndex] = useState(0);
-  const [enableInteractiveSpider, setEnableInteractiveSpider] = useState(false);
-  const [spiderSupported, setSpiderSupported] = useState(true);
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setEnableInteractiveSpider(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -87,7 +71,7 @@ export const RedesignHero: React.FC = () => {
     >
       <div
         ref={cardRef}
-        className="relative max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-[radial-gradient(circle_at_78%_16%,rgba(160,233,255,0.48)_0%,rgba(234,251,255,0.92)_48%,#CDF5FD_100%)] border border-[#020D33]/12 overflow-hidden px-5 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-11 text-[#020D33] min-h-[calc(100svh-5.75rem)] flex flex-col justify-between will-change-transform shadow-[0_24px_80px_rgba(2,13,51,0.10)]"
+        className="relative max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-[radial-gradient(circle_at_78%_16%,rgba(234,228,216,0.48)_0%,rgba(250,248,243,0.92)_48%,#F3EFE6_100%)] border border-[#020D33]/12 overflow-hidden px-5 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-11 text-[#020D33] min-h-[calc(100svh-5.75rem)] flex flex-col justify-between will-change-transform shadow-[0_24px_80px_rgba(2,13,51,0.10)]"
       >
         {/* Delicate White Architectural Web & Thread Graphics */}
         <svg
@@ -139,83 +123,6 @@ export const RedesignHero: React.FC = () => {
           <circle cx="1072" cy="134" r="1.8" fill="#20BCED" fillOpacity="0.7" />
           <circle cx="1296" cy="172" r="1.6" fill="#020D33" fillOpacity="0.45" />
         </svg>
-
-        {/* Interactive 3D Jumping Spider + Verlet Silk Strands (Desktop & Tablet, WebGL) */}
-        {enableInteractiveSpider && spiderSupported && (
-          <SilkSpiderCursor
-            position="absolute"
-            zIndex={15}
-            anchorSelector="[data-silk-anchor]"
-            silkColor="#020D33"
-            bounceColor="#A0E9FF"
-            shadowColor="#020D33"
-            seedWebs={3}
-            maxThreads={45}
-            maxDpr={1.5}
-            fly={false}
-            enter={!prefersReduced}
-            onUnsupported={() => setSpiderSupported(false)}
-          />
-        )}
-
-        {/* Fallback SVG Spider Character (Mobile or when WebGL is unavailable) */}
-        {(!enableInteractiveSpider || !spiderSupported) && (
-          <motion.div
-            aria-hidden="true"
-            animate={
-              prefersReduced
-                ? undefined
-                : {
-                    y: [0, 8, 0],
-                    rotate: [0, 1.5, -1, 0],
-                  }
-            }
-            transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-            className="hidden md:flex flex-col items-center pointer-events-none absolute right-14 lg:right-24 top-0 z-10 select-none"
-          >
-          {/* Silk drop thread */}
-          <div className="w-px h-14 lg:h-20 bg-gradient-to-b from-[#020D33]/70 to-[#020D33]/25" />
-          {/* Stylised 3D-shaded Jumping Spider SVG */}
-          <svg
-            width="86"
-            height="78"
-            viewBox="0 0 86 78"
-            fill="none"
-            className="drop-shadow-[0_14px_20px_rgba(2,13,51,0.3)]"
-          >
-            {/* Legs Left */}
-            <path d="M35 34 L16 20 L8 31" stroke="#020D33" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M33 39 L12 36 L6 49" stroke="#020D33" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M34 44 L15 51 L11 65" stroke="#020D33" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M36 48 L22 61 L20 73" stroke="#020D33" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            {/* Legs Right */}
-            <path d="M51 34 L70 20 L78 31" stroke="#020D33" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M53 39 L74 36 L80 49" stroke="#020D33" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M52 44 L71 51 L75 65" stroke="#020D33" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M50 48 L64 61 L66 73" stroke="#020D33" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            {/* Abdomen */}
-            <ellipse cx="43" cy="24" rx="11.5" ry="13.5" fill="url(#spiderAbdomen)" />
-            {/* Cephalothorax */}
-            <ellipse cx="43" cy="43" rx="11" ry="9.5" fill="#020D33" />
-            {/* Pale Blue / Bright Cyan markings */}
-            <path d="M38 20 Q43 16 48 20" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" opacity="0.7" />
-            <circle cx="43" cy="26" r="2.3" fill="#A0E9FF" opacity="0.9" />
-            {/* Jumping spider glossy eyes */}
-            <circle cx="38.5" cy="48" r="3.4" fill="#020D33" stroke="#20BCED" strokeWidth="0.7" />
-            <circle cx="47.5" cy="48" r="3.4" fill="#020D33" stroke="#20BCED" strokeWidth="0.7" />
-            <circle cx="37.7" cy="47" r="1.1" fill="#FFFFFF" />
-            <circle cx="46.7" cy="47" r="1.1" fill="#FFFFFF" />
-            <circle cx="33.5" cy="46.5" r="1.6" fill="#020D33" />
-            <circle cx="52.5" cy="46.5" r="1.6" fill="#020D33" />
-            <defs>
-              <radialGradient id="spiderAbdomen" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 20) rotate(60) scale(18)">
-                <stop stopColor="#116AF8" />
-                <stop offset="1" stopColor="#020D33" />
-              </radialGradient>
-            </defs>
-          </svg>
-        </motion.div>
-        )}
 
         {/* TOP ROW: Editorial Tagline */}
         <div className="relative z-20 flex items-start justify-between gap-4 mb-3 md:mb-0">
@@ -278,7 +185,7 @@ export const RedesignHero: React.FC = () => {
         {/* BOTTOM ROW: Studio Pitch + Dual Pill CTAs */}
         <div className="relative z-20 flex flex-col md:flex-row md:items-end justify-between gap-5 pt-2 border-t border-[#020D33]/12">
           <Reveal immediate delay={0.3} y={12} className="max-w-md pt-3">
-            <p className="font-primary text-sm sm:text-base text-[#33466F] leading-relaxed">
+            <p className="font-primary text-sm sm:text-base text-[#35445F] leading-relaxed">
               An independent creative-tech studio crafting bespoke digital platforms,
               intelligent AI automations, and distinctive brand systems that refuse to blend in.
             </p>
@@ -288,7 +195,7 @@ export const RedesignHero: React.FC = () => {
             <Magnetic strength={0.2}>
               <ShinyButton href="/contact" variant="blue" size="md" className="flex-1 md:flex-initial">
                 <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4 text-[#A0E9FF]" />
+                <ArrowUpRight className="w-4 h-4 text-[#EAE4D8]" />
               </ShinyButton>
             </Magnetic>
 

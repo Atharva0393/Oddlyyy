@@ -588,8 +588,8 @@ export default function PushpinTearFooter({
   copyright = "© 2026 Oddlyyy. All rights reserved.",
   credit = "",
   handle = { label: "@oddlyyy.studio", href: "/contact" },
-  sheet = "#CDF5FD",
-  paper = "#EAFBFF",
+  sheet = "#EAE4D8",
+  paper = "#FAF8F3",
   sheetInk = "#020D33",
   paperInk = "#020D33",
   pinColor = "#116AF8",
@@ -870,15 +870,15 @@ export default function PushpinTearFooter({
 
   // ---- colours ----------------------------------------------------------------
   const pinBase = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(pinColor) ? pinColor : "#116AF8"
-  // flaps are the back of the sheet: soft icy-blue paper
-  const flapBase = mixHex(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(paper) ? paper : "#EAFBFF", "#CDF5FD", 0.35)
+  // flaps are the back of the sheet: warm off-white / soft beige paper
+  const flapBase = mixHex(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(paper) ? paper : "#FAF8F3", "#F3EFE6", 0.45)
   const vars = {
     height: typeof height === "number" ? height + "px" : height,
     "--tpf-sheet": sheet,
     "--tpf-paper": paper,
     "--tpf-on-sheet": sheetInk,
     "--tpf-on-paper": paperInk ?? sheetInk,
-    "--tpf-rim": mixHex(flapBase, "#CDF5FD", 0.5),
+    "--tpf-rim": mixHex(flapBase, "#FAF8F3", 0.55),
     "--tpf-sans": fontSans,
   } as React.CSSProperties
 
@@ -916,9 +916,9 @@ export default function PushpinTearFooter({
           </filter>
           {Array.from({ length: FLAPS * 2 }, (_, k) => (
             <linearGradient key={k} id={uid + "fg" + k} ref={(el) => { gradRefs.current[k] = el }} gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor={mixHex(flapBase, "#020D33", 0.24)} />
-              <stop offset=".5" stopColor={mixHex(flapBase, "#020D33", 0.07)} />
-              <stop offset="1" stopColor="#CDF5FD" />
+              <stop offset="0" stopColor={mixHex(flapBase, "#020D33", 0.22)} />
+              <stop offset=".5" stopColor={mixHex(flapBase, "#020D33", 0.06)} />
+              <stop offset="1" stopColor="#FAF8F3" />
             </linearGradient>
           ))}
           <path id={uid + "s"} ref={sheetRef} />

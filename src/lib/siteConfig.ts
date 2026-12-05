@@ -66,7 +66,7 @@ export const siteConfig = {
   ],
   creator: "Oddlyyy Creative Studio",
   publisher: "Oddlyyy Creative Studio",
-  themeColor: "#CDF5FD",
+  themeColor: "#F3EFE6",
   defaultOgImage: "/logo-preview.png",
 };
 

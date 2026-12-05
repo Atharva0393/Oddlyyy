@@ -112,7 +112,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
           smoothness={isMobile ? 3 : 6}
         >
           <meshPhysicalMaterial
-            color="#EAFBFF"
+            color="#FAF8F3"
             roughness={0.14}
             metalness={0.35}
             clearcoat={1}
@@ -144,13 +144,13 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         </mesh>
       </Float>
 
-      {/* 2. Frosted White Orbital Ring */}
+      {/* 2. Frosted Off-White Orbital Ring */}
       <mesh ref={ringRef} rotation={[Math.PI / 3, 0.2, 0]}>
         <torusGeometry
           args={[1.72, 0.095, isMobile ? 16 : 28, isMobile ? 48 : 96]}
         />
         <meshPhysicalMaterial
-          color="#FFFFFF"
+          color="#F3EFE6"
           roughness={0.12}
           metalness={0.2}
           clearcoat={1}
@@ -159,7 +159,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         />
       </mesh>
 
-      {/* 3. Dimensional Light Cyan Satellite */}
+      {/* 3. Dimensional Soft Beige Satellite */}
       <Float
         speed={prefersReduced ? 0 : 2.3}
         floatIntensity={prefersReduced ? 0 : 0.55}
@@ -167,7 +167,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         <mesh position={[-1.9, 0.95, 0.45]}>
           <icosahedronGeometry args={[0.31, 0]} />
           <meshPhysicalMaterial
-            color="#A0E9FF"
+            color="#EAE4D8"
             roughness={0.14}
             metalness={0.22}
             clearcoat={1}
