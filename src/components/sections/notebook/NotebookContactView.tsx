@@ -16,7 +16,7 @@ import {
   HandAnnotation,
   YellowNote,
 } from "@/components/ui/notebook";
-import { Reveal, ClipReveal, Magnetic } from "@/components/motion";
+import { Reveal, ClipReveal, Magnetic, TiltedPaper } from "@/components/motion";
 import { projectsData } from "@/content/projects";
 
 const serviceOptions = [
@@ -440,25 +440,27 @@ export const NotebookContactView: React.FC = () => {
           {/* Right Column: Studio Contact Plate & Sticky Notes */}
           <Reveal immediate delay={0.24} y={16} className="lg:col-span-5 space-y-8">
             {/* Direct Email Card */}
-            <div className="relative bg-[#FAF7F2] border border-[#222126] rounded-xl p-6 sm:p-7 shadow-[4px_4px_0px_#222126] rotate-1">
-              <WashiTape color="mint" className="absolute -top-3 right-8" angle={3} />
+            <TiltedPaper maxTilt={3}>
+              <div className="relative bg-[#FAF7F2] border border-[#222126] rounded-xl p-6 sm:p-7 shadow-[4px_4px_0px_#222126] rotate-1">
+                <WashiTape color="mint" className="absolute -top-3 right-8" angle={3} />
 
-              <span className="font-mono text-xs uppercase tracking-widest text-[#222126]/60 font-bold block mb-2">
-                DIRECT INBOX
-              </span>
+                <span className="font-mono text-xs uppercase tracking-widest text-[#222126]/60 font-bold block mb-2">
+                  DIRECT INBOX
+                </span>
 
-              <a
-                href="mailto:hello@oddlyyy.studio"
-                className="font-primary font-bold text-2xl sm:text-3xl text-[#222126] hover:text-terracotta transition-colors flex items-center justify-between group"
-              >
-                <span>hello@oddlyyy.studio</span>
-                <ArrowUpRight className="w-5 h-5 text-terracotta transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </a>
+                <a
+                  href="mailto:hello@oddlyyy.studio"
+                  className="font-primary font-bold text-2xl sm:text-3xl text-[#222126] hover:text-terracotta transition-colors flex items-center justify-between group"
+                >
+                  <span>hello@oddlyyy.studio</span>
+                  <ArrowUpRight className="w-5 h-5 text-terracotta transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </a>
 
-              <p className="font-primary text-xs sm:text-sm text-[#222126]/70 mt-2">
-                Prefer email directly? Send us your brief or questions anytime.
-              </p>
-            </div>
+                <p className="font-primary text-xs sm:text-sm text-[#222126]/70 mt-2">
+                  Prefer email directly? Send us your brief or questions anytime.
+                </p>
+              </div>
+            </TiltedPaper>
 
             {/* Studio Info Yellow Sticky Note */}
             <YellowNote title="STUDIO DESK" rotate={-2} tapeColor="pink">

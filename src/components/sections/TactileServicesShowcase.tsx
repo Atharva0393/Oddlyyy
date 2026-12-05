@@ -1,13 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BinderClip } from "@/components/ui/notebook/BinderClip";
 import { WashiTape } from "@/components/ui/notebook/WashiTape";
-import { Reveal, ClipReveal, StaggerGroup, StaggerItem, MOTION_EASINGS } from "@/components/motion";
+import {
+  Reveal,
+  SplitText,
+  TiltedPaper,
+  MOTION_EASINGS,
+  gsap,
+  useGSAP,
+  GSAP_MEDIA,
+} from "@/components/motion";
 
 // --- Torn Perforated Paper Top Edge Component ---
 const PerforatedTopEdge: React.FC<{
@@ -509,8 +517,75 @@ const SERVICES_CONFIG: PaperService[] = [
 ];
 
 export const TactileServicesShowcase: React.FC = () => {
+  const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackWrapperRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
+  const counterRef = useRef<HTMLSpanElement>(null);
+  const totalCards = SERVICES_CONFIG.length;
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current || !trackWrapperRef.current || !trackRef.current) return;
+      const mm = gsap.matchMedia();
+
+      mm.add(GSAP_MEDIA.desktopMotion, () => {
+        const track = trackRef.current;
+        const wrapper = trackWrapperRef.current;
+        if (!track || !wrapper) return;
+
+        const getDistance = () => Math.max(0, track.scrollWidth - wrapper.clientWidth + 24);
+
+        gsap.to(track, {
+          x: () => -getDistance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80px",
+            end: () => `+=${Math.max(600, getDistance() * 1.15)}`,
+            pin: true,
+            scrub: 0.75,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              if (progressRef.current) {
+                progressRef.current.style.transform = `scaleX(${self.progress})`;
+              }
+              if (counterRef.current) {
+                const current = Math.min(
+                  totalCards,
+                  Math.max(1, Math.round(self.progress * (totalCards - 1)) + 1)
+                );
+                counterRef.current.textContent = `${String(current).padStart(2, "0")} / ${String(
+                  totalCards
+                ).padStart(2, "0")}`;
+              }
+              // Give active card layered depth and subtle tilt
+              const cardEls = track.querySelectorAll<HTMLElement>("[data-service-card]");
+              cardEls.forEach((el, idx) => {
+                const targetP = idx / Math.max(1, totalCards - 1);
+                const dist = Math.min(1, Math.abs(self.progress - targetP) * 2.2);
+                const scale = 1.02 - dist * 0.06;
+                const opacity = 1 - dist * 0.16;
+                el.style.transform = `scale(${scale.toFixed(3)})`;
+                el.style.opacity = `${opacity.toFixed(3)}`;
+              });
+            },
+          },
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="relative w-full bg-transparent text-ink pt-10 pb-20 md:pt-14 md:pb-28 px-4 sm:px-6 lg:px-12 overflow-hidden">
+    <section
+      ref={sectionRef}
+      className="relative w-full bg-transparent text-ink pt-10 pb-20 md:pt-14 md:pb-28 px-4 sm:px-6 lg:px-12 overflow-x-clip"
+    >
       {/* Subtle Right Side Paper Grain Accent */}
       <div className="absolute right-0 top-0 bottom-0 w-8 pointer-events-none hidden xl:block opacity-40">
         <svg viewBox="0 0 40 1000" preserveAspectRatio="none" className="w-full h-full fill-[#A04C34]">
@@ -521,43 +596,38 @@ export const TactileServicesShowcase: React.FC = () => {
       <div className="max-w-agency mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           {/* LEFT COLUMN: Editorial Headline & Overview */}
-          <div className="lg:col-span-4 flex flex-col justify-between pt-2 lg:sticky lg:top-28">
+          <div className="lg:col-span-4 flex flex-col justify-between pt-2">
             <div>
-              <ClipReveal immediate delay={0.05}>
-                <h1 className="font-primary font-bold text-5xl sm:text-6xl lg:text-[72px] leading-[0.95] tracking-tight text-ink">
-                  Six<br />
-                  ways to<br />
-                  build<br />
-                  what&apos;s<br />
-                  <span className="relative inline-block font-recoleta italic text-terracotta text-6xl sm:text-7xl lg:text-[86px] font-normal -mt-1 pb-1">
-                    next.
-                    {/* Hand-drawn sketch underline scribble */}
-                    <svg
-                      className="absolute -bottom-2 left-0 w-full h-4 text-terracotta overflow-visible"
-                      viewBox="0 0 160 20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      aria-hidden="true"
-                    >
-                      <motion.path
-                        d="M4 14 Q 45 4, 80 14 T 156 12"
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: 1, opacity: 1 }}
-                        transition={{ duration: 0.65, delay: 0.35, ease: MOTION_EASINGS.editorial }}
-                      />
-                      <motion.path
-                        d="M12 17 Q 50 8, 90 16 T 148 15"
-                        opacity="0.6"
-                        initial={{ pathLength: 0, opacity: 0 }}
-                        animate={{ pathLength: 1, opacity: 0.6 }}
-                        transition={{ duration: 0.55, delay: 0.5, ease: MOTION_EASINGS.editorial }}
-                      />
-                    </svg>
-                  </span>
-                </h1>
-              </ClipReveal>
+              <h1 className="font-primary font-bold text-5xl sm:text-6xl lg:text-[72px] leading-[0.95] tracking-tight text-ink">
+                <SplitText text="Six ways to build what's" immediate stagger={0.05} />{" "}
+                <span className="relative inline-block font-recoleta italic text-terracotta text-6xl sm:text-7xl lg:text-[86px] font-normal -mt-1 pb-1">
+                  next.
+                  {/* Hand-drawn sketch underline scribble */}
+                  <svg
+                    className="absolute -bottom-2 left-0 w-full h-4 text-terracotta overflow-visible"
+                    viewBox="0 0 160 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <motion.path
+                      d="M4 14 Q 45 4, 80 14 T 156 12"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 1 }}
+                      transition={{ duration: 0.65, delay: 0.35, ease: MOTION_EASINGS.editorial }}
+                    />
+                    <motion.path
+                      d="M12 17 Q 50 8, 90 16 T 148 15"
+                      opacity="0.6"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 0.6 }}
+                      transition={{ duration: 0.55, delay: 0.5, ease: MOTION_EASINGS.editorial }}
+                    />
+                  </svg>
+                </span>
+              </h1>
 
               {/* Supporting Statement with vertical terracotta bar */}
               <Reveal immediate delay={0.18} y={14} className="mt-8 flex items-start gap-3.5 max-w-sm">
@@ -583,15 +653,47 @@ export const TactileServicesShowcase: React.FC = () => {
                   <path d="M40 38 L 52 38 L 52 26" />
                 </svg>
               </div>
+
+              {/* Desktop Scroll Progress Track */}
+              {!prefersReduced && (
+                <div className="hidden lg:block mt-8 max-w-[220px]">
+                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-ink/50 font-bold mb-1.5">
+                    <span>Scroll to explore</span>
+                    <span ref={counterRef}>01 / {String(totalCards).padStart(2, "0")}</span>
+                  </div>
+                  <div className="h-1 w-full rounded-full bg-ink/10 overflow-hidden">
+                    <div
+                      ref={progressRef}
+                      className="h-full w-full bg-terracotta origin-left scale-x-0"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
-          {/* RIGHT COLUMN: 3x2 Grid of Tactile Paper Service Compositions */}
-          <div className="lg:col-span-8">
-            <StaggerGroup staggerDelay={0.07} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-7 lg:gap-8 pt-4">
+          {/* RIGHT COLUMN: Tactile Paper Service Compositions (Horizontal Scrub on lg+, Vertical Grid on Mobile/Reduced) */}
+          <div ref={trackWrapperRef} className="lg:col-span-8 lg:overflow-hidden">
+            <div
+              ref={trackRef}
+              className={cn(
+                "grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-7 pt-4",
+                prefersReduced
+                  ? "lg:grid-cols-3 lg:gap-8"
+                  : "lg:flex lg:flex-nowrap lg:w-max lg:gap-8 lg:pr-12 will-change-transform"
+              )}
+            >
               {SERVICES_CONFIG.map((service) => {
                 return (
-                  <StaggerItem key={service.href} className="h-full">
+                  <div
+                    key={service.href}
+                    data-service-card
+                    className={cn(
+                      "h-full transition-[transform,opacity] duration-150",
+                      !prefersReduced && "lg:w-[340px] xl:w-[360px] lg:shrink-0"
+                    )}
+                  >
+                    <TiltedPaper maxTilt={2.5} className="h-full">
                     <Link
                       href={service.href}
                       aria-label={`Explore ${service.title}`}
@@ -715,10 +817,11 @@ export const TactileServicesShowcase: React.FC = () => {
                       </motion.div>
                     </motion.div>
                   </Link>
-                  </StaggerItem>
+                  </TiltedPaper>
+                  </div>
                 );
               })}
-            </StaggerGroup>
+            </div>
           </div>
         </div>
       </div>

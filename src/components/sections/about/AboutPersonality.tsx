@@ -4,6 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { SectionContainer } from "@/components/layout/SectionContainer";
 import { HandwrittenNote } from "@/components/ui";
+import { SplitText } from "@/components/motion";
 
 interface PersonalityItem {
   number: string;
@@ -53,9 +54,9 @@ export const AboutPersonality: React.FC = () => {
             OUR PERSONALITY
           </span>
           <h2 className="font-primary font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[70px] text-ink tracking-tight leading-[1.04]">
-            Three things that shape{" "}
+            <SplitText text="Three things that shape" stagger={0.055} />{" "}
             <span className="font-recoleta italic font-normal text-terracotta">
-              how we see the world.
+              <SplitText text="how we see the world." delay={0.14} stagger={0.055} />
             </span>
           </h2>
           <p className="font-primary text-lg sm:text-xl md:text-2xl text-ink/80 leading-relaxed font-normal pt-2 max-w-3xl">

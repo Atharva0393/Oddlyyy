@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { servicesData } from "@/content/services";
 import { projectsData } from "@/content/projects";
 import { serviceDetailsData } from "@/content/service-details";
-import { ServiceDetailView } from "@/components/services/ServiceDetailView";
+import { RedesignServiceDetail } from "@/components/redesign/RedesignServiceDetail";
 import { getAbsoluteUrl, siteConfig } from "@/lib/siteConfig";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -113,7 +113,7 @@ export default async function ServiceDetailPage({
             : [breadcrumbSchema, serviceSchema]
         }
       />
-      <ServiceDetailView
+      <RedesignServiceDetail
         service={service}
         relatedProjects={relatedProjects}
       />

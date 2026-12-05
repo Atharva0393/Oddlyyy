@@ -8,7 +8,7 @@ import {
   ProjectCardData,
 } from "@/components/sections/work/EditorialProjectCard";
 import { HandAnnotation } from "@/components/ui/notebook";
-import { Reveal, ClipReveal, StaggerGroup, StaggerItem } from "@/components/motion";
+import { Reveal, SplitText, StaggerGroup, StaggerItem } from "@/components/motion";
 
 const featuredProjects: ProjectCardData[] = [
   {
@@ -49,11 +49,9 @@ export const NotebookFeaturedWork: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <ClipReveal>
-            <h2 className="font-primary font-black text-5xl sm:text-6xl md:text-7xl text-[#222126] tracking-tight uppercase leading-[0.9]">
-              IDEAS MADE REAL.
-            </h2>
-          </ClipReveal>
+          <h2 className="font-primary font-black text-5xl sm:text-6xl md:text-7xl text-[#222126] tracking-tight uppercase leading-[0.9]">
+            <SplitText text="IDEAS MADE REAL." stagger={0.06} />
+          </h2>
 
           <Reveal delay={0.12} y={14} className="flex items-center gap-4">
             <HandAnnotation arrow="down-left" color="text-terracotta" className="font-recoleta italic">

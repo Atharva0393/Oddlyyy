@@ -1,12 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
 import {
-  NotebookHero,
-  NotebookWhatWeMake,
-  NotebookFeaturedWork,
-  NotebookAboutPreview,
-  NotebookLetsTalk,
-} from "@/components/sections/notebook";
+  RedesignHero,
+  RedesignCapabilityTicker,
+  StudioProof,
+  WorkDeck,
+  ServicesPreview,
+  ClosingExperience,
+} from "@/components/redesign";
 import { getAbsoluteUrl } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -28,21 +29,24 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <>
-      {/* SECTION 01: NOTEBOOK HERO */}
-      <NotebookHero />
+    <div className="bg-transparent">
+      {/* SECTION 01: 3D TERRACOTTA HERO */}
+      <RedesignHero />
 
-      {/* SECTION 02: WHAT WE MAKE SCRAPBOOK */}
-      <NotebookWhatWeMake />
+      {/* SECTION 02: CAPABILITY TICKER */}
+      <RedesignCapabilityTicker />
 
-      {/* SECTION 03: IDEAS MADE REAL */}
-      <NotebookFeaturedWork />
+      {/* SECTION 03: VERIFIABLE STUDIO PROOF */}
+      <StudioProof />
 
-      {/* SECTION 04: ABOUT STUDIO PREVIEW */}
-      <NotebookAboutPreview />
+      {/* SECTION 04: 3D FANNED WORK DECK */}
+      <WorkDeck />
 
-      {/* SECTION 05: LET'S TALK */}
-      <NotebookLetsTalk />
-    </>
+      {/* SECTION 06: 7-SERVICE INTERACTIVE PREVIEW */}
+      <ServicesPreview />
+
+      {/* SECTION 07: KINETIC CLOSING INVITATION */}
+      <ClosingExperience />
+    </div>
   );
 }

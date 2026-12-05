@@ -60,18 +60,18 @@ export const OddlyyyLogo: React.FC<OddlyyyLogoProps> = ({
   ...svgProps
 }) => {
   // Determine letter and dot fill colors based on variant
-  let fillLetters = "#202028"; // Odd Ink
-  let fillDot = "#A04C34"; // Terracotta
+  let fillLetters = "#5F0032"; // Mulberry Wood
+  let fillDot = "#EAA2E5"; // Lavender Rose
 
   if (variant === "cream") {
-    fillLetters = "#F4E4DC";
-    fillDot = "#A04C34";
+    fillLetters = "#EFEFEF";
+    fillDot = "#E8F9A2";
   } else if (variant === "terracotta") {
-    fillLetters = "#A04C34";
-    fillDot = "#202028";
+    fillLetters = "#5F0032";
+    fillDot = "#240012";
   } else if (variant === "current") {
     fillLetters = "currentColor";
-    fillDot = "#A04C34";
+    fillDot = "#EAA2E5";
   }
 
   // Explicit overrides take priority

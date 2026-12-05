@@ -7,6 +7,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { NavItem } from "@/types";
 import { cn } from "@/lib/utils";
 import { OddlyyyLogo } from "@/components/ui";
+import ShinyButton from "@/components/ui/shiny-button";
 import { MOTION_EASINGS } from "@/components/motion";
 
 interface MobileMenuProps {
@@ -67,24 +68,24 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
               ? { duration: 0.1 }
               : { duration: 0.24, ease: MOTION_EASINGS.editorial }
           }
-          className="fixed inset-0 z-50 md:hidden flex flex-col justify-between bg-paper bg-notebook-ruled text-[#222126]"
+          className="fixed inset-0 z-50 md:hidden flex flex-col justify-between bg-[#5F0032] text-[#EFEFEF]"
         >
           {/* Top Bar with Brand & Close Button */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[#222126]/15 bg-white/80 backdrop-blur-sm">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-white/15 bg-[#3D0020]/90 backdrop-blur-sm">
             <Link
               href="/"
               onClick={onClose}
               className="inline-flex items-center"
               aria-label="oddlyyy. Homepage"
             >
-              <OddlyyyLogo size="sm" variant="ink" interactive={false} />
+              <OddlyyyLogo size="sm" variant="cream" interactive={false} />
             </Link>
 
             <button
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="w-9 h-9 rounded-md border border-[#222126] bg-[#FFD84D] flex items-center justify-center text-[#222126] shadow-[2px_2px_0px_#222126] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-transform"
+              className="w-9 h-9 rounded-full border border-white/25 bg-[#EFEFEF] flex items-center justify-center text-[#240012] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8F9A2] transition-transform"
             >
               <X className="w-5 h-5" />
             </button>
@@ -114,17 +115,24 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                     href={item.href}
                     onClick={onClose}
                     className={cn(
-                      "group flex items-center justify-between p-3.5 rounded-lg border transition-all select-none active:scale-[0.99]",
+                      "group flex items-center justify-between p-4 rounded-2xl border transition-all select-none active:scale-[0.99]",
                       isActive
-                        ? "bg-[#FFD84D] text-[#222126] border-[#222126] shadow-[3px_3px_0px_#222126]"
-                        : "bg-white/80 text-[#222126] border-[#222126]/20 hover:border-[#222126] shadow-sm hover:shadow-[2px_2px_0px_#222126]"
+                        ? "bg-[#EFEFEF] text-[#240012] border-[#EFEFEF] shadow-[0_8px_24px_rgba(36,0,18,0.28)]"
+                        : "bg-white/10 text-[#EFEFEF] border-white/15 hover:bg-white/15"
                     )}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs font-bold px-1.5 py-0.5 rounded bg-[#222126]/10 text-[#222126]">
+                      <span
+                        className={cn(
+                          "font-mono text-xs font-bold px-2 py-0.5 rounded-full",
+                          isActive
+                            ? "bg-[#5F0032] text-[#E8F9A2]"
+                            : "bg-white/15 text-[#EAA2E5]"
+                        )}
+                      >
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-primary font-bold text-2xl sm:text-3xl tracking-wide uppercase">
+                      <span className="font-display text-2xl sm:text-3xl tracking-wide uppercase">
                         {item.label}
                       </span>
                     </div>
@@ -132,8 +140,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                       className={cn(
                         "w-5 h-5 transition-transform duration-200",
                         isActive
-                          ? "opacity-100 translate-x-0"
-                          : "opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5"
+                          ? "opacity-100 translate-x-0 text-[#5F0032]"
+                          : "opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5"
                       )}
                     />
                   </Link>
@@ -142,7 +150,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
             })}
           </nav>
 
-          {/* Bottom CTA & Scrapbook Info */}
+          {/* Bottom CTA */}
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -151,24 +159,26 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                 ? { duration: 0.1 }
                 : { duration: 0.3, delay: 0.22, ease: MOTION_EASINGS.editorial }
             }
-            className="p-6 border-t border-[#222126]/15 bg-white/70 space-y-4"
+            className="p-6 border-t border-white/15 bg-[#3D0020]/90 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-accent text-lg text-terracotta -rotate-1">
+              <span className="font-serif italic text-lg text-[#EAA2E5]">
                 Good things happen here ✦
               </span>
-              <span className="text-xs font-mono text-[#222126]/60 uppercase">
+              <span className="text-xs font-mono text-[#E8F9A2] uppercase">
                 Oddlyyy Studio
               </span>
             </div>
 
-            <Link
+            <ShinyButton
               href={cta.href}
               onClick={onClose}
-              className="w-full justify-center text-center font-primary font-bold uppercase tracking-wider text-sm py-3.5 px-6 rounded-md bg-[#222126] text-[#F7F6F0] hover:bg-terracotta border border-[#222126] shadow-[3px_3px_0px_#FFD84D] block transition-transform active:translate-y-0.5"
+              variant="cream"
+              size="md"
+              className="w-full"
             >
               {cta.label}
-            </Link>
+            </ShinyButton>
           </motion.div>
         </motion.div>
       )}

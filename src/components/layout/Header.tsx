@@ -7,6 +7,7 @@ import { Menu } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { headerNavItems, primaryNavCta } from "@/content/navigation";
 import { OddlyyyLogo } from "@/components/ui";
+import ShinyButton from "@/components/ui/shiny-button";
 import { MobileMenu } from "./MobileMenu";
 import { MOTION_SPRINGS } from "@/components/motion";
 import { cn } from "@/lib/utils";
@@ -31,31 +32,52 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isHome = !pathname.startsWith("/playground") && !pathname.startsWith("/design-system");
+  const isFloatingHome = isHome && isScrolled;
+
   return (
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 w-full transition-all duration-200 border-b border-[#222126]/12 bg-[#F7F6F0]/95 backdrop-blur-md",
-          isScrolled ? "shadow-sm py-2" : "py-2.5 sm:py-3"
+          "sticky top-0 z-40 w-full transition-all duration-300",
+          isHome
+            ? isFloatingHome
+              ? "py-3 bg-transparent pointer-events-none"
+              : "bg-[#E8F9A2]/85 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#5F0032]/15"
+            : cn(
+                "border-b border-[#5F0032]/15 bg-[#EFEFEF]/95 backdrop-blur-md",
+                isScrolled ? "shadow-sm py-2" : "py-2.5 sm:py-3"
+              )
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div
+          className={cn(
+            "mx-auto flex items-center justify-between transition-all duration-300",
+            isFloatingHome
+              ? "max-w-4xl px-4 sm:px-5 py-2 gap-3 lg:gap-5 rounded-full bg-[#EFEFEF]/95 backdrop-blur-md border border-[#5F0032]/20 shadow-[0_12px_36px_rgba(95,0,50,0.16)] pointer-events-auto"
+              : "max-w-7xl px-4 sm:px-6 lg:px-8"
+          )}
+        >
           {/* Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/"
               title="oddlyyy. | Creative Studio"
               className="group inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded"
               aria-label="oddlyyy. | Return to Homepage"
             >
-              <OddlyyyLogo size="md" variant="ink" interactive={true} />
+              <OddlyyyLogo
+                size="md"
+                variant="ink"
+                interactive={true}
+              />
             </Link>
           </div>
 
-          {/* Desktop Notebook Divider Tabs */}
+          {/* Desktop Navigation */}
           <nav
             aria-label="Main Navigation"
-            className="hidden md:flex items-center gap-1.5 lg:gap-2 pt-1"
+            className="hidden md:flex items-center gap-1.5 lg:gap-2 pt-0.5"
           >
             {headerNavItems.map((item) => {
               const active = isItemActive(item.href);
@@ -64,10 +86,12 @@ export const Header: React.FC = () => {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative px-3.5 py-1.5 text-xs lg:text-sm uppercase tracking-wider font-primary font-semibold transition-colors duration-150 select-none flex items-center gap-1.5 rounded-t-md group",
+                    "relative py-1.5 text-xs lg:text-sm uppercase tracking-wider font-primary font-semibold transition-colors duration-150 select-none flex items-center gap-1.5 group whitespace-nowrap",
+                    isFloatingHome ? "px-2.5 lg:px-3" : "px-3.5",
+                    isHome ? "rounded-full" : "rounded-t-md",
                     active
-                      ? "text-[#222126]"
-                      : "text-[#222126]/70 hover:text-[#222126]"
+                      ? "text-[#EFEFEF]"
+                      : "text-[#5F0032]/80 hover:text-[#5F0032]"
                   )}
                   aria-current={active ? "page" : undefined}
                 >
@@ -75,19 +99,28 @@ export const Header: React.FC = () => {
                     <motion.span
                       layoutId={prefersReduced ? undefined : "header-active-tab"}
                       transition={prefersReduced ? { duration: 0 } : MOTION_SPRINGS.tactile}
-                      className="absolute inset-0 bg-[#FFD84D] border border-[#222126] rounded-t-md shadow-[1px_1px_0px_#222126] -translate-y-px -z-10"
+                      className={cn(
+                        "absolute inset-0 bg-[#5F0032] border border-[#5F0032] shadow-[0_4px_14px_rgba(95,0,50,0.28)] -z-10",
+                        isHome ? "rounded-full" : "rounded-t-md -translate-y-px"
+                      )}
                       aria-hidden="true"
                     />
                   ) : (
                     <span
-                      className="absolute inset-0 bg-[#F2EDE3] opacity-0 group-hover:opacity-100 rounded-t-md transition-opacity duration-150 -z-10"
+                      className={cn(
+                        "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-150 -z-10",
+                        isHome ? "rounded-full" : "rounded-t-md",
+                        "bg-[#EAA2E5]/35"
+                      )}
                       aria-hidden="true"
                     />
                   )}
                   <span
                     className={cn(
                       "w-1.5 h-1.5 rounded-full transition-colors duration-150",
-                      active ? "bg-[#222126]" : "bg-[#222126]/30 group-hover:bg-terracotta"
+                      active
+                        ? "bg-[#E8F9A2]"
+                        : "bg-[#5F0032]/40 group-hover:bg-[#5F0032]"
                     )}
                   />
                   <span>{item.label}</span>
@@ -97,31 +130,31 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Desktop Right: Contact Button */}
-          <div className="hidden md:flex items-center">
-            <Link
+          <div className="hidden md:flex items-center shrink-0">
+            <ShinyButton
               href={primaryNavCta.href}
-              className="group inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-primary font-bold uppercase tracking-wider text-[#F7F6F0] bg-[#222126] hover:bg-[#A94F35] border border-[#222126] rounded-full shadow-[2px_2px_0px_#FFD84D] hover:shadow-[3px_3px_0px_#FFD84D] transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0"
+              variant="blue"
+              size="xs"
             >
-              <span>{primaryNavCta.label}</span>
-              <span className="text-[#FFD84D] inline-block transition-transform duration-200 group-hover:rotate-45">✦</span>
-            </Link>
+              <span>{isHome ? "Let's Talk" : primaryNavCta.label}</span>
+              <span className="inline-block transition-transform duration-200 text-[#E8F9A2]">
+                ✦
+              </span>
+            </ShinyButton>
           </div>
 
           {/* Mobile Right: Small Contact + Hamburger */}
           <div className="flex items-center gap-2 md:hidden">
-            <Link
-              href={primaryNavCta.href}
-              className="text-xs font-primary font-bold uppercase tracking-wider text-[#222126] bg-[#FFD84D] border border-[#222126] px-3.5 py-1.5 min-h-[36px] flex items-center rounded-full shadow-[1.5px_1.5px_0px_#222126] active:translate-y-0.5"
-            >
+            <ShinyButton href={primaryNavCta.href} variant="blue" size="xs">
               Contact
-            </Link>
+            </ShinyButton>
 
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-expanded={isMobileMenuOpen}
               aria-label="Open mobile navigation menu"
-              className="w-9 h-9 rounded-md border border-[#222126] bg-[#F7F6F0] flex items-center justify-center text-[#222126] shadow-[1.5px_1.5px_0px_#222126] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+              className="w-9 h-9 rounded-full border border-[#5F0032]/25 bg-[#EFEFEF] flex items-center justify-center text-[#5F0032] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5F0032]"
             >
               <Menu className="w-4 h-4" />
             </button>

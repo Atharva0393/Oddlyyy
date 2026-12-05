@@ -485,7 +485,7 @@ export const servicesData: ServiceItem[] = [
     title: "Business Systems & Integrations",
     slug: "business-systems",
     category: "Business Systems & Integrations",
-    index: "05",
+    index: "06",
     tagline: "Different systems. One connected business.",
     shortDescription:
       "Behind every efficient business is technology that works together. We develop custom business applications, API integrations, centralized dashboards, and connected data systems that eliminate operational silos, simplify complex workflows, and create a reliable foundation for growth.",
@@ -576,7 +576,7 @@ export const servicesData: ServiceItem[] = [
     title: "Mobile App Development",
     slug: "mobile-app-development",
     category: "Mobile App Development",
-    index: "06",
+    index: "07",
     tagline: "Your next big idea is just a tap away.",
     shortDescription:
       "From the first tap to the most complex functionality, we build mobile applications that balance intuitive design with powerful engineering. Whether it's a startup MVP or a feature-rich business app, we bring together seamless interfaces, scalable architecture, and reliable performance to create experiences worth coming back to.",

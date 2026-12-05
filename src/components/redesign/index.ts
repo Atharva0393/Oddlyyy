@@ -1,0 +1,16 @@
+export { RedesignHero } from "./RedesignHero";
+export { RedesignCapabilityTicker } from "./RedesignCapabilityTicker";
+export { StudioProof } from "./StudioProof";
+export { WorkDeck } from "./WorkDeck";
+export { StudioLab } from "./StudioLab";
+export { ServicesPreview } from "./ServicesPreview";
+export { ClosingExperience } from "./ClosingExperience";
+export { InnerClosingCta } from "./InnerClosingCta";
+export { RedesignServicesOverview } from "./RedesignServicesOverview";
+export { ServiceInteractiveModule } from "./ServiceInteractiveModule";
+export { RedesignServiceDetail } from "./RedesignServiceDetail";
+export { RedesignWorkOverview } from "./RedesignWorkOverview";
+export { RedesignCaseStudy } from "./RedesignCaseStudy";
+export { RedesignAboutView } from "./RedesignAboutView";
+export { RedesignContactView } from "./RedesignContactView";
+export { SilkMeshSiteBackground } from "./SilkMeshSiteBackground";

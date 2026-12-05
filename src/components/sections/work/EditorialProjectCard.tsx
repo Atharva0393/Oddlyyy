@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { WashiTape } from "@/components/ui/notebook";
+import { gsap, useGSAP, GSAP_MEDIA, GSAP_EASE } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 export interface ProjectCardData {
@@ -60,8 +61,64 @@ export const EditorialProjectCard: React.FC<EditorialProjectCardProps> = ({
     ? "bg-[#E2EBE5]"
     : "bg-[#FFF8EF]";
 
+  const cardRef = useRef<HTMLElement>(null);
+  const showcaseRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (!cardRef.current) return;
+      const mm = gsap.matchMedia();
+
+      mm.add(GSAP_MEDIA.motionAllowed, () => {
+        // Differentiated entrance per project personality
+        const fromVars = isChess
+          ? { opacity: 0, y: 24, scale: 0.985 }
+          : isMeraki
+          ? { opacity: 0, x: 20, y: 12 }
+          : isYachts
+          ? { opacity: 0, scale: 0.96, y: 18 }
+          : { opacity: 0, y: 22, rotate: 1.2 };
+
+        gsap.from(cardRef.current, {
+          ...fromVars,
+          duration: 0.65,
+          ease: GSAP_EASE.editorial,
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: cardRef.current,
+            start: "top 86%",
+            once: true,
+          },
+        });
+
+        if (showcaseRef.current) {
+          gsap.fromTo(
+            showcaseRef.current,
+            { clipPath: "inset(8% 4% 8% 4% round 16px)", scale: 1.05 },
+            {
+              clipPath: "inset(0% 0% 0% 0% round 16px)",
+              scale: 1,
+              duration: 0.85,
+              ease: GSAP_EASE.editorial,
+              clearProps: "clipPath,transform",
+              scrollTrigger: {
+                trigger: cardRef.current,
+                start: "top 82%",
+                once: true,
+              },
+            }
+          );
+        }
+      });
+
+      return () => mm.revert();
+    },
+    { scope: cardRef }
+  );
+
   return (
     <article
+      ref={cardRef}
       className={cn(
         "group relative w-full rounded-2xl lg:rounded-[28px] border transition-all duration-300",
         bgColor,
@@ -126,6 +183,7 @@ export const EditorialProjectCard: React.FC<EditorialProjectCardProps> = ({
 
       {/* 3. Large Visually Dominant Project Showcase Canvas */}
       <div
+        ref={showcaseRef}
         className={cn(
           "relative w-full h-[220px] sm:h-[270px] lg:h-[300px] xl:h-[315px] rounded-xl lg:rounded-2xl overflow-hidden border border-current/10 shadow-sm mt-auto",
           visualBg

@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { NotebookContactView } from "@/components/sections/notebook";
+import { RedesignContactView } from "@/components/redesign/RedesignContactView";
 import { getAbsoluteUrl, siteConfig } from "@/lib/siteConfig";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { generateBreadcrumbSchema } from "@/lib/structuredData";
@@ -51,9 +51,9 @@ export default function ContactPage() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-transparent">
       <JsonLd data={[breadcrumbSchema, contactPageSchema]} />
-      <NotebookContactView />
-    </>
+      <RedesignContactView />
+    </main>
   );
 }

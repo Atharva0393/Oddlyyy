@@ -1,27 +1,98 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
   WashiTape,
   HandAnnotation,
 } from "@/components/ui/notebook";
-import { Reveal, ClipReveal, StaggerGroup, StaggerItem } from "@/components/motion";
+import {
+  Reveal,
+  SplitText,
+  TiltedPaper,
+  gsap,
+  useGSAP,
+  GSAP_MEDIA,
+  GSAP_EASE,
+} from "@/components/motion";
 
 export const NotebookWhatWeMake: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const underlineRef = useRef<SVGPathElement>(null);
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current) return;
+      const mm = gsap.matchMedia();
+
+      mm.add(GSAP_MEDIA.motionAllowed, () => {
+        if (underlineRef.current) {
+          const length = underlineRef.current.getTotalLength();
+          gsap.set(underlineRef.current, { strokeDasharray: length, strokeDashoffset: length });
+          gsap.to(underlineRef.current, {
+            strokeDashoffset: 0,
+            duration: 0.85,
+            ease: GSAP_EASE.editorial,
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 78%",
+              once: true,
+            },
+          });
+        }
+
+        const cards = gsap.utils.toArray<HTMLElement>("[data-make-card]", sectionRef.current);
+        if (cards.length) {
+          cards.forEach((card, i) => {
+            const initRot = i === 0 ? -3 : i === 2 ? 3 : 0;
+            gsap.from(card, {
+              y: 44,
+              rotate: initRot,
+              opacity: 0,
+              duration: 0.72,
+              delay: i * 0.1,
+              ease: GSAP_EASE.editorial,
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "top 72%",
+                once: true,
+              },
+            });
+          });
+        }
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="relative py-16 sm:py-24 border-b border-[#222126]/12 overflow-hidden">
+    <section ref={sectionRef} className="relative py-16 sm:py-24 border-b border-[#222126]/12 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <ClipReveal>
-            <h2 className="font-primary font-black text-5xl sm:text-6xl md:text-7xl text-[#222126] tracking-tight uppercase leading-[0.9]">
-              WHAT WE MAKE.
-            </h2>
-          </ClipReveal>
+          <h2 className="relative inline-block font-primary font-black text-5xl sm:text-6xl md:text-7xl text-[#222126] tracking-tight uppercase leading-[0.9]">
+            <SplitText text="WHAT WE MAKE." stagger={0.06} />
+            <svg
+              className="absolute -bottom-2 left-0 w-40 sm:w-56 h-3 text-[#FFD84D] pointer-events-none overflow-visible"
+              viewBox="0 0 220 14"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                ref={underlineRef}
+                d="M 2 9 Q 75 3, 218 8"
+                stroke="currentColor"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </h2>
 
-          <Reveal delay={0.12} y={14} className="flex items-center gap-3">
+          <Reveal delay={0.14} y={14} className="flex items-center gap-3">
             <HandAnnotation arrow="down-left" color="text-terracotta" className="font-recoleta italic">
               crafted with taste &amp; rigor
             </HandAnnotation>
@@ -29,9 +100,11 @@ export const NotebookWhatWeMake: React.FC = () => {
         </div>
 
         {/* Scrapbook Board: 3 Distinct Pieces */}
-        <StaggerGroup staggerDelay={0.1} className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-6 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-6 lg:gap-8 items-stretch">
           {/* Card 1: Web & Digital Products */}
-          <StaggerItem className="relative bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#222126] flex flex-col justify-between transition-all hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#222126] duration-200">
+          <div data-make-card className="h-full">
+            <TiltedPaper maxTilt={3.5} className="h-full">
+              <div className="relative h-full bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#222126] flex flex-col justify-between transition-shadow hover:shadow-[7px_7px_0px_#222126] duration-200">
             <WashiTape
               color="mint"
               className="absolute -top-3 left-6"
@@ -69,10 +142,14 @@ export const NotebookWhatWeMake: React.FC = () => {
               <span>Explore Digital &amp; Dev</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-          </StaggerItem>
+              </div>
+            </TiltedPaper>
+          </div>
 
           {/* Card 2: Brand Identity Systems */}
-          <StaggerItem className="relative bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#FFD84D] flex flex-col justify-between transition-all hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#FFD84D] duration-200">
+          <div data-make-card className="h-full">
+            <TiltedPaper maxTilt={3.5} className="h-full">
+              <div className="relative h-full bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#FFD84D] flex flex-col justify-between transition-shadow hover:shadow-[7px_7px_0px_#FFD84D] duration-200">
             <WashiTape
               color="yellow"
               className="absolute -top-3 left-1/2 -translate-x-1/2"
@@ -110,10 +187,14 @@ export const NotebookWhatWeMake: React.FC = () => {
               <span>Explore Branding</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-          </StaggerItem>
+              </div>
+            </TiltedPaper>
+          </div>
 
           {/* Card 3: AI & Automation */}
-          <StaggerItem className="relative bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#222126] flex flex-col justify-between transition-all hover:-translate-y-1.5 hover:shadow-[6px_6px_0px_#222126] duration-200">
+          <div data-make-card className="h-full">
+            <TiltedPaper maxTilt={3.5} className="h-full">
+              <div className="relative h-full bg-white border border-[#222126] p-6 sm:p-7 rounded-lg shadow-[4px_4px_0px_#222126] flex flex-col justify-between transition-shadow hover:shadow-[7px_7px_0px_#222126] duration-200">
             <WashiTape
               color="pink"
               className="absolute -top-3 right-6"
@@ -151,8 +232,10 @@ export const NotebookWhatWeMake: React.FC = () => {
               <span>Explore AI &amp; Automation</span>
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-          </StaggerItem>
-        </StaggerGroup>
+              </div>
+            </TiltedPaper>
+          </div>
+        </div>
 
         {/* Bottom studio promise note */}
         <Reveal delay={0.18} y={16} className="mt-12 sm:mt-16 w-full max-w-5xl mx-auto">

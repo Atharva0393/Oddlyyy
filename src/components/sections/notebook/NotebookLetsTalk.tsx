@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -8,32 +8,65 @@ import {
   SmileyStamp,
   HandAnnotation,
 } from "@/components/ui/notebook";
-import { Reveal, ClipReveal, Magnetic, MOTION_SPRINGS, VIEWPORT_ONCE } from "@/components/motion";
+import {
+  Reveal,
+  SplitText,
+  Magnetic,
+  MOTION_SPRINGS,
+  gsap,
+  useGSAP,
+  GSAP_MEDIA,
+} from "@/components/motion";
 
 export const NotebookLetsTalk: React.FC = () => {
   const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const stampRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      if (!sectionRef.current || !stampRef.current) return;
+      const mm = gsap.matchMedia();
+
+      mm.add(GSAP_MEDIA.desktopMotion, () => {
+        gsap.fromTo(
+          stampRef.current,
+          { rotate: -24, scale: 0.85 },
+          {
+            rotate: 0,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 85%",
+              end: "top 40%",
+              scrub: true,
+            },
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
 
   return (
-    <section className="relative py-20 sm:py-28 overflow-hidden bg-notebook-ruled">
+    <section ref={sectionRef} className="relative py-20 sm:py-28 overflow-hidden bg-notebook-ruled">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         {/* Yellow Smiley Face Stamp from reference */}
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, scale: 0.8, rotate: -10 }}
-          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={prefersReduced ? { duration: 0.1 } : MOTION_SPRINGS.sticker}
-          whileHover={prefersReduced ? undefined : { rotate: 8, scale: 1.06, transition: MOTION_SPRINGS.tactile }}
-          className="flex justify-center mb-8"
-        >
-          <SmileyStamp size="lg" />
-        </motion.div>
+        <div ref={stampRef} className="flex justify-center mb-8 will-change-transform">
+          <motion.div
+            whileHover={prefersReduced ? undefined : { rotate: 10, scale: 1.08, transition: MOTION_SPRINGS.tactile }}
+          >
+            <SmileyStamp size="lg" />
+          </motion.div>
+        </div>
 
         {/* Huge Display Heading in Bold Berthold */}
-        <ClipReveal>
-          <h2 className="font-primary font-black text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-[#222126] tracking-tight uppercase leading-[0.88] select-none mb-6">
-            LET&apos;S TALK.
-          </h2>
-        </ClipReveal>
+        <h2 className="font-primary font-black text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-[#222126] tracking-tight uppercase leading-[0.88] select-none mb-6">
+          <SplitText text="LET'S TALK." stagger={0.07} />
+        </h2>
 
         {/* Handwritten subtitle note in Recoleta */}
         <Reveal delay={0.12} y={12} className="mb-8 flex justify-center">

@@ -67,85 +67,103 @@
 
 @layer base {
   :root {
-    --bg-paper: #F7F6F0;
-    --bg-paper-warm: #F2EDE3;
-    --bg-cream: #F7F6F0;
-    --text-ink: #222126;
-    --accent-terracotta: #A94F35;
-    --notebook-yellow: #FFD84D;
-    --notebook-pink: #F3B5CB;
-    --notebook-mint: #A9DCC4;
-    --notebook-blue: #8299E8;
-    --notebook-lavender: #D6D0F9;
-    --accent-lavender: #D6D0F9;
-    --bg-mint: #A9DCC4;
+    /* Official Gallery × Lavender Rose × Tidal × Mulberry Wood Brand Tokens */
+    --color-gallery: #EFEFEF;
+    --color-gallery-soft: #E3E3E3;
+    --color-lavender-rose: #EAA2E5;
+    --color-lavender-rose-soft: #F3C7F0;
+    --color-tidal: #E8F9A2;
+    --color-tidal-soft: #F1FBC5;
+    --color-mulberry-wood: #5F0032;
+    --color-mulberry-deep: #3D0020;
+    --color-mulberry-ink: #240012;
+    --color-mulberry-muted: #8A2C5D;
 
-    /* Global Typography Architecture: Recoleta x Berthold */
-    --font-display: var(--font-fraunces), Georgia, serif;
-    --font-primary: var(--font-space-grotesk), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: var(--font-fraunces), Georgia, serif;
+    --bg-paper: #EFEFEF;
+    --bg-paper-warm: #E3E3E3;
+    --bg-cream: #EFEFEF;
+    --text-ink: #240012;
+    --accent-terracotta: #5F0032;
+    --electric-blue: #5F0032;
+    --deep-cobalt: #3D0020;
+    --secondary-blue: #EAA2E5;
+    --soft-lavender: #EAA2E5;
+    --muted-blue-grey: #EAA2E5;
+    --notebook-yellow: #E8F9A2;
+    --notebook-pink: #EAA2E5;
+    --notebook-mint: #E8F9A2;
+    --notebook-blue: #5F0032;
+    --notebook-lavender: #EAA2E5;
+    --accent-lavender: #EAA2E5;
+    --bg-mint: #E8F9A2;
+
+    /* Global Typography Architecture: Anton (Condensed Display) x Bodoni Moda (Editorial Serif) x DM Sans (Body) */
+    --font-display: var(--font-anton), 'Arial Narrow', Impact, sans-serif;
+    --font-primary: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: var(--font-bodoni-moda), Georgia, serif;
     --font-secondary: var(--font-caveat), cursive, 'Brush Script MT', sans-serif;
     --font-accent: var(--font-caveat), cursive;
     --font-welcome: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-retro: var(--font-yellowtail), var(--font-accent), cursive;
 
-    /* Standard component color tokens */
-    --background: #F7F6F0;
-    --foreground: #222126;
-    --color-background: #F7F6F0;
-    --color-foreground: #222126;
-    --color-muted-foreground: #5E5D66;
-    --color-card: #FFFFFF;
+    /* Standard component color tokens (Tidal-led canvas with Mulberry Wood contrast) */
+    --background: #E8F9A2;
+    --foreground: #5F0032;
+    --surface: #EFEFEF;
+    --color-background: #E8F9A2;
+    --color-foreground: #5F0032;
+    --color-muted-foreground: #5F0032;
+    --color-card: #EFEFEF;
 
-    --card: #FFFFFF;
-    --card-foreground: #222126;
-    --popover: #F7F6F0;
-    --popover-foreground: #222126;
-    --primary: #222126;
-    --primary-foreground: #F7F6F0;
-    --secondary: #FFD84D;
-    --secondary-foreground: #222126;
-    --muted: #F2EDE3;
-    --muted-foreground: #5E5D66;
-    --accent: #A94F35;
-    --accent-foreground: #F7F6F0;
-    --destructive: #A94F35;
-    --destructive-foreground: #F7F6F0;
-    --border: rgba(34, 33, 38, 0.15);
-    --input: rgba(34, 33, 38, 0.15);
-    --ring: #A94F35;
+    --card: #EFEFEF;
+    --card-foreground: #240012;
+    --popover: #EFEFEF;
+    --popover-foreground: #240012;
+    --primary: #5F0032;
+    --primary-foreground: #EFEFEF;
+    --secondary: #EAA2E5;
+    --secondary-foreground: #240012;
+    --muted: #E3E3E3;
+    --muted-foreground: #5F0032;
+    --accent: #E8F9A2;
+    --accent-foreground: #240012;
+    --destructive: #5F0032;
+    --destructive-foreground: #EFEFEF;
+    --border: rgba(95, 0, 50, 0.18);
+    --input: rgba(95, 0, 50, 0.22);
+    --ring: #5F0032;
 
     /* Chart / Accent tokens */
-    --chart-1: #A94F35; /* Terracotta */
-    --chart-2: #222126; /* Ink */
-    --chart-3: #8299E8; /* Blue */
-    --chart-4: #A9DCC4; /* Mint */
-    --chart-5: #FFD84D; /* Yellow */
+    --chart-1: #5F0032;
+    --chart-2: #EAA2E5;
+    --chart-3: #E8F9A2;
+    --chart-4: #EFEFEF;
+    --chart-5: #3D0020;
   }
 
   * {
-    border-color: rgba(34, 33, 38, 0.14);
+    border-color: rgba(95, 0, 50, 0.16);
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #F7F6F0;
-    color: #222126;
+    background-color: #E8F9A2;
+    color: #240012;
   }
 
   body {
-    background-color: #F7F6F0;
-    color: #222126;
+    background-color: #E8F9A2;
+    color: #240012;
     font-family: var(--font-primary);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #FFD84D;
-    color: #222126;
+    background-color: #5F0032;
+    color: #E8F9A2;
   }
 }
 

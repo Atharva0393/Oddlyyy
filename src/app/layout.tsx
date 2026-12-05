@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Fraunces, Caveat, DM_Sans, Yellowtail } from "next/font/google";
+import { Anton, DM_Sans, Bodoni_Moda, Caveat, Yellowtail } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { PageTransition, WelcomeNoteModal } from "@/components/ui";
+import { PageTransition } from "@/components/ui";
+import { SmoothScroll } from "@/components/motion";
+import { SilkMeshSiteBackground } from "@/components/redesign/SilkMeshSiteBackground";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig, getBaseUrl } from "@/lib/siteConfig";
 import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/structuredData";
@@ -81,28 +83,33 @@ export const metadata: Metadata = {
   },
 };
 
-const spaceGrotesk = Space_Grotesk({
+const anton = Anton({
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-space-grotesk",
+  variable: "--font-anton",
 });
 
-const fraunces = Fraunces({
+const dmSans = DM_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-fraunces",
+  variable: "--font-dm-sans",
+});
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-bodoni-moda",
 });
 
 const caveat = Caveat({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-caveat",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-dm-sans",
 });
 
 const yellowtail = Yellowtail({
@@ -123,18 +130,22 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`overflow-x-clip ${spaceGrotesk.variable} ${fraunces.variable} ${caveat.variable} ${dmSans.variable} ${yellowtail.variable}`}
+      suppressHydrationWarning
+      className={`overflow-x-clip ${anton.variable} ${dmSans.variable} ${bodoniModa.variable} ${caveat.variable} ${yellowtail.variable}`}
     >
       <head>
         <JsonLd data={[orgSchema, webSiteSchema]} />
       </head>
-      <body className="bg-paper bg-notebook-ruled text-ink font-primary antialiased selection:bg-yellow selection:text-ink min-h-screen flex flex-col justify-between overflow-x-clip">
-        <WelcomeNoteModal />
+      <body className="bg-[#E8F9A2] text-[#240012] font-primary antialiased selection:bg-[#5F0032] selection:text-[#E8F9A2] min-h-screen flex flex-col justify-between overflow-x-clip">
+        <SilkMeshSiteBackground />
+        <SmoothScroll />
         <Header />
-        <main className="flex-1 overflow-x-clip">
+        <main className="relative z-10 flex-1 overflow-x-clip">
           <PageTransition>{children}</PageTransition>
         </main>
-        <Footer />
+        <div className="relative z-10">
+          <Footer />
+        </div>
       </body>
     </html>
   );

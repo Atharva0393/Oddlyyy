@@ -1,5 +1,9 @@
 export * from "./tokens";
+export * from "./gsap";
+export * from "./SmoothScroll";
+export * from "./SplitText";
+export * from "./TiltedPaper";
 export * from "./Reveal";
 export * from "./Magnetic";
 export * from "./Parallax";
-
+export * from "./CapabilityTicker";

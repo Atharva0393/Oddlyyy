@@ -495,8 +495,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 05 : Business Systems & Integrations
   "business-systems": {
     slug: "business-systems",
-    index: "05",
-    numberOnly: "05",
+    index: "06",
+    numberOnly: "06",
     name: "Business Systems & Integrations",
     shortName: "Systems & APIs",
     categoryLabel: "Business Systems & Integrations",
@@ -599,8 +599,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 06 : Mobile App Development
   "mobile-app-development": {
     slug: "mobile-app-development",
-    index: "06",
-    numberOnly: "06",
+    index: "07",
+    numberOnly: "07",
     name: "Mobile App Development",
     shortName: "Mobile Apps",
     categoryLabel: "Mobile App Development",
@@ -702,8 +702,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 07 / Fallback : The Odd Jobs
   "the-odd-jobs": {
     slug: "the-odd-jobs",
-    index: "07",
-    numberOnly: "07",
+    index: "05",
+    numberOnly: "05",
     name: "The Odd Jobs",
     shortName: "The Odd Jobs",
     categoryLabel: "The Odd Jobs",

@@ -27,7 +27,7 @@ import {
   HandwrittenNote,
 } from "@/components/ui";
 import { CtaSection } from "./CtaSection";
-import { Reveal, ClipReveal, ImageReveal } from "@/components/motion";
+import { Reveal, SplitText, Parallax, ImageReveal, StaggerGroup, StaggerItem } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 export interface CaseStudyLayoutProps {
@@ -286,11 +286,9 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
           </div>
 
           {/* Project Title */}
-          <ClipReveal immediate delay={0.05}>
-            <h1 className="font-primary font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-ink leading-[1.05]">
-              {project.projectName}
-            </h1>
-          </ClipReveal>
+          <h1 className="font-primary font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-ink leading-[1.05]">
+            <SplitText text={project.projectName} immediate stagger={0.055} />
+          </h1>
 
           {/* Project Summary / Pitch */}
           <Reveal immediate delay={0.14} y={12}>
@@ -316,9 +314,11 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
 
       {/* Section 1 Visual Showcase (Large Immersive Frame) */}
       <SectionContainer paddingY="sm">
-        <ImageReveal delay={0.12}>
-          <ProjectHeroGraphic project={project} />
-        </ImageReveal>
+        <Parallax offset={14}>
+          <ImageReveal delay={0.12}>
+            <ProjectHeroGraphic project={project} />
+          </ImageReveal>
+        </Parallax>
       </SectionContainer>
 
       {/* ---------------------------------------------------- */}
@@ -443,7 +443,7 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
       {/* ---------------------------------------------------- */}
       <SectionContainer paddingY="lg" className="border-t border-ink/10 bg-mint/20">
         <div className="space-y-12">
-          <div className="max-w-3xl space-y-4">
+          <Reveal y={18} className="max-w-3xl space-y-4">
             <span className="text-xs font-mono uppercase tracking-widest text-terracotta font-bold">
               02 / Our Approach
             </span>
@@ -453,11 +453,11 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
             <p className="text-lg sm:text-xl text-ink/80 leading-relaxed font-primary">
               {project.approach}
             </p>
-          </div>
+          </Reveal>
 
           {/* Three Approach Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-cream border border-ink/15 space-y-3 shadow-sm hover:shadow-ink-offset hover:-translate-y-1 transition-all">
+          <StaggerGroup staggerDelay={0.09} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <StaggerItem className="p-6 sm:p-8 rounded-2xl bg-cream border border-ink/15 space-y-3 shadow-sm hover:shadow-ink-offset hover:-translate-y-1 transition-all">
               <div className="w-10 h-10 rounded-xl bg-terracotta text-cream flex items-center justify-center font-mono font-bold text-sm">
                 01
               </div>
@@ -467,9 +467,9 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
               <p className="text-sm text-ink/75 leading-relaxed font-primary">
                 We strip away clichéd industry conventions and rebuild the user mental model to deliver an intuitive, unforgettable digital pathway.
               </p>
-            </div>
+            </StaggerItem>
 
-            <div className="p-6 sm:p-8 rounded-2xl bg-cream border border-ink/15 space-y-3 shadow-sm hover:shadow-ink-offset hover:-translate-y-1 transition-all">
+            <StaggerItem className="p-6 sm:p-8 rounded-2xl bg-cream border border-ink/15 space-y-3 shadow-sm hover:shadow-ink-offset hover:-translate-y-1 transition-all">
               <div className="w-10 h-10 rounded-xl bg-ink text-cream flex items-center justify-center font-mono font-bold text-sm">
                 02
               </div>
@@ -479,9 +479,9 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
               <p className="text-sm text-ink/75 leading-relaxed font-primary">
                 Every screen is art-directed with custom typographic scale, balanced whitespace, and tangible feedback that rewards exploration.
               </p>
-            </div>
+            </StaggerItem>
 
-            <div className="p-6 sm:p-8 rounded-2xl bg-cream border border-ink/15 space-y-3 shadow-sm hover:shadow-ink-offset hover:-translate-y-1 transition-all">
+            <StaggerItem className="p-6 sm:p-8 rounded-2xl bg-cream border border-ink/15 space-y-3 shadow-sm hover:shadow-ink-offset hover:-translate-y-1 transition-all">
               <div className="w-10 h-10 rounded-xl bg-mint text-ink border border-ink/20 flex items-center justify-center font-mono font-bold text-sm">
                 03
               </div>
@@ -491,8 +491,8 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
               <p className="text-sm text-ink/75 leading-relaxed font-primary">
                 Strict TypeScript typing, modular Next.js architecture, and instant page transitions ensure exceptional reliability across all viewports.
               </p>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerGroup>
         </div>
       </SectionContainer>
 

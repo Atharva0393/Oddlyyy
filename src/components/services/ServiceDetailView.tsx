@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -48,7 +48,29 @@ import { ServiceDetailConfig } from "@/content/service-details";
 import { ProjectItem } from "@/types";
 import { cn } from "@/lib/utils";
 import { NoticeBoardPin, PinColor, WashiTape } from "@/components/ui/notebook";
-import { Reveal, ClipReveal, Magnetic } from "@/components/motion";
+import {
+  Reveal,
+  SplitText,
+  TiltedPaper,
+  Magnetic,
+  gsap,
+  useGSAP,
+  GSAP_MEDIA,
+  GSAP_EASE,
+} from "@/components/motion";
+
+const SERVICE_MOTION_PRESETS: Record<
+  string,
+  { y: number; x: number; scale: number; rotate: number; stagger: number }
+> = {
+  "digital-platforms": { y: 28, x: 0, scale: 1, rotate: 0, stagger: 0.06 },
+  "ai-automation": { y: 18, x: 0, scale: 0.93, rotate: 0, stagger: 0.05 },
+  "brand-identity": { y: 14, x: 24, scale: 1, rotate: -1, stagger: 0.07 },
+  "content-campaigns": { y: 24, x: 0, scale: 0.97, rotate: 2, stagger: 0.065 },
+  "business-systems": { y: 20, x: -18, scale: 1, rotate: 0, stagger: 0.06 },
+  "mobile-app-development": { y: 34, x: 0, scale: 0.96, rotate: 0, stagger: 0.055 },
+  "the-odd-jobs": { y: 22, x: 0, scale: 0.94, rotate: -2.5, stagger: 0.075 },
+};
 
 // Dynamic Icon Helper
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -147,8 +169,43 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
   service,
   relatedProjects,
 }) => {
+  const rootRef = useRef<HTMLElement>(null);
+  const preset = SERVICE_MOTION_PRESETS[service.slug] || SERVICE_MOTION_PRESETS["digital-platforms"];
+
+  useGSAP(
+    () => {
+      if (!rootRef.current) return;
+      const mm = gsap.matchMedia();
+
+      mm.add(GSAP_MEDIA.motionAllowed, () => {
+        const deliverables = gsap.utils.toArray<HTMLElement>("[data-deliverable-card]", rootRef.current);
+        if (deliverables.length) {
+          gsap.from(deliverables, {
+            opacity: 0,
+            y: preset.y,
+            x: preset.x,
+            scale: preset.scale,
+            rotate: preset.rotate,
+            duration: 0.6,
+            stagger: preset.stagger,
+            ease: GSAP_EASE.editorial,
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: "#what-we-build",
+              start: "top 75%",
+              once: true,
+            },
+          });
+        }
+      });
+
+      return () => mm.revert();
+    },
+    { scope: rootRef }
+  );
+
   return (
-    <article className="min-h-screen bg-paper bg-notebook-ruled text-ink selection:bg-yellow selection:text-ink">
+    <article ref={rootRef} className="min-h-screen bg-paper bg-notebook-ruled text-ink selection:bg-yellow selection:text-ink">
       {/* ------------------------------------------------------------------ */}
       {/* SECTION A : COMPACT SERVICE INTRODUCTION                           */}
       {/* ------------------------------------------------------------------ */}
@@ -158,11 +215,9 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
             {/* Left Column: Compact Information Hierarchy */}
             <div className="lg:col-span-7 space-y-5">
               {/* Prominent Service Title */}
-              <ClipReveal immediate delay={0.05}>
-                <h1 className="font-primary font-bold text-3xl sm:text-5xl md:text-6xl text-ink tracking-tight leading-[1.08]">
-                  {service.name}
-                </h1>
-              </ClipReveal>
+              <h1 className="font-primary font-bold text-3xl sm:text-5xl md:text-6xl text-ink tracking-tight leading-[1.08]">
+                <SplitText text={service.name} immediate stagger={0.055} />
+              </h1>
 
               {/* Editorial Tagline */}
               <Reveal immediate delay={0.14} y={12}>
@@ -180,7 +235,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
 
               {/* Action Buttons */}
               <Reveal immediate delay={0.26} y={12} className="flex flex-wrap items-center gap-3.5 pt-3">
-                <Magnetic strength={0.16}>
+                <Magnetic strength={0.18}>
                   <Link
                     href={`/contact?service=${service.slug}`}
                     className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#FAF3EE] border-2 border-ink text-ink font-primary font-bold text-sm sm:text-base shadow-ink-offset hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
@@ -193,12 +248,14 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
 
             {/* Right Column: Tactile Service Card Showcase */}
             <Reveal immediate delay={0.16} y={16} className="lg:col-span-5 flex justify-center lg:justify-end pt-4 lg:pt-0">
-              <ServiceTactileCard
-                slug={service.slug}
-                index={service.index}
-                title={service.name}
-                description={service.tagline}
-              />
+              <TiltedPaper maxTilt={4}>
+                <ServiceTactileCard
+                  slug={service.slug}
+                  index={service.index}
+                  title={service.name}
+                  description={service.tagline}
+                />
+              </TiltedPaper>
             </Reveal>
           </div>
         </SectionContainer>
@@ -232,12 +289,9 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {service.deliverables.map((item, idx) => (
-              <motion.div
+              <div
                 key={item.title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
+                data-deliverable-card
                 className="group relative p-7 sm:p-8 lg:p-9 rounded-[26px] bg-[#FFFDF9] border-2 border-ink shadow-[4px_4px_0px_#222126] hover:shadow-[7px_7px_0px_#222126] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[300px] sm:min-h-[330px]"
               >
                 {/* Scrapbook Washi Tape on alternating corners */}
@@ -282,7 +336,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                     </span>
                   </span>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </SectionContainer>

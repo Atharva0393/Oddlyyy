@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projectsData } from "@/content/projects";
-import { CaseStudyLayout } from "@/components/sections/CaseStudyLayout";
+import { RedesignCaseStudy } from "@/components/redesign/RedesignCaseStudy";
 import { getAbsoluteUrl, siteConfig } from "@/lib/siteConfig";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
@@ -103,7 +103,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   return (
     <>
       <JsonLd data={[breadcrumbSchema, projectSchema]} />
-      <CaseStudyLayout
+      <RedesignCaseStudy
         project={project}
         nextProject={nextProject}
         relatedProjects={relatedProjects}

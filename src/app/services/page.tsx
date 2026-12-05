@@ -1,7 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { TactileServicesShowcase } from "@/components/sections/TactileServicesShowcase";
-import { CtaSection } from "@/components/sections/CtaSection";
+import { RedesignServicesOverview } from "@/components/redesign/RedesignServicesOverview";
 import { getAbsoluteUrl, siteConfig } from "@/lib/siteConfig";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { generateBreadcrumbSchema } from "@/lib/structuredData";
@@ -50,29 +49,9 @@ export default function ServicesPage() {
   };
 
   return (
-    <main className="min-h-screen bg-paper bg-notebook-ruled">
+    <main className="min-h-screen bg-transparent">
       <JsonLd data={[breadcrumbSchema, collectionSchema]} />
-
-      {/* 1. TACTILE SERVICES SHOWCASE */}
-      <TactileServicesShowcase />
-
-      {/* 2. UNIFIED CTA BANNER */}
-      <CtaSection
-        id="services-cta"
-        title={
-          <>
-            Not sure what you need? That&apos;s fine.{" "}
-            <span className="font-recoleta italic text-terracotta font-normal block sm:inline">
-              Let&apos;s figure it out.
-            </span>
-          </>
-        }
-        description={null}
-        primaryButtonLabel="Tell us what you're building"
-        primaryButtonHref="/contact"
-        secondaryButtonLabel="Explore past case studies"
-        secondaryButtonHref="/work"
-      />
+      <RedesignServicesOverview />
     </main>
   );
 }

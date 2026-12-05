@@ -70,7 +70,17 @@ export const AboutHeroManifesto: React.FC = () => {
         {/* Clean Scroll Cue */}
         <motion.div variants={itemVariants} className="pt-6 sm:pt-8 flex items-center justify-center gap-2.5 text-terracotta font-accent text-2xl sm:text-3xl md:text-[32px] mx-auto select-none">
           <span>scroll to unpack the story</span>
-          <span className="inline-block animate-bounce text-2xl sm:text-3xl">↓</span>
+          <motion.span
+            animate={shouldReduceMotion ? undefined : { y: [0, 4, 0] }}
+            transition={
+              shouldReduceMotion
+                ? undefined
+                : { duration: 1.8, repeat: Infinity, ease: "easeInOut" }
+            }
+            className="inline-block text-2xl sm:text-3xl"
+          >
+            ↓
+          </motion.span>
         </motion.div>
       </motion.div>
     </SectionContainer>

@@ -1,13 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import {
-  AboutHeroManifesto,
-  AboutWhyWeStarted,
-  AboutPersonality,
-  AboutHowWeWork,
-  AboutPeople,
-  AboutFinalInvitation,
-} from "@/components/sections/about";
+import { RedesignAboutView } from "@/components/redesign/RedesignAboutView";
 import { getAbsoluteUrl } from "@/lib/siteConfig";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { generateBreadcrumbSchema } from "@/lib/structuredData";
@@ -57,14 +50,9 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="min-h-screen bg-paper bg-notebook-ruled text-ink">
+    <main className="min-h-screen bg-transparent text-[#FAF7F2]">
       <JsonLd data={[breadcrumbSchema, aboutPageSchema]} />
-      <AboutHeroManifesto />
-      <AboutWhyWeStarted />
-      <AboutPersonality />
-      <AboutHowWeWork />
-      <AboutPeople />
-      <AboutFinalInvitation />
+      <RedesignAboutView />
     </main>
   );
 }
