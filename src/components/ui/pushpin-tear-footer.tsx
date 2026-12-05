@@ -219,6 +219,7 @@ export type PushpinTearFooterProps = {
   paper?: string
   sheetInk?: string
   paperInk?: string
+  pinColor?: string
   seed?: number
   height?: number | string
   fontSans?: string
@@ -288,7 +289,7 @@ function OddMark() {
       role="img"
     >
       <path d={logoData.letters} fill="currentColor" fillRule="evenodd" />
-      <path d={logoData.dot} fill="#F4E4DC" fillRule="evenodd" />
+      <path d={logoData.dot} fill="#116AF8" fillRule="evenodd" />
     </svg>
   )
 }
@@ -587,10 +588,11 @@ export default function PushpinTearFooter({
   copyright = "© 2026 Oddlyyy. All rights reserved.",
   credit = "",
   handle = { label: "@oddlyyy.studio", href: "/contact" },
-  sheet = "#A04C34", // ODDLYYY Terracotta
-  paper = "#F4E4DC", // ODDLYYY Warm Cream
-  sheetInk = "#F4E4DC", // Warm Cream on Terracotta sheet
-  paperInk = "#202028", // Odd Ink on Warm Cream paper
+  sheet = "#CDF5FD",
+  paper = "#EAFBFF",
+  sheetInk = "#020D33",
+  paperInk = "#020D33",
+  pinColor = "#116AF8",
   seed = 23,
   height = "100svh",
   fontSans = 'var(--font-primary), system-ui, sans-serif',
@@ -867,16 +869,16 @@ export default function PushpinTearFooter({
   }
 
   // ---- colours ----------------------------------------------------------------
-  const pinBase = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(sheet) ? sheet : "#A04C34"
-  // flaps are the back of the sheet: paper-cream
-  const flapBase = mixHex(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(paper) ? paper : "#F4E4DC", "#ffffff", 0.35)
+  const pinBase = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(pinColor) ? pinColor : "#116AF8"
+  // flaps are the back of the sheet: soft icy-blue paper
+  const flapBase = mixHex(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(paper) ? paper : "#EAFBFF", "#CDF5FD", 0.35)
   const vars = {
     height: typeof height === "number" ? height + "px" : height,
     "--tpf-sheet": sheet,
     "--tpf-paper": paper,
     "--tpf-on-sheet": sheetInk,
-    "--tpf-on-paper": paperInk ?? sheet,
-    "--tpf-rim": mixHex(flapBase, "#ffffff", 0.6),
+    "--tpf-on-paper": paperInk ?? sheetInk,
+    "--tpf-rim": mixHex(flapBase, "#CDF5FD", 0.5),
     "--tpf-sans": fontSans,
   } as React.CSSProperties
 
@@ -907,16 +909,16 @@ export default function PushpinTearFooter({
             </pattern>
           )}
           <filter id={uid + "d"} x="-5%" y="-5%" width="110%" height="120%">
-            <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#0a1a3a" floodOpacity=".3" />
+            <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#020D33" floodOpacity=".2" />
           </filter>
           <filter id={uid + "f"} x="-30%" y="-30%" width="160%" height="170%">
-            <feDropShadow dx="-2" dy="4" stdDeviation="4" floodColor="#0a1a3a" floodOpacity=".26" />
+            <feDropShadow dx="-2" dy="4" stdDeviation="4" floodColor="#020D33" floodOpacity=".18" />
           </filter>
           {Array.from({ length: FLAPS * 2 }, (_, k) => (
             <linearGradient key={k} id={uid + "fg" + k} ref={(el) => { gradRefs.current[k] = el }} gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor={mixHex(flapBase, "#1c2a44", 0.34)} />
-              <stop offset=".5" stopColor={mixHex(flapBase, "#1c2a44", 0.08)} />
-              <stop offset="1" stopColor="#ffffff" />
+              <stop offset="0" stopColor={mixHex(flapBase, "#020D33", 0.24)} />
+              <stop offset=".5" stopColor={mixHex(flapBase, "#020D33", 0.07)} />
+              <stop offset="1" stopColor="#CDF5FD" />
             </linearGradient>
           ))}
           <path id={uid + "s"} ref={sheetRef} />
@@ -1063,7 +1065,7 @@ export default function PushpinTearFooter({
                 aria-label="oddlyyy."
               >
                 <path d={logoData.letters} fill="currentColor" fillRule="evenodd" />
-                <path d={logoData.dot} fill="#A04C34" fillRule="evenodd" />
+                <path d={logoData.dot} fill="#116AF8" fillRule="evenodd" />
               </svg>
             ) : (
               <span>{brand}</span>

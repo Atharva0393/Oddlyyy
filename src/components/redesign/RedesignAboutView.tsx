@@ -21,25 +21,25 @@ const PHILOSOPHY_PILLARS = [
     num: "01",
     title: "Question Everything",
     note: "Obvious is overrated. We challenge category defaults before opening a design tool.",
-    bg: "bg-[#5F0032] text-[#EFEFEF]",
+    bg: "bg-[#FFFFFF] text-[#020D33]",
   },
   {
     num: "02",
     title: "Break The Pattern",
     note: "Blending in is the riskiest move a brand can make. Distinctiveness is the point.",
-    bg: "bg-[#EFEFEF] text-[#240012]",
+    bg: "bg-[#EAFBFF] text-[#020D33]",
   },
   {
     num: "03",
     title: "Sweat The Small Stuff",
     note: "Typography rhythm, hover physics, and micro-interactions separate craft from templates.",
-    bg: "bg-[#EAA2E5] text-[#240012]",
+    bg: "bg-[#FFFFFF] text-[#020D33]",
   },
   {
     num: "04",
     title: "Less Blah. More Aha!",
     note: "No bloated decks or buzzword filler. Clear thinking and shipped software.",
-    bg: "bg-[#3D0020] text-[#EFEFEF]",
+    bg: "bg-[#020D33] text-[#FFFFFF]",
   },
 ];
 
@@ -132,27 +132,27 @@ export const RedesignAboutView: React.FC = () => {
     PERSONALITY_TRAITS[activeTrait] ?? PERSONALITY_TRAITS[0];
 
   return (
-    <div ref={pageRef} className="bg-transparent text-[#240012]">
+    <div ref={pageRef} className="bg-transparent text-[#020D33]">
       {/* 1. FULL-BLEED ABOUT ODDLYYY MANIFESTO HERO */}
-      <section className="relative min-h-[72svh] overflow-hidden border-b border-[#5F0032]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(234,162,229,0.34)_0%,rgba(239,239,239,0.85)_48%,#E8F9A2_100%)] px-4 pb-14 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-20 flex flex-col justify-end">
+      <section className="relative min-h-[72svh] overflow-hidden border-b border-[#020D33]/15 bg-[radial-gradient(circle_at_72%_18%,rgba(160,233,255,0.34)_0%,rgba(255,255,255,0.85)_48%,#CDF5FD_100%)] px-4 pb-14 pt-10 sm:px-8 sm:pt-14 lg:px-14 lg:pb-20 flex flex-col justify-end">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"
           style={{
             backgroundImage:
-              "linear-gradient(to right, rgba(95,0,50,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(95,0,50,0.12) 1px, transparent 1px)",
+              "linear-gradient(to right, rgba(2,13,51,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(2,13,51,0.12) 1px, transparent 1px)",
             backgroundSize: "56px 56px",
           }}
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1440px]">
-          <h1 className="max-w-5xl font-display text-6xl uppercase tracking-[-0.02em] leading-[0.92] text-[#5F0032] sm:text-7xl lg:text-[6.25rem]">
+          <h1 className="max-w-5xl font-display text-6xl uppercase tracking-[-0.02em] leading-[0.92] text-[#020D33] sm:text-7xl lg:text-[6.25rem]">
             <SplitText text="WE WERE NEVER" immediate stagger={0.05} />{" "}
-            <span className="inline-block rounded-full bg-[#5F0032] px-5 py-0.5 font-serif italic font-normal lowercase text-[#E8F9A2]">
+            <span className="inline-block rounded-full bg-[#116AF8] px-5 py-0.5 font-serif italic font-normal lowercase text-[#CDF5FD]">
               really into normal.
             </span>
           </h1>
-          <p className="mt-6 max-w-2xl text-[17px] leading-[1.6] text-[#240012]/90 sm:text-[19px]">
+          <p className="mt-6 max-w-2xl text-[17px] leading-[1.6] text-[#020D33]/90 sm:text-[19px]">
             Oddlyyy is an independent creative digital studio crafting
             distinctive brand systems, bespoke web platforms, and intelligent AI
             workflows for companies that refuse to look like everyone else.
@@ -162,16 +162,16 @@ export const RedesignAboutView: React.FC = () => {
 
       {/* 2. WHY WE STARTED (CRISP GALLERY EDITORIAL CONTRAST) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid grid-cols-1 gap-8 rounded-[28px] border border-[#5F0032]/15 bg-[#EFEFEF] p-7 text-[#240012] shadow-[0_24px_60px_rgba(95,0,50,0.14)] sm:p-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 rounded-[28px] border border-[#020D33]/15 bg-[#FFFFFF] p-7 text-[#020D33] shadow-[0_24px_60px_rgba(2,13,51,0.14)] sm:p-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#5F0032]">
+            <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#020D33]">
               THE INTERNET GOT{" "}
-              <span className="font-serif italic font-normal lowercase text-[#240012]">
+              <span className="font-serif italic font-normal lowercase text-[#020D33]">
                 too polite.
               </span>
             </h2>
           </div>
-          <div className="space-y-4 text-[17px] leading-[1.65] text-[#240012]/85 lg:col-span-7 sm:text-[18px]">
+          <div className="space-y-4 text-[17px] leading-[1.65] text-[#020D33]/85 lg:col-span-7 sm:text-[18px]">
             <p>
               Too many ambitious businesses end up with websites that look like
               the exact same SaaS template, softened by generic copy and slowed
@@ -189,9 +189,9 @@ export const RedesignAboutView: React.FC = () => {
       {/* 3. OUR PHILOSOPHY */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mb-10">
-          <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#5F0032]">
+          <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#020D33]">
             THE ODDLYYY{" "}
-            <span className="font-serif italic font-normal lowercase text-[#240012]">
+            <span className="font-serif italic font-normal lowercase text-[#020D33]">
               code.
             </span>
           </h2>
@@ -227,12 +227,12 @@ export const RedesignAboutView: React.FC = () => {
 
       {/* 4. STUDIO PERSONALITY (INTERACTIVE) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="rounded-[26px] border border-[#EAA2E5]/20 bg-[#5F0032] p-7 sm:p-12 shadow-[0_24px_60px_rgba(36,0,18,0.4)]">
+        <div className="rounded-[26px] border border-[#020D33]/15 bg-[#020D33] p-7 sm:p-12 shadow-[0_24px_60px_rgba(2,13,51,0.18)]">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#EFEFEF] sm:text-5xl">
+              <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#FFFFFF] sm:text-5xl">
                 Serious craft.{" "}
-                <span className="font-serif italic font-normal text-[#EAA2E5]">
+                <span className="font-serif italic font-normal text-[#A0E9FF]">
                   zero stiffness.
                 </span>
               </h2>
@@ -246,8 +246,8 @@ export const RedesignAboutView: React.FC = () => {
                   onClick={() => setActiveTrait(idx)}
                   className={`rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
                     activeTrait === idx
-                      ? "border-[#EFEFEF] bg-[#EFEFEF] font-bold text-[#240012]"
-                      : "border-[#EFEFEF]/25 bg-[#240012]/25 text-[#EFEFEF]/85 hover:border-[#EAA2E5]"
+                      ? "border-[#FFFFFF] bg-[#FFFFFF] font-bold text-[#020D33]"
+                      : "border-[#FFFFFF]/25 bg-[#020D33]/25 text-[#FFFFFF]/85 hover:border-[#A0E9FF]"
                   }`}
                 >
                   {trait.label}
@@ -256,12 +256,12 @@ export const RedesignAboutView: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-[#EAA2E5]/20 bg-[#240012] p-6 sm:p-8">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#EAA2E5]">
+          <div className="mt-8 rounded-2xl border border-[#A0E9FF]/20 bg-[#020D33] p-6 sm:p-8">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#A0E9FF]">
               <Sparkles className="h-4 w-4" />
               <span>{currentTrait.label}</span>
             </div>
-            <p className="mt-3 font-serif text-xl italic leading-relaxed text-[#EFEFEF] sm:text-2xl">
+            <p className="mt-3 font-serif text-xl italic leading-relaxed text-[#FFFFFF] sm:text-2xl">
               &ldquo;{currentTrait.statement}&rdquo;
             </p>
           </div>
@@ -271,9 +271,9 @@ export const RedesignAboutView: React.FC = () => {
       {/* 5. HOW WE WORK */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mb-10">
-          <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#5F0032] sm:text-5xl">
+          <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#020D33] sm:text-5xl">
             BUILT IN{" "}
-            <span className="font-serif italic font-normal lowercase text-[#240012]">
+            <span className="font-serif italic font-normal lowercase text-[#020D33]">
               focused sprints.
             </span>
           </h2>
@@ -289,15 +289,15 @@ export const RedesignAboutView: React.FC = () => {
 
       {/* 6. OUR PEOPLE (FACTUAL REMOTE-FIRST MAKERS) */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="flex flex-col justify-between gap-8 rounded-[26px] border border-[#5F0032]/15 bg-[#EFEFEF] p-7 sm:p-12 text-[#240012] lg:flex-row lg:items-center">
+        <div className="flex flex-col justify-between gap-8 rounded-[26px] border border-[#020D33]/15 bg-[#FFFFFF] p-7 sm:p-12 text-[#020D33] lg:flex-row lg:items-center">
           <div className="max-w-2xl">
-            <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#5F0032] sm:text-5xl">
+            <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#020D33] sm:text-5xl">
               DESIGNED &amp; ENGINEERED{" "}
-              <span className="font-serif italic font-normal lowercase text-[#240012]">
+              <span className="font-serif italic font-normal lowercase text-[#020D33]">
                 directly by makers.
               </span>
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#240012]/80">
+            <p className="mt-4 text-base leading-relaxed text-[#020D33]/80">
               Oddlyyy operates as a remote-first creative technology studio.
               Every engagement is led directly by senior builders across
               design, full-stack engineering, and AI automation, with zero
@@ -307,7 +307,7 @@ export const RedesignAboutView: React.FC = () => {
 
           <ShinyButton href="/work" variant="blue" size="md" className="w-fit shrink-0">
             <span>See what we have shipped</span>
-            <ArrowUpRight className="h-4 w-4 text-[#E8F9A2]" />
+            <ArrowUpRight className="h-4 w-4 text-[#CDF5FD]" />
           </ShinyButton>
         </div>
       </section>
@@ -319,7 +319,7 @@ export const RedesignAboutView: React.FC = () => {
         headline={
           <>
             READY TO MAKE SOMETHING{" "}
-            <span className="font-serif italic font-normal lowercase text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+            <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
               memorable?
             </span>
           </>

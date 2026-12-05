@@ -4,13 +4,13 @@ import React from "react";
 import SilkMeshShaderHero from "@/components/ui/silk-mesh-shader-hero";
 
 const ODDLYYY_SILK_PALETTE = {
-  colors: ["#E8F9A2", "#F1FBC5", "#DCF288", "#EAA2E5"] as [
+  colors: ["#CDF5FD", "#EAFBFF", "#A0E9FF", "#20BCED"] as [
     string,
     string,
     string,
     string,
   ],
-  text: "#5F0032",
+  text: "#020D33",
 };
 
 /**
@@ -32,8 +32,8 @@ export const SilkMeshSiteBackground: React.FC = () => {
         rings={true}
         className="h-full w-full"
       />
-      {/* Soft Tidal veil so the continuous canvas stays bright and foreground Mulberry typography stays crisp */}
-      <div className="pointer-events-none absolute inset-0 bg-[#E8F9A2]/55" />
+      {/* Soft Pale Blue veil so the continuous canvas stays bright and foreground Deep Navy typography stays crisp */}
+      <div className="pointer-events-none absolute inset-0 bg-[#CDF5FD]/55" />
     </div>
   );
 };

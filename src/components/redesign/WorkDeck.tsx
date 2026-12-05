@@ -35,9 +35,9 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       "Tactile, structured digital learning platform turning chess mastery into a modern interactive curriculum.",
     coverImage: "/images/projects/the-chess-project-cover.png",
-    cardBg: "bg-[#EAA2E5]",
-    cardText: "text-[#240012]",
-    badgeBg: "bg-[#5F0032]/12 text-[#5F0032]",
+    cardBg: "bg-[#FFFFFF]",
+    cardText: "text-[#020D33]",
+    badgeBg: "bg-[#CDF5FD] text-[#020D33]",
     restRotation: -3.5,
     restOffsetY: 16,
   },
@@ -48,9 +48,9 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       "Spatial editorial web experience translating bespoke interior architecture into calm digital storytelling.",
     coverImage: "/images/projects/meraki-designs-cover.webp",
-    cardBg: "bg-[#EFEFEF]",
-    cardText: "text-[#240012]",
-    badgeBg: "bg-[#5F0032]/12 text-[#5F0032]",
+    cardBg: "bg-[#EAFBFF]",
+    cardText: "text-[#020D33]",
+    badgeBg: "bg-[#A0E9FF]/60 text-[#020D33]",
     restRotation: -1.2,
     restOffsetY: 4,
   },
@@ -61,9 +61,9 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       "High-contrast charter and booking experience engineered for effortless private yacht reservations on Lake Michigan.",
     coverImage: "/images/projects/chicago-yachts-cover.png",
-    cardBg: "bg-[#5F0032]",
-    cardText: "text-[#EFEFEF]",
-    badgeBg: "bg-[#E8F9A2]/18 text-[#E8F9A2]",
+    cardBg: "bg-[#FFFFFF]",
+    cardText: "text-[#020D33]",
+    badgeBg: "bg-[#116AF8]/12 text-[#116AF8]",
     restRotation: 1.4,
     restOffsetY: 8,
   },
@@ -74,9 +74,9 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       "Clean, authoritative corporate identity and web platform accelerating commercial solar adoption.",
     coverImage: "/images/projects/payzero-cover.png",
-    cardBg: "bg-[#3D0020]",
-    cardText: "text-[#EFEFEF]",
-    badgeBg: "bg-[#EAA2E5]/20 text-[#EAA2E5]",
+    cardBg: "bg-[#EAFBFF]",
+    cardText: "text-[#020D33]",
+    badgeBg: "bg-[#CDF5FD] text-[#020D33]",
     restRotation: 3.2,
     restOffsetY: 20,
   },
@@ -169,10 +169,10 @@ export function WorkDeck() {
           <div className="max-w-2xl">
             <h2
               id="work-deck-heading"
-              className="font-display text-[clamp(2.75rem,5vw,4.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#5F0032]"
+              className="font-display text-[clamp(2.75rem,5vw,4.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#020D33]"
             >
               CRAFTED TO{" "}
-              <span className="inline-block rounded-full bg-[#5F0032] px-4 py-0.5 font-serif italic font-normal lowercase text-[#E8F9A2]">
+              <span className="inline-block rounded-full bg-[#116AF8] px-4 py-0.5 font-serif italic font-normal lowercase text-[#FFFFFF]">
                 be remembered.
               </span>
             </h2>
@@ -208,7 +208,7 @@ export function WorkDeck() {
               >
                 <Link
                   href={`/work/${project.slug}`}
-                  className={`group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-white/15 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-shadow duration-300 hover:shadow-[0_32px_80px_rgba(0,0,0,0.65)] sm:p-6 ${project.cardBg} ${project.cardText}`}
+                  className={`group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#020D33]/12 p-5 shadow-[0_20px_50px_rgba(2,13,51,0.08)] transition-shadow duration-300 hover:shadow-[0_28px_70px_rgba(2,13,51,0.14)] sm:p-6 ${project.cardBg} ${project.cardText}`}
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between gap-3">

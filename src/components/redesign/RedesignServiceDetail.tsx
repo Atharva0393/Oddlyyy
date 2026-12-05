@@ -37,58 +37,58 @@ interface DisciplineTheme {
 const SLUG_THEMES: Record<string, DisciplineTheme> = {
   "digital-platforms": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(234,162,229,0.38)_0%,#EFEFEF_55%,#E8F9A2_100%)]",
-    accentHex: "#5F0032",
-    badgeBg: "bg-[#5F0032] text-[#E8F9A2]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(160,233,255,0.38)_0%,#FFFFFF_55%,#CDF5FD_100%)]",
+    accentHex: "#020D33",
+    badgeBg: "bg-[#116AF8] text-[#CDF5FD]",
     heroInteractive: false,
     deliverablesCols: "md:grid-cols-2 lg:grid-cols-3",
   },
   "ai-automation": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(232,249,162,0.55)_0%,#EFEFEF_60%,#EAA2E5_100%)]",
-    accentHex: "#5F0032",
-    badgeBg: "bg-[#5F0032] text-[#EFEFEF]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(205,245,253,0.55)_0%,#FFFFFF_60%,#A0E9FF_100%)]",
+    accentHex: "#020D33",
+    badgeBg: "bg-[#116AF8] text-[#FFFFFF]",
     heroInteractive: false,
     deliverablesCols: "md:grid-cols-2",
   },
   "brand-identity": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(234,162,229,0.45)_0%,#EFEFEF_65%,#E8F9A2_100%)]",
-    accentHex: "#5F0032",
-    badgeBg: "bg-[#5F0032] text-[#E8F9A2]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(160,233,255,0.45)_0%,#FFFFFF_65%,#CDF5FD_100%)]",
+    accentHex: "#020D33",
+    badgeBg: "bg-[#116AF8] text-[#CDF5FD]",
     heroInteractive: true,
     deliverablesCols: "md:grid-cols-2 lg:grid-cols-3",
   },
   "content-campaigns": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(234,162,229,0.45)_0%,#EFEFEF_58%,#E8F9A2_100%)]",
-    accentHex: "#5F0032",
-    badgeBg: "bg-[#5F0032] text-[#EFEFEF]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(160,233,255,0.45)_0%,#FFFFFF_58%,#CDF5FD_100%)]",
+    accentHex: "#020D33",
+    badgeBg: "bg-[#116AF8] text-[#FFFFFF]",
     heroInteractive: false,
     deliverablesCols: "md:grid-cols-2",
   },
   "the-odd-jobs": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(234,162,229,0.35)_0%,#E8F9A2_55%,#EFEFEF_100%)]",
-    accentHex: "#5F0032",
-    badgeBg: "bg-[#5F0032] text-[#E8F9A2]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(160,233,255,0.35)_0%,#CDF5FD_55%,#FFFFFF_100%)]",
+    accentHex: "#020D33",
+    badgeBg: "bg-[#116AF8] text-[#CDF5FD]",
     heroInteractive: false,
     experimentalCards: true,
     deliverablesCols: "md:grid-cols-2 lg:grid-cols-3",
   },
   "business-systems": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(232,249,162,0.4)_0%,#EFEFEF_60%,#EAA2E5_100%)]",
-    accentHex: "#5F0032",
-    badgeBg: "bg-[#5F0032] text-[#EFEFEF]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(205,245,253,0.4)_0%,#FFFFFF_60%,#A0E9FF_100%)]",
+    accentHex: "#020D33",
+    badgeBg: "bg-[#116AF8] text-[#FFFFFF]",
     heroInteractive: false,
     deliverablesCols: "md:grid-cols-2",
   },
   "mobile-app-development": {
     heroGradient:
-      "bg-[radial-gradient(circle_at_75%_18%,rgba(234,162,229,0.4)_0%,#EFEFEF_60%,#E8F9A2_100%)]",
-    accentHex: "#5F0032",
-    badgeBg: "bg-[#5F0032] text-[#E8F9A2]",
+      "bg-[radial-gradient(circle_at_75%_18%,rgba(160,233,255,0.4)_0%,#FFFFFF_60%,#CDF5FD_100%)]",
+    accentHex: "#020D33",
+    badgeBg: "bg-[#116AF8] text-[#CDF5FD]",
     heroInteractive: true,
     deliverablesCols: "md:grid-cols-2 lg:grid-cols-3",
   },
@@ -168,17 +168,17 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
   );
 
   return (
-    <div ref={pageRef} className="bg-transparent text-[#240012]">
+    <div ref={pageRef} className="bg-transparent text-[#020D33]">
       {/* 1. DISCIPLINE-TAILORED HERO */}
       <section className="px-3 sm:px-5 pt-2 pb-10">
         <div
-          className={`relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] border border-[#5F0032]/20 px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 shadow-[0_24px_70px_rgba(95,0,50,0.12)] ${theme.heroGradient}`}
+          className={`relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] border border-[#020D33]/20 px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 shadow-[0_24px_70px_rgba(2,13,51,0.12)] ${theme.heroGradient}`}
         >
           <div
             className="pointer-events-none absolute inset-0 opacity-20"
             style={{
               backgroundImage:
-                "linear-gradient(to bottom, rgba(95,0,50,0.12) 1px, transparent 1px)",
+                "linear-gradient(to bottom, rgba(2,13,51,0.12) 1px, transparent 1px)",
               backgroundSize: "100% 36px",
             }}
             aria-hidden="true"
@@ -188,14 +188,14 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-[#5F0032]/25 bg-[#EFEFEF]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#5F0032] transition-colors hover:bg-[#5F0032] hover:text-[#E8F9A2]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#020D33]/25 bg-[#FFFFFF]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#020D33] transition-colors hover:bg-[#116AF8] hover:text-[#CDF5FD]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>All Services</span>
               </Link>
 
               {theme.experimentalCards && (
-                <span className="rounded-full border border-[#5F0032] bg-[#EAA2E5] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#240012] -rotate-2">
+                <span className="rounded-full border border-[#020D33] bg-[#A0E9FF] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#020D33] -rotate-2">
                   EXPERIMENTAL SANDBOX
                 </span>
               )}
@@ -203,7 +203,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
 
             <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
               <div className="lg:col-span-8">
-                <h1 className="font-display text-[clamp(2.75rem,5.5vw,5rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#5F0032]">
+                <h1 className="font-display text-[clamp(2.75rem,5.5vw,5rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#020D33]">
                   <SplitText text={service.name} immediate stagger={0.04} />
                 </h1>
                 <p
@@ -218,18 +218,18 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
                 <Magnetic strength={0.18}>
                   <Link
                     href={`/contact?service=${service.slug}`}
-                    className="inline-flex items-center gap-2.5 rounded-full bg-[#5F0032] px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#E8F9A2] shadow-[4px_4px_0px_#240012] transition-transform hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2.5 rounded-full bg-[#116AF8] px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#CDF5FD] shadow-[4px_4px_0px_#020D33] transition-transform hover:-translate-y-0.5"
                   >
                     <span>
                       {service.primaryCtaLabel.replace("↗", "").trim()}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#E8F9A2]" />
+                    <ArrowUpRight className="h-4 w-4 text-[#CDF5FD]" />
                   </Link>
                 </Magnetic>
               </div>
             </div>
 
-            <p className="mt-6 max-w-3xl text-[17px] leading-[1.6] text-[#240012]/90 sm:text-[19px]">
+            <p className="mt-6 max-w-3xl text-[17px] leading-[1.6] text-[#020D33]/90 sm:text-[19px]">
               {service.introDescription}
             </p>
           </div>
@@ -239,10 +239,10 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
       {/* 3. PROBLEMS WE SOLVE (MERINO EDITORIAL CONTRAST BAND) */}
       {problemsSolved.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <div className="rounded-[26px] border border-[#240012]/15 bg-[#EFEFEF] p-6 text-[#240012] shadow-[0_24px_60px_rgba(9,36,52,0.35)] sm:p-10">
+          <div className="rounded-[26px] border border-[#020D33]/15 bg-[#FFFFFF] p-6 text-[#020D33] shadow-[0_24px_60px_rgba(9,36,52,0.35)] sm:p-10">
             <h2 className="font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
               When standard templates{" "}
-              <span className="font-serif italic font-normal text-[#5F0032]">
+              <span className="font-serif italic font-normal text-[#020D33]">
                 fall short.
               </span>
             </h2>
@@ -250,12 +250,12 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               {problemsSolved.map((problem, idx) => (
                 <div
                   key={problem}
-                  className="flex items-start gap-4 rounded-2xl border border-[#240012]/12 bg-white/85 p-5 shadow-[3px_3px_0px_#5F0032]"
+                  className="flex items-start gap-4 rounded-2xl border border-[#020D33]/12 bg-white/85 p-5 shadow-[3px_3px_0px_#020D33]"
                 >
-                  <span className="font-mono text-xs font-black text-[#5F0032]">
+                  <span className="font-mono text-xs font-black text-[#020D33]">
                     0{idx + 1}
                   </span>
-                  <p className="text-sm leading-relaxed text-[#240012]/85 sm:text-base">
+                  <p className="text-sm leading-relaxed text-[#020D33]/85 sm:text-base">
                     {problem}
                   </p>
                 </div>
@@ -268,11 +268,11 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
       {/* 4. WHAT WE DELIVER */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mb-10 max-w-3xl">
-          <h2 className="font-display text-[clamp(2.25rem,4.2vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#5F0032]">
+          <h2 className="font-display text-[clamp(2.25rem,4.2vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#020D33]">
             {service.deliverablesSectionTitle || "What we deliver"}
           </h2>
           {service.deliverablesSectionSubtitle && (
-            <p className="mt-3 text-[17px] leading-[1.6] text-[#240012]/85 sm:text-[18px]">
+            <p className="mt-3 text-[17px] leading-[1.6] text-[#020D33]/85 sm:text-[18px]">
               {service.deliverablesSectionSubtitle}
             </p>
           )}
@@ -289,21 +289,21 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               className={`rounded-[22px] border p-6 transition-all ${
                 theme.experimentalCards
                   ? idx % 2 === 0
-                    ? "border-[#5F0032]/25 bg-[#EAA2E5] text-[#240012] lg:-rotate-1 hover:rotate-0"
-                    : "border-[#5F0032]/25 bg-[#EFEFEF] text-[#240012] lg:rotate-1 hover:rotate-0"
-                  : "border-[#5F0032]/15 bg-[#EFEFEF] text-[#240012] hover:border-[#5F0032]/45"
+                    ? "border-[#020D33]/25 bg-[#A0E9FF] text-[#020D33] lg:-rotate-1 hover:rotate-0"
+                    : "border-[#020D33]/25 bg-[#FFFFFF] text-[#020D33] lg:rotate-1 hover:rotate-0"
+                  : "border-[#020D33]/15 bg-[#FFFFFF] text-[#020D33] hover:border-[#020D33]/45"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-[#5F0032]">
+                <span className="font-mono text-xs font-bold text-[#020D33]">
                   0{idx + 1}
                 </span>
-                <Check className="h-4 w-4 text-[#5F0032]" />
+                <Check className="h-4 w-4 text-[#020D33]" />
               </div>
-              <h3 className="mt-4 font-sans text-[22px] font-bold text-[#240012]">
+              <h3 className="mt-4 font-sans text-[22px] font-bold text-[#020D33]">
                 {item.title}
               </h3>
-              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#240012]/85 sm:text-[16px]">
+              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#020D33]/85 sm:text-[16px]">
                 {item.description}
               </p>
             </div>
@@ -314,11 +314,11 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
       {/* 5. OUR PROCESS */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mb-10 max-w-3xl">
-          <h2 className="font-display text-[clamp(2.25rem,4.2vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#5F0032]">
+          <h2 className="font-display text-[clamp(2.25rem,4.2vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#020D33]">
             {service.processSectionTitle || "Our process"}
           </h2>
           {service.processSectionSubtitle && (
-            <p className="mt-3 text-[17px] leading-[1.6] text-[#240012]/85 sm:text-[18px]">
+            <p className="mt-3 text-[17px] leading-[1.6] text-[#020D33]/85 sm:text-[18px]">
               {service.processSectionSubtitle}
             </p>
           )}
@@ -335,14 +335,14 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
       {/* 7. FAQ ACCORDION */}
       {service.faqs && service.faqs.length > 0 && (
         <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#5F0032] sm:text-4xl">
+          <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#020D33] sm:text-4xl">
             Common{" "}
-            <span className="font-serif italic font-normal text-[#240012]">
+            <span className="font-serif italic font-normal text-[#020D33]">
               questions.
             </span>
           </h2>
 
-          <div className="mt-8 divide-y divide-[#5F0032]/20 border-y border-[#5F0032]/20">
+          <div className="mt-8 divide-y divide-[#020D33]/20 border-y border-[#020D33]/20">
             {service.faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -353,17 +353,17 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="flex w-full items-center justify-between gap-4 text-left"
                   >
-                    <span className="font-sans text-lg font-bold text-[#240012]">
+                    <span className="font-sans text-lg font-bold text-[#020D33]">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#5F0032] transition-transform duration-200 ${
+                      className={`h-5 w-5 shrink-0 text-[#020D33] transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <p className="mt-3 text-sm leading-relaxed text-[#240012]/80 sm:text-base">
+                    <p className="mt-3 text-sm leading-relaxed text-[#020D33]/80 sm:text-base">
                       {faq.answer}
                     </p>
                   )}
@@ -377,12 +377,12 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
       {/* 8. RELATED SERVICES */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#5F0032]/75">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#020D33]/75">
             EXPLORE OTHER DISCIPLINES
           </p>
           <Link
             href="/services"
-            className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#5F0032] hover:underline"
+            className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#020D33] hover:underline"
           >
             View all 7
           </Link>
@@ -392,17 +392,17 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
             <Link
               key={rel.slug}
               href={`/services/${rel.slug}`}
-              className="group flex items-center justify-between rounded-2xl border border-[#5F0032]/15 bg-[#EFEFEF] p-5 transition-colors hover:border-[#5F0032]"
+              className="group flex items-center justify-between rounded-2xl border border-[#020D33]/15 bg-[#FFFFFF] p-5 transition-colors hover:border-[#020D33]"
             >
               <div>
-                <span className="font-mono text-[11px] font-bold text-[#5F0032]">
+                <span className="font-mono text-[11px] font-bold text-[#020D33]">
                   {rel.index}
                 </span>
-                <h3 className="mt-1 font-sans text-lg font-bold text-[#240012]">
+                <h3 className="mt-1 font-sans text-lg font-bold text-[#020D33]">
                   {rel.name}
                 </h3>
               </div>
-              <ArrowUpRight className="h-4 w-4 text-[#5F0032]/65 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#5F0032]" />
+              <ArrowUpRight className="h-4 w-4 text-[#020D33]/65 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#020D33]" />
             </Link>
           ))}
         </div>
@@ -418,7 +418,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "digital-platforms": (
                 <>
                   READY FOR A WEBSITE THAT{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
                     works as hard as you do?
                   </span>
                 </>
@@ -426,7 +426,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "ai-automation": (
                 <>
                   LET&apos;S MAKE THE REPETITIVE WORK{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
                     disappear.
                   </span>
                 </>
@@ -434,7 +434,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "brand-identity": (
                 <>
                   LET&apos;S GIVE YOUR BRAND A{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
                     recognisable point of view.
                   </span>
                 </>
@@ -442,7 +442,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "content-campaigns": (
                 <>
                   HAVE A STORY WORTH{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
                     putting out there?
                   </span>
                 </>
@@ -450,7 +450,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "the-odd-jobs": (
                 <>
                   HAVE AN IDEA THAT DOESN&apos;T{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
                     fit a category?
                   </span>
                 </>
@@ -458,7 +458,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "business-systems": (
                 <>
                   LET&apos;S MAKE YOUR BUSINESS WORK BETTER{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
                     behind the scenes.
                   </span>
                 </>
@@ -466,7 +466,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "mobile-app-development": (
                 <>
                   HAVE AN APP IDEA?{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-normal lowercase text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
                     let&apos;s bring it to life.
                   </span>
                 </>
@@ -475,7 +475,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
           )[service.slug] ?? (
             <>
               {service.ctaTitle}{" "}
-              <span className="font-serif italic font-normal text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+              <span className="font-serif italic font-normal text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
                 {service.ctaHighlightWord}
               </span>
             </>

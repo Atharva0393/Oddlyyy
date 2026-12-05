@@ -23,24 +23,24 @@ const PROJECT_THEME: Record<
   { cardBg: string; text: string; badgeBg: string }
 > = {
   "the-chess-project": {
-    cardBg: "bg-[#EAA2E5]",
-    text: "text-[#240012]",
-    badgeBg: "bg-[#240012]/10 text-[#240012]",
+    cardBg: "bg-[#FFFFFF]",
+    text: "text-[#020D33]",
+    badgeBg: "bg-[#CDF5FD] text-[#020D33]",
   },
   "meraki-designs": {
-    cardBg: "bg-[#EFEFEF]",
-    text: "text-[#240012]",
-    badgeBg: "bg-[#5F0032]/12 text-[#5F0032]",
+    cardBg: "bg-[#EAFBFF]",
+    text: "text-[#020D33]",
+    badgeBg: "bg-[#A0E9FF]/60 text-[#020D33]",
   },
   "chicago-yachts": {
-    cardBg: "bg-[#5F0032]",
-    text: "text-[#EFEFEF]",
-    badgeBg: "bg-[#E8F9A2]/18 text-[#E8F9A2]",
+    cardBg: "bg-[#FFFFFF]",
+    text: "text-[#020D33]",
+    badgeBg: "bg-[#116AF8]/12 text-[#116AF8]",
   },
   payzero: {
-    cardBg: "bg-[#3D0020]",
-    text: "text-[#EFEFEF]",
-    badgeBg: "bg-[#EAA2E5]/20 text-[#EAA2E5]",
+    cardBg: "bg-[#EAFBFF]",
+    text: "text-[#020D33]",
+    badgeBg: "bg-[#CDF5FD] text-[#020D33]",
   },
 };
 
@@ -138,16 +138,16 @@ export const RedesignWorkOverview: React.FC = () => {
   );
 
   return (
-    <div ref={pageRef} className="bg-transparent text-[#240012]">
+    <div ref={pageRef} className="bg-transparent text-[#020D33]">
       {/* 1. 3D PERSPECTIVE TUNNEL HERO & COMPLETE SCROLL SHOWCASE */}
       <PerspectiveTunnelHero items={tunnelItems} />
 
       {/* 2. DIMENSIONAL EXHIBITION GALLERY */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-10">
-          <h2 className="font-display text-[clamp(2.5rem,4.5vw,3.75rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#5F0032]">
+          <h2 className="font-display text-[clamp(2.5rem,4.5vw,3.75rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#020D33]">
             CLIENT{" "}
-            <span className="font-serif italic font-normal lowercase text-[#240012]">
+            <span className="font-serif italic font-normal lowercase text-[#020D33]">
               case studies.
             </span>
           </h2>
@@ -158,16 +158,16 @@ export const RedesignWorkOverview: React.FC = () => {
         >
           {projectsData.map((project, index) => {
             const theme = PROJECT_THEME[project.slug] ?? {
-              cardBg: "bg-[#3D0020]",
-              text: "text-[#EFEFEF]",
-              badgeBg: "bg-[#EAA2E5]/20 text-[#EAA2E5]",
+              cardBg: "bg-[#020D33]",
+              text: "text-[#FFFFFF]",
+              badgeBg: "bg-[#A0E9FF]/20 text-[#A0E9FF]",
             };
 
             return (
               <TiltedPaper key={project.slug} maxTilt={4.5} className="h-full">
                 <Link
                   href={`/work/${project.slug}`}
-                  className={`group flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-[#EAA2E5]/20 p-5 shadow-[0_24px_60px_rgba(36,0,18,0.4)] transition-transform duration-300 hover:-translate-y-1 sm:p-7 ${theme.cardBg} ${theme.text}`}
+                  className={`group flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-[#A0E9FF]/20 p-5 shadow-[0_24px_60px_rgba(2,13,51,0.4)] transition-transform duration-300 hover:-translate-y-1 sm:p-7 ${theme.cardBg} ${theme.text}`}
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between gap-3">
@@ -239,7 +239,7 @@ export const RedesignWorkOverview: React.FC = () => {
         headline={
           <>
             Have a project that demands{" "}
-            <span className="font-serif italic font-normal text-[#5F0032] underline decoration-[#EAA2E5] decoration-2 underline-offset-[8px]">
+            <span className="font-serif italic font-normal text-[#020D33] underline decoration-[#A0E9FF] decoration-2 underline-offset-[8px]">
               unconventional craft?
             </span>
           </>

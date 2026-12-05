@@ -29,7 +29,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Bespoke Next.js, WebGL, and interactive product websites engineered for speed and memorability.",
     deliverables: ["Design Systems", "3D & Motion Web", "Custom CMS & E-commerce"],
-    accentBg: "bg-[#5F0032] text-[#EFEFEF]",
+    accentBg: "bg-[#FFFFFF] text-[#020D33]",
   },
   {
     slug: "ai-automation",
@@ -38,7 +38,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Practical AI agents, internal knowledge tools, and workflow pipelines that remove repetitive manual work.",
     deliverables: ["Custom AI Agents", "RAG & Knowledge Bases", "API Orchestration"],
-    accentBg: "bg-[#3D0020] text-[#EFEFEF]",
+    accentBg: "bg-[#EAFBFF] text-[#020D33]",
   },
   {
     slug: "brand-identity",
@@ -47,7 +47,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Distinctive visual systems, typography, logos, and art direction that refuse to blend into category templates.",
     deliverables: ["Visual Identity", "Logo & Marks", "Brand Guidelines"],
-    accentBg: "bg-[#EFEFEF] text-[#240012]",
+    accentBg: "bg-[#FFFFFF] text-[#020D33]",
   },
   {
     slug: "content-campaigns",
@@ -56,7 +56,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Launch narratives, editorial copywriting, and campaign assets built to earn attention without generic noise.",
     deliverables: ["Launch Campaigns", "Art Direction", "Editorial Copy"],
-    accentBg: "bg-[#EAA2E5] text-[#240012]",
+    accentBg: "bg-[#EAFBFF] text-[#020D33]",
   },
   {
     slug: "the-odd-jobs",
@@ -65,7 +65,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Experimental prototypes, interactive microsites, and unconventional creative engineering challenges.",
     deliverables: ["R&D Prototypes", "Interactive Stunts", "Custom Integrations"],
-    accentBg: "bg-[#E8F9A2] text-[#240012]",
+    accentBg: "bg-[#FFFFFF] text-[#020D33]",
   },
   {
     slug: "business-systems",
@@ -74,7 +74,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Tailored internal dashboards, portals, and operational tooling designed around how your team actually works.",
     deliverables: ["Client Portals", "Internal Dashboards", "Workflow Tooling"],
-    accentBg: "bg-[#5F0032] text-[#EFEFEF]",
+    accentBg: "bg-[#EAFBFF] text-[#020D33]",
   },
   {
     slug: "mobile-app-development",
@@ -83,7 +83,7 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Fast, tactile iOS and Android applications crafted with native-feeling motion and clean backend architecture.",
     deliverables: ["iOS & Android", "Product UX", "API & Sync"],
-    accentBg: "bg-[#240012] text-[#EFEFEF]",
+    accentBg: "bg-[#FFFFFF] text-[#020D33]",
   },
 ];
 
@@ -151,17 +151,17 @@ export function ServicesPreview() {
       ref={sectionRef}
       aria-labelledby="services-preview-heading"
       data-pinned-services
-      className="bg-transparent px-4 py-14 text-[#240012] sm:px-6 lg:px-8 lg:py-20"
+      className="bg-transparent px-4 py-14 text-[#020D33] sm:px-6 lg:px-8 lg:py-20"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <h2
               id="services-preview-heading"
-              className="font-display text-[clamp(2.75rem,5vw,4.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#5F0032]"
+              className="font-display text-[clamp(2.75rem,5vw,4.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#020D33]"
             >
               SEVEN WAYS TO{" "}
-              <span className="inline-block rounded-full bg-[#5F0032] px-4 py-0.5 font-serif italic font-normal lowercase text-[#E8F9A2]">
+              <span className="inline-block rounded-full bg-[#116AF8] px-4 py-0.5 font-serif italic font-normal lowercase text-[#FFFFFF]">
                 stand out.
               </span>
             </h2>
@@ -175,7 +175,7 @@ export function ServicesPreview() {
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           {/* Interactive 7-Service List */}
-          <div className="flex flex-col divide-y divide-[#5F0032]/18 border-y border-[#5F0032]/18 lg:col-span-7">
+          <div className="flex flex-col divide-y divide-[#020D33]/12 border-y border-[#020D33]/12 lg:col-span-7">
             {SERVICES_INDEX.map((service, idx) => {
               const isSelected = service.slug === activeService.slug;
               return (
@@ -198,7 +198,7 @@ export function ServicesPreview() {
                   >
                     <span
                       className={`font-mono text-xs font-bold transition-colors duration-300 ${
-                        isSelected ? "text-[#5F0032]" : "text-[#5F0032]/50"
+                        isSelected ? "text-[#116AF8]" : "text-[#33466F]"
                       }`}
                     >
                       {service.num}
@@ -206,8 +206,8 @@ export function ServicesPreview() {
                     <span
                       className={`font-sans text-xl font-bold tracking-tight transition-colors duration-300 sm:text-2xl ${
                         isSelected
-                          ? "text-[#5F0032]"
-                          : "text-[#240012]/70 group-hover:text-[#5F0032]"
+                          ? "text-[#020D33]"
+                          : "text-[#33466F] group-hover:text-[#116AF8]"
                       }`}
                     >
                       {service.title}
@@ -219,8 +219,8 @@ export function ServicesPreview() {
                     aria-label={`View ${service.title} service page`}
                     className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                       isSelected
-                        ? "scale-105 border-[#5F0032] bg-[#5F0032] text-[#E8F9A2]"
-                        : "border-[#5F0032]/25 text-[#5F0032]/70 hover:border-[#5F0032] hover:text-[#5F0032]"
+                        ? "scale-105 border-[#116AF8] bg-[#116AF8] text-[#FFFFFF]"
+                        : "border-[#020D33]/20 text-[#020D33] hover:border-[#116AF8] hover:text-[#116AF8]"
                     }`}
                   >
                     <ArrowUpRight className="h-4 w-4" />
@@ -234,7 +234,7 @@ export function ServicesPreview() {
           <div className="lg:col-span-5">
             <div
               data-pinned-service-panel={activeService.slug}
-              className={`min-h-[360px] rounded-[24px] border border-[#5F0032]/20 p-7 shadow-2xl transition-colors duration-500 sm:p-9 ${activeService.accentBg}`}
+              className={`min-h-[360px] rounded-[24px] border border-[#020D33]/12 p-7 shadow-[0_20px_50px_rgba(2,13,51,0.10)] transition-colors duration-500 sm:p-9 ${activeService.accentBg}`}
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -262,7 +262,7 @@ export function ServicesPreview() {
                       {activeService.deliverables.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-current/20 bg-black/15 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em]"
+                          className="rounded-full border border-[#020D33]/12 bg-[#CDF5FD] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#020D33]"
                         >
                           {item}
                         </span>
@@ -271,7 +271,7 @@ export function ServicesPreview() {
                   </div>
 
                   <div className="mt-8 border-t border-current/15 pt-6">
-                    <ShinyButton href={`/services/${activeService.slug}`} variant="dark" size="sm">
+                    <ShinyButton href={`/services/${activeService.slug}`} variant="blue" size="sm">
                       <span>Open {activeService.title}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </ShinyButton>

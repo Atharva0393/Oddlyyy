@@ -100,7 +100,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         spinVelocityRef.current += 9.5;
       }}
     >
-      {/* 1. Central Brushed-Gold Studio Monolith */}
+      {/* 1. Central Pale-Blue Studio Monolith */}
       <Float
         speed={prefersReduced ? 0 : 1.8}
         rotationIntensity={prefersReduced ? 0 : 0.3}
@@ -112,45 +112,45 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
           smoothness={isMobile ? 3 : 6}
         >
           <meshPhysicalMaterial
-            color="#FFD84D"
-            roughness={0.16}
-            metalness={0.55}
+            color="#EAFBFF"
+            roughness={0.14}
+            metalness={0.35}
             clearcoat={1}
             clearcoatRoughness={0.08}
             reflectivity={0.95}
           />
         </RoundedBox>
 
-        {/* Inner Charcoal Precision Frame */}
+        {/* Inner Deep Navy Precision Frame */}
         <mesh ref={innerCoreRef} rotation={[0.4, 0.4, 0]}>
           <octahedronGeometry args={[1.24, 0]} />
           <meshPhysicalMaterial
-            color="#1D1C22"
-            roughness={0.25}
+            color="#020D33"
+            roughness={0.22}
             metalness={0.75}
             wireframe
           />
         </mesh>
 
-        {/* Subtle Terracotta Core Accent */}
+        {/* Electric Blue Core Accent */}
         <mesh>
           <octahedronGeometry args={[0.45, 0]} />
           <meshStandardMaterial
-            color="#C0563B"
-            emissive="#B95035"
+            color="#116AF8"
+            emissive="#116AF8"
             emissiveIntensity={0.45}
-            roughness={0.3}
+            roughness={0.28}
           />
         </mesh>
       </Float>
 
-      {/* 2. Frosted Glass-Ceramic Orbital Ring */}
+      {/* 2. Frosted White Orbital Ring */}
       <mesh ref={ringRef} rotation={[Math.PI / 3, 0.2, 0]}>
         <torusGeometry
           args={[1.72, 0.095, isMobile ? 16 : 28, isMobile ? 48 : 96]}
         />
         <meshPhysicalMaterial
-          color="#FAF7F2"
+          color="#FFFFFF"
           roughness={0.12}
           metalness={0.2}
           clearcoat={1}
@@ -159,7 +159,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         />
       </mesh>
 
-      {/* 3. Dimensional Mint Satellite */}
+      {/* 3. Dimensional Light Cyan Satellite */}
       <Float
         speed={prefersReduced ? 0 : 2.3}
         floatIntensity={prefersReduced ? 0 : 0.55}
@@ -167,16 +167,16 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         <mesh position={[-1.9, 0.95, 0.45]}>
           <icosahedronGeometry args={[0.31, 0]} />
           <meshPhysicalMaterial
-            color="#A9DCC4"
-            roughness={0.16}
-            metalness={0.2}
+            color="#A0E9FF"
+            roughness={0.14}
+            metalness={0.22}
             clearcoat={1}
             iridescence={0.3}
           />
         </mesh>
       </Float>
 
-      {/* 4. Dimensional Lavender Pearl */}
+      {/* 4. Dimensional Bright Cyan Pearl */}
       <Float
         speed={prefersReduced ? 0 : 2.0}
         floatIntensity={prefersReduced ? 0 : 0.5}
@@ -186,7 +186,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
             args={[0.25, isMobile ? 16 : 32, isMobile ? 16 : 32]}
           />
           <meshPhysicalMaterial
-            color="#D6D0F9"
+            color="#20BCED"
             roughness={0.14}
             metalness={0.25}
             clearcoat={1}
@@ -195,7 +195,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         </mesh>
       </Float>
 
-      {/* 5. Blush Accent Capsule */}
+      {/* 5. Electric Blue Accent Capsule */}
       <Float
         speed={prefersReduced ? 0 : 2.5}
         floatIntensity={prefersReduced ? 0 : 0.42}
@@ -203,9 +203,9 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         <mesh position={[1.38, 1.18, -0.58]} rotation={[0.6, 0.4, 0.8]}>
           <capsuleGeometry args={[0.14, 0.34, 8, 16]} />
           <meshPhysicalMaterial
-            color="#F3B5CB"
-            roughness={0.18}
-            metalness={0.18}
+            color="#116AF8"
+            roughness={0.16}
+            metalness={0.22}
             clearcoat={1}
           />
         </mesh>

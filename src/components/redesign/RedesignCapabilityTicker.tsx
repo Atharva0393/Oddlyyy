@@ -71,17 +71,17 @@ export function RedesignCapabilityTicker() {
     <section
       ref={sectionRef}
       aria-label="Oddlyyy capabilities"
-      className="overflow-hidden border-y border-[#5F0032]/20 bg-[#5F0032] py-5 sm:py-6"
+      className="overflow-hidden border-y border-[#020D33]/12 bg-[#FFFFFF]/90 py-5 sm:py-6"
     >
       {isReduced ? (
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-3 px-5 sm:px-8">
           {CAPABILITIES.map((item) => (
             <div key={item} className="flex items-center gap-4">
               <span
-                className="h-2 w-2 rounded-full bg-[#E8F9A2]"
+                className="h-2 w-2 rounded-full bg-[#116AF8]"
                 aria-hidden="true"
               />
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#EFEFEF]/90">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#020D33]">
                 {item}
               </span>
             </div>
@@ -94,11 +94,11 @@ export function RedesignCapabilityTicker() {
         >
           {repeated.map((item, idx) => (
             <div key={`${item}-${idx}`} className="flex items-center">
-              <span className="px-6 font-mono text-xs uppercase tracking-[0.22em] text-[#EFEFEF]/90 sm:px-8 sm:text-sm">
+              <span className="px-6 font-mono text-xs uppercase tracking-[0.22em] text-[#020D33] sm:px-8 sm:text-sm">
                 {item}
               </span>
               <span
-                className="inline-flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-full bg-[#E8F9A2]"
+                className="inline-flex h-2.5 w-2.5 shrink-0 items-center justify-center rounded-full bg-[#116AF8]"
                 aria-hidden="true"
               />
             </div>

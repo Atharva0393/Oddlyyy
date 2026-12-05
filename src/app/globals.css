@@ -67,35 +67,35 @@
 
 @layer base {
   :root {
-    /* Official Gallery × Lavender Rose × Tidal × Mulberry Wood Brand Tokens */
-    --color-gallery: #EFEFEF;
-    --color-gallery-soft: #E3E3E3;
-    --color-lavender-rose: #EAA2E5;
-    --color-lavender-rose-soft: #F3C7F0;
-    --color-tidal: #E8F9A2;
-    --color-tidal-soft: #F1FBC5;
-    --color-mulberry-wood: #5F0032;
-    --color-mulberry-deep: #3D0020;
-    --color-mulberry-ink: #240012;
-    --color-mulberry-muted: #8A2C5D;
+    /* Official Airy Blue Brand Tokens */
+    --color-background: #CDF5FD;
+    --color-background-soft: #A0E9FF;
+    --color-surface: #FFFFFF;
+    --color-surface-secondary: #EAFBFF;
+    --color-primary: #116AF8;
+    --color-secondary: #20BCED;
+    --color-accent: #A0E9FF;
+    --color-text: #020D33;
+    --color-text-muted: #33466F;
+    --color-border: rgba(2, 13, 51, 0.12);
 
-    --bg-paper: #EFEFEF;
-    --bg-paper-warm: #E3E3E3;
-    --bg-cream: #EFEFEF;
-    --text-ink: #240012;
-    --accent-terracotta: #5F0032;
-    --electric-blue: #5F0032;
-    --deep-cobalt: #3D0020;
-    --secondary-blue: #EAA2E5;
-    --soft-lavender: #EAA2E5;
-    --muted-blue-grey: #EAA2E5;
-    --notebook-yellow: #E8F9A2;
-    --notebook-pink: #EAA2E5;
-    --notebook-mint: #E8F9A2;
-    --notebook-blue: #5F0032;
-    --notebook-lavender: #EAA2E5;
-    --accent-lavender: #EAA2E5;
-    --bg-mint: #E8F9A2;
+    --bg-paper: #FFFFFF;
+    --bg-paper-warm: #EAFBFF;
+    --bg-cream: #FFFFFF;
+    --text-ink: #020D33;
+    --accent-terracotta: #116AF8;
+    --electric-blue: #116AF8;
+    --deep-cobalt: #020D33;
+    --secondary-blue: #20BCED;
+    --soft-lavender: #A0E9FF;
+    --muted-blue-grey: #33466F;
+    --notebook-yellow: #EAFBFF;
+    --notebook-pink: #A0E9FF;
+    --notebook-mint: #CDF5FD;
+    --notebook-blue: #116AF8;
+    --notebook-lavender: #A0E9FF;
+    --accent-lavender: #20BCED;
+    --bg-mint: #CDF5FD;
 
     /* Global Typography Architecture: Anton (Condensed Display) x Bodoni Moda (Editorial Serif) x DM Sans (Body) */
     --font-display: var(--font-anton), 'Arial Narrow', Impact, sans-serif;
@@ -106,86 +106,85 @@
     --font-welcome: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-retro: var(--font-yellowtail), var(--font-accent), cursive;
 
-    /* Standard component color tokens (Tidal-led canvas with Mulberry Wood contrast) */
-    --background: #E8F9A2;
-    --foreground: #5F0032;
-    --surface: #EFEFEF;
-    --color-background: #E8F9A2;
-    --color-foreground: #5F0032;
-    --color-muted-foreground: #5F0032;
-    --color-card: #EFEFEF;
+    /* Standard component color tokens (Pale Blue canvas with Deep Navy & Electric Blue contrast) */
+    --background: #CDF5FD;
+    --foreground: #020D33;
+    --surface: #FFFFFF;
+    --color-foreground: #020D33;
+    --color-muted-foreground: #33466F;
+    --color-card: #FFFFFF;
 
-    --card: #EFEFEF;
-    --card-foreground: #240012;
-    --popover: #EFEFEF;
-    --popover-foreground: #240012;
-    --primary: #5F0032;
-    --primary-foreground: #EFEFEF;
-    --secondary: #EAA2E5;
-    --secondary-foreground: #240012;
-    --muted: #E3E3E3;
-    --muted-foreground: #5F0032;
-    --accent: #E8F9A2;
-    --accent-foreground: #240012;
-    --destructive: #5F0032;
-    --destructive-foreground: #EFEFEF;
-    --border: rgba(95, 0, 50, 0.18);
-    --input: rgba(95, 0, 50, 0.22);
-    --ring: #5F0032;
+    --card: #FFFFFF;
+    --card-foreground: #020D33;
+    --popover: #FFFFFF;
+    --popover-foreground: #020D33;
+    --primary: #116AF8;
+    --primary-foreground: #FFFFFF;
+    --secondary: #A0E9FF;
+    --secondary-foreground: #020D33;
+    --muted: #EAFBFF;
+    --muted-foreground: #33466F;
+    --accent: #A0E9FF;
+    --accent-foreground: #020D33;
+    --destructive: #116AF8;
+    --destructive-foreground: #FFFFFF;
+    --border: rgba(2, 13, 51, 0.12);
+    --input: rgba(2, 13, 51, 0.18);
+    --ring: #116AF8;
 
     /* Chart / Accent tokens */
-    --chart-1: #5F0032;
-    --chart-2: #EAA2E5;
-    --chart-3: #E8F9A2;
-    --chart-4: #EFEFEF;
-    --chart-5: #3D0020;
+    --chart-1: #116AF8;
+    --chart-2: #20BCED;
+    --chart-3: #A0E9FF;
+    --chart-4: #FFFFFF;
+    --chart-5: #020D33;
   }
 
   * {
-    border-color: rgba(95, 0, 50, 0.16);
+    border-color: rgba(2, 13, 51, 0.12);
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #E8F9A2;
-    color: #240012;
+    background-color: #CDF5FD;
+    color: #020D33;
   }
 
   body {
-    background-color: #E8F9A2;
-    color: #240012;
+    background-color: #CDF5FD;
+    color: #020D33;
     font-family: var(--font-primary);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #5F0032;
-    color: #E8F9A2;
+    background-color: #116AF8;
+    color: #FFFFFF;
   }
 }
 
 @layer utilities {
   /* Notebook Ruled Background */
   .bg-notebook-ruled {
-    background-color: #F7F6F0;
+    background-color: #FFFFFF;
     background-image: repeating-linear-gradient(
       transparent,
       transparent 31px,
-      rgba(34, 33, 38, 0.055) 31px,
-      rgba(34, 33, 38, 0.055) 32px
+      rgba(2, 13, 51, 0.055) 31px,
+      rgba(2, 13, 51, 0.055) 32px
     );
     background-size: 100% 32px;
   }
 
   .bg-notebook-paper {
-    background-color: #F7F6F0;
+    background-color: #FFFFFF;
   }
 
   .bg-notebook-warm {
-    background-color: #F2EDE3;
+    background-color: #EAFBFF;
   }
 
   /* Typography Utilities: Recoleta x Berthold Pairing */

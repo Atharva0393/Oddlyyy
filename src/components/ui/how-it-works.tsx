@@ -42,19 +42,19 @@ const Card = ({
   colors: customColors,
 }: CardProps) => {
   const defaultBgColors = {
-    gallery: "bg-[#EFEFEF]",
-    tidal: "bg-[#E8F9A2]/60",
-    lavender: "bg-[#EAA2E5]/30",
+    gallery: "bg-[#FFFFFF]",
+    tidal: "bg-[#EAFBFF]",
+    lavender: "bg-[#CDF5FD]/65",
   };
   const defaultTextColors = {
-    gallery: "text-[#5F0032]",
-    tidal: "text-[#5F0032]",
-    lavender: "text-[#5F0032]",
+    gallery: "text-[#020D33]",
+    tidal: "text-[#020D33]",
+    lavender: "text-[#020D33]",
   };
   const defaultBorderColors = {
-    gallery: "border-[#5F0032]/15",
-    tidal: "border-[#5F0032]/20",
-    lavender: "border-[#5F0032]/20",
+    gallery: "border-[#020D33]/12",
+    tidal: "border-[#116AF8]/20",
+    lavender: "border-[#20BCED]/25",
   };
 
   const bgColor = customColors?.bg || defaultBgColors[colorTheme];
@@ -65,8 +65,8 @@ const Card = ({
     <div
       className={`relative w-full md:w-[310px] lg:w-[330px] transition-transform duration-300 md:hover:z-30 md:hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100 ${rotate} ${className}`}
     >
-      <div className="rounded-[24px] border border-[#5F0032]/15 bg-white p-2.5 shadow-[0_16px_38px_-10px_rgba(95,0,50,0.14)]">
-        <Pin className={`mx-auto mb-4 h-7 w-7 ${textColor}`} />
+      <div className="rounded-[24px] border border-[#020D33]/12 bg-white p-2.5 shadow-[0_16px_38px_-10px_rgba(2,13,51,0.10)]">
+        <Pin className="mx-auto mb-4 h-7 w-7 text-[#116AF8]" />
         <div
           className={`${bgColor} border ${borderColor} relative flex h-full flex-col overflow-hidden rounded-[16px] p-5`}
         >
@@ -75,10 +75,10 @@ const Card = ({
           >
             {number}
           </span>
-          <h3 className="mb-2.5 font-display text-[26px] uppercase leading-[1.02] tracking-[-0.015em] text-[#5F0032]">
+          <h3 className="mb-2.5 font-display text-[26px] uppercase leading-[1.02] tracking-[-0.015em] text-[#020D33]">
             {title}
           </h3>
-          <p className="font-primary text-[15px] leading-[1.58] text-[#240012]/90">
+          <p className="font-primary text-[15px] leading-[1.58] text-[#33466F]">
             {description}
           </p>
         </div>
@@ -160,14 +160,14 @@ export default function HowItWorks({
   return (
     <LazyMotion features={domAnimation}>
       <div
-        className={`relative overflow-hidden rounded-[28px] border border-[#5F0032]/15 bg-[#EFEFEF]/70 px-5 py-10 sm:px-8 md:py-16 ${className}`}
+        className={`relative overflow-hidden rounded-[28px] border border-[#020D33]/12 bg-[#FFFFFF]/80 px-5 py-10 sm:px-8 md:py-16 ${className}`}
       >
         {/* Subtle notebook rule texture */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
-            backgroundImage: "linear-gradient(#5F0032 1px, transparent 1px)",
+            backgroundImage: "linear-gradient(#020D33 1px, transparent 1px)",
             backgroundSize: "100% 32px",
             marginTop: "4px",
           }}
@@ -201,8 +201,8 @@ export default function HowItWorks({
                   return (
                     <m.path
                       d={pathD}
-                      stroke="#5F0032"
-                      strokeOpacity="0.35"
+                      stroke="#116AF8"
+                      strokeOpacity="0.4"
                       strokeWidth="2"
                       strokeDasharray="8 6"
                       fill="none"

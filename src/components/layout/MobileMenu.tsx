@@ -68,24 +68,24 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
               ? { duration: 0.1 }
               : { duration: 0.24, ease: MOTION_EASINGS.editorial }
           }
-          className="fixed inset-0 z-50 md:hidden flex flex-col justify-between bg-[#5F0032] text-[#EFEFEF]"
+          className="fixed inset-0 z-50 md:hidden flex flex-col justify-between bg-[#CDF5FD] text-[#020D33]"
         >
           {/* Top Bar with Brand & Close Button */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-white/15 bg-[#3D0020]/90 backdrop-blur-sm">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#020D33]/12 bg-[#FFFFFF]/90 backdrop-blur-sm">
             <Link
               href="/"
               onClick={onClose}
               className="inline-flex items-center"
               aria-label="oddlyyy. Homepage"
             >
-              <OddlyyyLogo size="sm" variant="cream" interactive={false} />
+              <OddlyyyLogo size="sm" variant="ink" interactive={false} />
             </Link>
 
             <button
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="w-9 h-9 rounded-full border border-white/25 bg-[#EFEFEF] flex items-center justify-center text-[#240012] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8F9A2] transition-transform"
+              className="w-9 h-9 rounded-full border border-[#020D33]/20 bg-[#FFFFFF] flex items-center justify-center text-[#020D33] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#116AF8] transition-transform"
             >
               <X className="w-5 h-5" />
             </button>
@@ -117,8 +117,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                     className={cn(
                       "group flex items-center justify-between p-4 rounded-2xl border transition-all select-none active:scale-[0.99]",
                       isActive
-                        ? "bg-[#EFEFEF] text-[#240012] border-[#EFEFEF] shadow-[0_8px_24px_rgba(36,0,18,0.28)]"
-                        : "bg-white/10 text-[#EFEFEF] border-white/15 hover:bg-white/15"
+                        ? "bg-[#116AF8] text-[#FFFFFF] border-[#116AF8] shadow-[0_8px_24px_rgba(17,106,248,0.22)]"
+                        : "bg-[#FFFFFF]/85 text-[#020D33] border-[#020D33]/12 hover:bg-[#FFFFFF]"
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -126,8 +126,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                         className={cn(
                           "font-mono text-xs font-bold px-2 py-0.5 rounded-full",
                           isActive
-                            ? "bg-[#5F0032] text-[#E8F9A2]"
-                            : "bg-white/15 text-[#EAA2E5]"
+                            ? "bg-[#FFFFFF] text-[#116AF8]"
+                            : "bg-[#A0E9FF]/60 text-[#020D33]"
                         )}
                       >
                         {String(index + 1).padStart(2, "0")}
@@ -140,8 +140,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                       className={cn(
                         "w-5 h-5 transition-transform duration-200",
                         isActive
-                          ? "opacity-100 translate-x-0 text-[#5F0032]"
-                          : "opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5"
+                          ? "opacity-100 translate-x-0 text-[#FFFFFF]"
+                          : "opacity-60 text-[#020D33] group-hover:opacity-100 group-hover:text-[#116AF8] group-hover:translate-x-0.5"
                       )}
                     />
                   </Link>
@@ -159,13 +159,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                 ? { duration: 0.1 }
                 : { duration: 0.3, delay: 0.22, ease: MOTION_EASINGS.editorial }
             }
-            className="p-6 border-t border-white/15 bg-[#3D0020]/90 space-y-4"
+            className="p-6 border-t border-[#020D33]/12 bg-[#FFFFFF]/90 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-serif italic text-lg text-[#EAA2E5]">
+              <span className="font-serif italic text-lg text-[#020D33]">
                 Good things happen here ✦
               </span>
-              <span className="text-xs font-mono text-[#E8F9A2] uppercase">
+              <span className="text-xs font-mono text-[#116AF8] uppercase">
                 Oddlyyy Studio
               </span>
             </div>
@@ -173,7 +173,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
             <ShinyButton
               href={cta.href}
               onClick={onClose}
-              variant="cream"
+              variant="blue"
               size="md"
               className="w-full"
             >
