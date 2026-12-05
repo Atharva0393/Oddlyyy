@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
 import ShinyButton from "@/components/ui/shiny-button";
+import InteractiveAsterisk from "@/components/ui/InteractiveAsterisk";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Reveal,
@@ -17,10 +18,10 @@ import {
 const CYCLING_WORDS = ["digital", "websites", "brands", "systems"];
 
 const MOBILE_PROOF = [
-  { title: "07 Disciplines", sub: "Web, AI, Brand & Apps", bg: "bg-[#FAF8F3] text-[#020D33]" },
-  { title: "Direct Makers", sub: "Zero account layers", bg: "bg-[#EAE4D8] text-[#020D33]" },
-  { title: "04 Flagships", sub: "Live client builds", bg: "bg-[#F3EFE6] text-[#020D33]" },
-  { title: "Remote-First", sub: "Independent studio", bg: "bg-[#FAF8F3] text-[#020D33]" },
+  { title: "07 Disciplines", sub: "Web, AI, Brand & Apps", bg: "bg-[#FFF6EC] text-[#2B1810]" },
+  { title: "Direct Makers", sub: "Zero account layers", bg: "bg-[#F4B99D] text-[#2B1810]" },
+  { title: "04 Flagships", sub: "Live client builds", bg: "bg-[#FFF6EC] text-[#2B1810]" },
+  { title: "Remote-First", sub: "Independent studio", bg: "bg-[#F4B99D] text-[#2B1810]" },
 ];
 
 export const RedesignHero: React.FC = () => {
@@ -71,66 +72,14 @@ export const RedesignHero: React.FC = () => {
     >
       <div
         ref={cardRef}
-        className="relative max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-[radial-gradient(circle_at_78%_16%,rgba(234,228,216,0.48)_0%,rgba(250,248,243,0.92)_48%,#F3EFE6_100%)] border border-[#020D33]/12 overflow-hidden px-5 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-11 text-[#020D33] min-h-[calc(100svh-5.75rem)] flex flex-col justify-between will-change-transform shadow-[0_24px_80px_rgba(2,13,51,0.10)]"
+        className="relative max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-[#F7D7B0] border border-[#771D14]/14 overflow-hidden px-5 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-11 text-[#2B1810] min-h-[calc(100svh-5.75rem)] flex flex-col justify-between will-change-transform shadow-[0_24px_80px_rgba(119,29,20,0.08)]"
       >
-        {/* Delicate White Architectural Web & Thread Graphics */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 860"
-          fill="none"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-35"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          {/* Upper-right web strands */}
-          <path
-            d="M840 0 Q1030 160 1240 60 T1440 180"
-            stroke="#020D33"
-            strokeWidth="1"
-            strokeOpacity="0.35"
-          />
-          <path
-            d="M930 0 Q1080 220 1320 210 T1440 310"
-            stroke="#020D33"
-            strokeWidth="0.85"
-            strokeOpacity="0.28"
-          />
-          <path
-            d="M1110 0 Q1160 150 1190 290 Q1260 220 1440 245"
-            stroke="#020D33"
-            strokeWidth="0.75"
-            strokeOpacity="0.25"
-          />
-          <path
-            d="M1010 120 Q1125 145 1235 95"
-            stroke="#020D33"
-            strokeWidth="0.9"
-            strokeOpacity="0.4"
-          />
-          <path
-            d="M1065 185 Q1180 205 1310 165"
-            stroke="#020D33"
-            strokeWidth="0.75"
-            strokeOpacity="0.28"
-          />
-          {/* Lower-left delicate thread */}
-          <path
-            d="M0 640 Q190 560 320 710 T560 860"
-            stroke="#020D33"
-            strokeWidth="0.85"
-            strokeOpacity="0.2"
-          />
-          <circle cx="1190" cy="148" r="2.2" fill="#116AF8" fillOpacity="0.55" />
-          <circle cx="1072" cy="134" r="1.8" fill="#20BCED" fillOpacity="0.7" />
-          <circle cx="1296" cy="172" r="1.6" fill="#020D33" fillOpacity="0.45" />
-        </svg>
+        <InteractiveAsterisk containerRef={cardRef} />
 
         {/* TOP ROW: Editorial Tagline */}
         <div className="relative z-20 flex items-start justify-between gap-4 mb-3 md:mb-0">
           <Reveal immediate delay={0.08} y={10} className="pt-1">
-            <p
-              data-silk-anchor
-              className="font-serif italic text-base sm:text-lg lg:text-xl text-[#020D33] leading-snug"
-            >
+            <p className="font-serif italic text-base sm:text-lg lg:text-xl text-[#2B1810] leading-snug">
               Creative direction.
               <br />
               Engineering that lasts.
@@ -140,10 +89,10 @@ export const RedesignHero: React.FC = () => {
 
         {/* CENTER HEADLINE COMPOSITION */}
         <div className="relative z-20 my-auto py-4 md:py-2 md:text-center">
-          <h1 className="font-display uppercase tracking-[-0.02em] leading-[0.92] text-[#020D33] select-none">
+          <h1 className="font-display uppercase tracking-[-0.02em] leading-[0.92] text-[#2B1810] select-none">
             <span className="flex flex-col md:flex-row md:items-center md:justify-center gap-2 md:gap-5 text-[clamp(2.85rem,11vw,5.25rem)] md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem]">
               <SplitText text="WE MAKE" immediate stagger={0.05} />
-              <span className="inline-flex items-center justify-center self-start md:self-auto px-5 py-1 md:px-8 md:py-2 rounded-full bg-[#116AF8] text-[#FFFFFF] shadow-[0_12px_32px_rgba(17,106,248,0.28)] font-serif italic font-normal lowercase tracking-[-0.02em] text-[clamp(2.1rem,8vw,4rem)] md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] min-w-[165px] md:min-w-[270px] overflow-hidden">
+              <span className="inline-flex items-center justify-center self-start md:self-auto px-5 py-1 md:px-8 md:py-2 rounded-full bg-[#D53F2D] text-[#FFF6EC] shadow-[0_12px_32px_rgba(119,29,20,0.22)] font-serif italic font-normal lowercase tracking-[-0.02em] text-[clamp(2.1rem,8vw,4rem)] md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] min-w-[165px] md:min-w-[270px] overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={activeWord}
@@ -159,7 +108,7 @@ export const RedesignHero: React.FC = () => {
               </span>
             </span>
 
-            <span className="block text-[clamp(2.4rem,9.5vw,4.75rem)] md:text-7xl lg:text-[6.25rem] xl:text-[7.5rem] text-[#020D33] mt-2 md:mt-3">
+            <span className="block text-[clamp(2.4rem,9.5vw,4.75rem)] md:text-7xl lg:text-[6.25rem] xl:text-[7.5rem] text-[#2B1810] mt-2 md:mt-3">
               <SplitText text="FEEL DIFFERENT." immediate delay={0.16} stagger={0.045} />
             </span>
           </h1>
@@ -170,7 +119,7 @@ export const RedesignHero: React.FC = () => {
           {MOBILE_PROOF.map((item) => (
             <div
               key={item.title}
-              className={`${item.bg} p-3 rounded-2xl border border-[#020D33]/12`}
+              className={`${item.bg} p-3 rounded-2xl border border-[#771D14]/14`}
             >
               <span className="block font-primary font-bold text-xs uppercase tracking-tight">
                 {item.title}
@@ -183,26 +132,26 @@ export const RedesignHero: React.FC = () => {
         </div>
 
         {/* BOTTOM ROW: Studio Pitch + Dual Pill CTAs */}
-        <div className="relative z-20 flex flex-col md:flex-row md:items-end justify-between gap-5 pt-2 border-t border-[#020D33]/12">
+        <div className="relative z-20 flex flex-col md:flex-row md:items-end justify-between gap-5 pt-2 border-t border-[#771D14]/14">
           <Reveal immediate delay={0.3} y={12} className="max-w-md pt-3">
-            <p className="font-primary text-sm sm:text-base text-[#35445F] leading-relaxed">
+            <p className="font-primary text-sm sm:text-base text-[#633C2E] leading-relaxed">
               An independent creative-tech studio crafting bespoke digital platforms,
               intelligent AI automations, and distinctive brand systems that refuse to blend in.
             </p>
           </Reveal>
 
           <Reveal immediate delay={0.36} y={12} className="flex flex-wrap items-center gap-3 w-full md:w-auto pt-3">
-            <Magnetic strength={0.2}>
-              <ShinyButton href="/contact" variant="blue" size="md" className="flex-1 md:flex-initial">
+            <Magnetic radius={95} strength={0.18}>
+              <ShinyButton href="/contact" variant="cherry" size="md" className="flex-1 md:flex-initial">
                 <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4 text-[#EAE4D8]" />
+                <ArrowUpRight className="w-4 h-4 text-[#FFF6EC]" />
               </ShinyButton>
             </Magnetic>
 
-            <Magnetic strength={0.16}>
-              <ShinyButton href="/work" variant="cream" size="md" className="flex-1 md:flex-initial">
+            <Magnetic radius={95} strength={0.18}>
+              <ShinyButton href="/work" variant="ivory" size="md" className="flex-1 md:flex-initial">
                 <span>View Our Work</span>
-                <Play className="w-3.5 h-3.5 fill-current text-[#116AF8]" />
+                <Play className="w-3.5 h-3.5 fill-current text-[#D53F2D]" />
               </ShinyButton>
             </Magnetic>
           </Reveal>

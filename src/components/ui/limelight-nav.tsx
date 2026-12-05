@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useLayoutEffect, cloneElement } from "react";
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback, cloneElement } from "react";
+import Link from "next/link";
 
 // SSR-safe layout effect
 const useIsomorphicLayoutEffect =
@@ -30,7 +31,7 @@ const DefaultBellIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 export type NavItem = {
   id: string | number;
-  icon: React.ReactElement<{ className?: string }>;
+  icon?: React.ReactElement<{ className?: string }>;
   label?: string;
   onClick?: () => void;
   href?: string;
@@ -47,6 +48,8 @@ export type LimelightNavProps = {
   defaultActiveIndex?: number;
   activeIndex?: number;
   onTabChange?: (index: number) => void;
+  showLabel?: boolean;
+  ariaLabel?: string;
   className?: string;
   limelightClassName?: string;
   iconContainerClassName?: string;
@@ -61,6 +64,8 @@ export const LimelightNav = ({
   defaultActiveIndex = 0,
   activeIndex: controlledActiveIndex,
   onTabChange,
+  showLabel = false,
+  ariaLabel = "Main Navigation",
   className = "",
   limelightClassName = "",
   iconContainerClassName = "",
@@ -72,11 +77,12 @@ export const LimelightNav = ({
   const navItemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const limelightRef = useRef<HTMLDivElement | null>(null);
 
-  const updateLimelightPosition = () => {
+  const updateLimelightPosition = useCallback(() => {
     if (items.length === 0) return;
 
     const limelight = limelightRef.current;
-    const activeItem = navItemRefs.current[activeIndex];
+    const safeIndex = activeIndex >= 0 && activeIndex < items.length ? activeIndex : 0;
+    const activeItem = navItemRefs.current[safeIndex];
 
     if (limelight && activeItem) {
       const newLeft = activeItem.offsetLeft + activeItem.offsetWidth / 2 - limelight.offsetWidth / 2;
@@ -86,16 +92,16 @@ export const LimelightNav = ({
         setTimeout(() => setIsReady(true), 50);
       }
     }
-  };
+  }, [activeIndex, isReady, items.length]);
 
   useIsomorphicLayoutEffect(() => {
     updateLimelightPosition();
-  }, [activeIndex, isReady, items]);
+  }, [updateLimelightPosition]);
 
   useEffect(() => {
     window.addEventListener("resize", updateLimelightPosition);
     return () => window.removeEventListener("resize", updateLimelightPosition);
-  }, [activeIndex, items]);
+  }, [updateLimelightPosition]);
 
   if (items.length === 0) {
     return null;
@@ -108,39 +114,88 @@ export const LimelightNav = ({
   };
 
   return (
-    <nav className={`relative inline-flex items-center h-16 rounded-lg bg-card text-foreground border px-2 ${className}`}>
-      {items.map(({ id, icon, label, onClick, href }, index) => (
-        <a
-          key={id}
-          href={href}
-          ref={(el) => {
-            navItemRefs.current[index] = el;
-          }}
-          className={`relative z-20 flex h-full cursor-pointer items-center justify-center p-5 ${iconContainerClassName}`}
-          onClick={(e) => {
-            if (!href) {
-              e.preventDefault();
-            }
-            handleItemClick(index, onClick);
-          }}
-          aria-label={label}
-        >
-          {cloneElement(icon as React.ReactElement<{ className?: string }>, {
-            className: `w-6 h-6 transition-opacity duration-100 ease-in-out ${
-              activeIndex === index ? "opacity-100" : "opacity-40"
-            } ${(icon.props as { className?: string })?.className || ""} ${iconClassName}`,
-          })}
-        </a>
-      ))}
+    <nav
+      aria-label={ariaLabel}
+      className={`relative inline-flex items-center overflow-hidden rounded-full border border-[#771D14]/14 bg-[#FFF6EC]/90 text-[#2B1810] px-2 ${className}`}
+    >
+      {items.map(({ id, icon, label, onClick, href }, index) => {
+        const isActive = activeIndex === index;
+        const inner = (
+          <>
+            {icon
+              ? cloneElement(icon as React.ReactElement<{ className?: string }>, {
+                  className: `transition-colors duration-150 ${
+                    showLabel ? "w-3.5 h-3.5" : "w-6 h-6"
+                  } ${
+                    isActive ? "text-[#D53F2D] opacity-100" : "text-[#633C2E] opacity-75 group-hover:opacity-100 group-hover:text-[#2B1810]"
+                  } ${(icon.props as { className?: string })?.className || ""} ${iconClassName}`,
+                })
+              : null}
+            {showLabel && label ? (
+              <span
+                className={`text-xs lg:text-[13px] font-primary font-semibold uppercase tracking-wider whitespace-nowrap transition-colors duration-150 ${
+                  isActive ? "text-[#2B1810]" : "text-[#633C2E] group-hover:text-[#2B1810]"
+                }`}
+              >
+                {label}
+              </span>
+            ) : null}
+          </>
+        );
+
+        const sharedClassName = `group relative z-20 flex h-full cursor-pointer items-center justify-center gap-1.5 ${
+          showLabel ? "px-3 lg:px-4 py-2.5" : "p-5"
+        } ${iconContainerClassName}`;
+
+        if (href && href.startsWith("/")) {
+          return (
+            <Link
+              key={id}
+              href={href}
+              ref={(el) => {
+                navItemRefs.current[index] = el;
+              }}
+              className={sharedClassName}
+              onClick={() => handleItemClick(index, onClick)}
+              aria-label={label}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {inner}
+            </Link>
+          );
+        }
+
+        return (
+          <a
+            key={id}
+            href={href}
+            ref={(el) => {
+              navItemRefs.current[index] = el;
+            }}
+            className={sharedClassName}
+            onClick={(e) => {
+              if (!href) {
+                e.preventDefault();
+              }
+              handleItemClick(index, onClick);
+            }}
+            aria-label={label}
+            aria-current={isActive ? "page" : undefined}
+          >
+            {inner}
+          </a>
+        );
+      })}
 
       <div
         ref={limelightRef}
-        className={`absolute top-0 z-10 w-11 h-[5px] rounded-full bg-primary shadow-[0_50px_15px_var(--primary)] ${
-          isReady ? "transition-[left] duration-400 ease-in-out" : ""
+        className={`absolute top-0 z-10 w-12 h-[4px] rounded-full bg-[#D53F2D] shadow-[0_8px_18px_rgba(213,63,45,0.42)] ${
+          isReady ? "transition-[left] duration-300 ease-in-out motion-reduce:transition-none" : ""
         } ${limelightClassName}`}
         style={{ left: "-999px" }}
+        aria-hidden="true"
       >
-        <div className="absolute left-[-30%] top-[5px] w-[160%] h-14 [clip-path:polygon(5%_100%,25%_0,75%_0,95%_100%)] bg-gradient-to-b from-primary/30 to-transparent pointer-events-none" />
+        <div className="absolute left-[-35%] top-[4px] w-[170%] h-12 [clip-path:polygon(5%_100%,25%_0,75%_0,95%_100%)] bg-gradient-to-b from-[#D53F2D]/25 via-[#E76A5C]/10 to-transparent pointer-events-none" />
       </div>
     </nav>
   );

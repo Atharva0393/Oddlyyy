@@ -55,10 +55,10 @@ export const ServiceInteractiveModule: React.FC<
         : "w-[46%] min-w-[230px] mx-auto";
 
     return (
-      <div className="rounded-[24px] border border-white/15 bg-[#3D0020] p-6 sm:p-8">
+      <div className="rounded-[24px] border border-[#771D14]/16 bg-[#F4B99D] text-[#2B1810] p-6 sm:p-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="font-sans text-xl font-bold text-[#EFEFEF]">
+            <h3 className="font-sans text-xl font-bold text-[#2B1810]">
               Responsive Architecture Preview
             </h3>
           </div>
@@ -76,8 +76,8 @@ export const ServiceInteractiveModule: React.FC<
                 onClick={() => setViewport(id)}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                   viewport === id
-                    ? "border-[#EAA2E5] bg-[#EAA2E5] font-bold text-[#240012]"
-                    : "border-white/15 bg-white/5 text-[#EFEFEF]/80 hover:border-white/30"
+                    ? "border-[#D53F2D] bg-[#D53F2D] font-bold text-[#FFF6EC]"
+                    : "border-[#771D14]/18 bg-[#FFF6EC]/85 text-[#2B1810] hover:border-[#D53F2D]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -87,12 +87,12 @@ export const ServiceInteractiveModule: React.FC<
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#240012] p-4 sm:p-6">
+        <div className="rounded-2xl border border-white/10 bg-[#2B1810] p-4 sm:p-6">
           <div
-            className={`rounded-xl border border-[#EAA2E5]/30 bg-[#5F0032] p-5 text-[#EFEFEF] transition-all duration-300 ${frameWidth}`}
+            className={`rounded-xl border border-[#F19A7F]/30 bg-[#D53F2D] p-5 text-[#FFF6EC] transition-all duration-300 ${frameWidth}`}
           >
             <div className="flex items-center justify-between border-b border-white/20 pb-3">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#EAA2E5]">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#F19A7F]">
                 {viewport.toUpperCase()} BREAKPOINT
               </span>
               <span className="font-mono text-[10px] opacity-80">
@@ -102,7 +102,7 @@ export const ServiceInteractiveModule: React.FC<
             <p className="mt-4 font-display text-3xl font-normal uppercase tracking-[-0.01em] leading-tight">
               Custom Digital Flagship
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-[#EFEFEF]/85">
+            <p className="mt-2 text-xs leading-relaxed text-[#FFF6EC]/85">
               Engineered with fluid layout grids, structured CMS schemas, and
               sub-second page transitions.
             </p>
@@ -138,8 +138,8 @@ export const ServiceInteractiveModule: React.FC<
     const current = nodes[aiNode] ?? nodes[0];
 
     return (
-      <div className="rounded-[24px] border border-white/15 bg-[#3D0020] p-6 sm:p-8">
-            <h3 className="font-sans text-xl font-bold text-[#EFEFEF]">
+      <div className="rounded-[24px] border border-[#771D14]/16 bg-[#F4B99D] text-[#2B1810] p-6 sm:p-8">
+            <h3 className="font-sans text-xl font-bold text-[#2B1810]">
           Inspect the AI Workflow Sequence
         </h3>
 
@@ -151,8 +151,8 @@ export const ServiceInteractiveModule: React.FC<
               onClick={() => setAiNode(idx)}
               className={`rounded-xl border p-4 text-left transition-all ${
                 aiNode === idx
-                  ? "border-[#EAA2E5] bg-[#EAA2E5] text-[#240012] shadow-[4px_4px_0px_#EAA2E5]"
-                  : "border-white/15 bg-[#240012] text-[#EFEFEF]/80 hover:border-white/30"
+                  ? "border-[#D53F2D] bg-[#D53F2D] text-[#FFF6EC] shadow-[4px_4px_0px_#F19A7F]"
+                  : "border-white/15 bg-[#2B1810] text-[#FFF6EC]/80 hover:border-white/30"
               }`}
             >
               <Cpu className="h-4 w-4" />
@@ -163,14 +163,14 @@ export const ServiceInteractiveModule: React.FC<
           ))}
         </div>
 
-        <div className="mt-5 rounded-xl border border-[#EAA2E5]/30 bg-[#240012] p-5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#EAA2E5]">
+        <div className="mt-5 rounded-xl border border-[#F19A7F]/30 bg-[#2B1810] p-5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F19A7F]">
             ACTIVE NODE SPECIFICATION
           </span>
-          <h4 className="mt-2 font-sans text-lg font-bold text-[#EFEFEF]">
+          <h4 className="mt-2 font-sans text-lg font-bold text-[#FFF6EC]">
             {current.title}
           </h4>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#EFEFEF]/80">
+          <p className="mt-1.5 text-sm leading-relaxed text-[#FFF6EC]/80">
             {current.detail}
           </p>
         </div>
@@ -180,10 +180,10 @@ export const ServiceInteractiveModule: React.FC<
 
   if (slug === "brand-identity") {
     return (
-      <div className="rounded-[24px] border border-white/15 bg-[#3D0020] p-6 sm:p-8">
+      <div className="rounded-[24px] border border-[#771D14]/16 bg-[#F4B99D] text-[#2B1810] p-6 sm:p-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="font-sans text-xl font-bold text-[#EFEFEF]">
+            <h3 className="font-sans text-xl font-bold text-[#2B1810]">
               Visual Language &amp; Token Architecture
             </h3>
           </div>
@@ -195,8 +195,8 @@ export const ServiceInteractiveModule: React.FC<
                 onClick={() => setBrandTab(tab)}
                 className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                   brandTab === tab
-                    ? "border-[#EAA2E5] bg-[#EAA2E5] font-bold text-[#240012]"
-                    : "border-white/15 bg-white/5 text-[#EFEFEF]/80"
+                    ? "border-[#D53F2D] bg-[#D53F2D] font-bold text-[#FFF6EC]"
+                    : "border-[#771D14]/18 bg-[#FFF6EC]/85 text-[#2B1810]"
                 }`}
               >
                 {tab}
@@ -205,26 +205,26 @@ export const ServiceInteractiveModule: React.FC<
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#EAA2E5]/20 bg-[#240012] p-6">
+        <div className="rounded-2xl border border-[#F19A7F]/20 bg-[#2B1810] p-6">
           {brandTab === "mark" && (
             <div className="flex flex-col items-center justify-center py-6 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-[#EAA2E5] bg-[#5F0032] font-sans text-4xl font-black text-[#EFEFEF] shadow-[6px_6px_0px_#EAA2E5]">
+              <div className="flex h-20 w-20 items-center justify-center rounded-2xl border-2 border-[#F19A7F] bg-[#D53F2D] font-sans text-4xl font-black text-[#FFF6EC] shadow-[6px_6px_0px_#F19A7F]">
                 ✳
               </div>
-              <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-[#EFEFEF]/75">
+              <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-[#FFF6EC]/75">
                 Primary Mark + Grid Clearspace Ratio (1:4)
               </p>
             </div>
           )}
           {brandTab === "type" && (
             <div className="space-y-3 py-2">
-              <p className="font-display text-4xl font-bold tracking-[-0.03em] text-[#EFEFEF]">
+              <p className="font-display text-4xl font-bold tracking-[-0.03em] text-[#FFF6EC]">
                 Editorial Display Serif
               </p>
-              <p className="font-serif text-2xl italic text-[#EAA2E5]">
+              <p className="font-serif text-2xl italic text-[#F19A7F]">
                 Expressive Italic Accent
               </p>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#EAA2E5]">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#F19A7F]">
                 MONOSPACE TECHNICAL METADATA / 01
               </p>
             </div>
@@ -232,17 +232,17 @@ export const ServiceInteractiveModule: React.FC<
           {brandTab === "palette" && (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
               {[
-                { name: "Gallery", hex: "#EFEFEF", light: true },
-                { name: "Lavender Rose", hex: "#EAA2E5", light: true },
-                { name: "Tidal", hex: "#E8F9A2", light: true },
-                { name: "Mulberry Wood", hex: "#5F0032", light: false },
-                { name: "Mulberry Ink", hex: "#240012", light: false },
+                { name: "Light Beige", hex: "#F7D7B0", light: true },
+                { name: "Soft Peach", hex: "#F4B99D", light: true },
+                { name: "Muted Coral", hex: "#E76A5C", light: false },
+                { name: "Signature Red", hex: "#D53F2D", light: false },
+                { name: "Burgundy", hex: "#771D14", light: false },
               ].map((swatch) => (
                 <div
                   key={swatch.name}
                   style={{ backgroundColor: swatch.hex }}
-                  className={`rounded-xl border border-[#EAA2E5]/25 p-3 ${
-                    swatch.light ? "text-[#240012]" : "text-[#EFEFEF]"
+                  className={`rounded-xl border border-[#F19A7F]/25 p-3 ${
+                    swatch.light ? "text-[#2B1810]" : "text-[#FFF6EC]"
                   }`}
                 >
                   <p className="font-mono text-[10px] font-bold uppercase">
@@ -281,10 +281,10 @@ export const ServiceInteractiveModule: React.FC<
     const active = formats[campaignFormat];
 
     return (
-      <div className="rounded-[24px] border border-white/15 bg-[#3D0020] p-6 sm:p-8">
+      <div className="rounded-[24px] border border-[#771D14]/16 bg-[#F4B99D] text-[#2B1810] p-6 sm:p-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="font-sans text-xl font-bold text-[#EFEFEF]">
+            <h3 className="font-sans text-xl font-bold text-[#2B1810]">
               Explore Campaign Formats
             </h3>
           </div>
@@ -296,8 +296,8 @@ export const ServiceInteractiveModule: React.FC<
                 onClick={() => setCampaignFormat(fmt)}
                 className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                   campaignFormat === fmt
-                    ? "border-[#EAA2E5] bg-[#EAA2E5] font-bold text-[#240012]"
-                    : "border-white/15 bg-white/5 text-[#EFEFEF]/80"
+                    ? "border-[#D53F2D] bg-[#D53F2D] font-bold text-[#FFF6EC]"
+                    : "border-[#771D14]/18 bg-[#FFF6EC]/85 text-[#2B1810]"
                 }`}
               >
                 {fmt}
@@ -306,14 +306,14 @@ export const ServiceInteractiveModule: React.FC<
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#EAA2E5]/30 bg-[#240012] p-6">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#EAA2E5]">
+        <div className="rounded-2xl border border-[#F19A7F]/30 bg-[#2B1810] p-6">
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F19A7F]">
             {active.label}
           </span>
-          <h4 className="mt-2 font-sans text-2xl font-black text-[#EFEFEF]">
+          <h4 className="mt-2 font-sans text-2xl font-black text-[#FFF6EC]">
             {active.title}
           </h4>
-          <p className="mt-2 text-sm leading-relaxed text-[#EFEFEF]/80">
+          <p className="mt-2 text-sm leading-relaxed text-[#FFF6EC]/80">
             {active.copy}
           </p>
         </div>
@@ -323,10 +323,10 @@ export const ServiceInteractiveModule: React.FC<
 
   if (slug === "the-odd-jobs") {
     return (
-      <div className="rounded-[24px] border border-[#EAA2E5]/35 bg-[#3D0020] p-6 sm:p-8">
+      <div className="rounded-[24px] border border-[#771D14]/16 bg-[#F4B99D] text-[#2B1810] p-6 sm:p-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="font-sans text-xl font-bold text-[#EFEFEF]">
+            <h3 className="font-sans text-xl font-bold text-[#2B1810]">
               Unconventional Creative Engineering
             </h3>
           </div>
@@ -338,8 +338,8 @@ export const ServiceInteractiveModule: React.FC<
                 onClick={() => setOddExperiment(mode)}
                 className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                   oddExperiment === mode
-                    ? "border-[#EAA2E5] bg-[#EAA2E5] font-bold text-[#240012]"
-                    : "border-white/15 bg-white/5 text-[#EFEFEF]/80"
+                    ? "border-[#D53F2D] bg-[#D53F2D] font-bold text-[#FFF6EC]"
+                    : "border-[#771D14]/18 bg-[#FFF6EC]/85 text-[#2B1810]"
                 }`}
               >
                 {mode}
@@ -351,10 +351,10 @@ export const ServiceInteractiveModule: React.FC<
         <div
           className={`rounded-2xl border p-6 transition-all duration-300 ${
             oddExperiment === "gravity"
-              ? "border-[#EAA2E5] bg-[#EAA2E5] text-[#240012] -rotate-1 shadow-[8px_8px_0px_#EAA2E5]"
+              ? "border-[#D53F2D] bg-[#D53F2D] text-[#FFF6EC] -rotate-1 shadow-[8px_8px_0px_#F19A7F]"
               : oddExperiment === "stencil"
-              ? "border-[#EAA2E5] bg-[#EAA2E5] text-[#240012] rotate-1 shadow-[8px_8px_0px_#EAA2E5]"
-              : "border-[#EAA2E5] bg-[#240012] text-[#EFEFEF]"
+              ? "border-[#D53F2D] bg-[#D53F2D] text-[#FFF6EC] rotate-1 shadow-[8px_8px_0px_#F19A7F]"
+              : "border-[#F19A7F] bg-[#2B1810] text-[#FFF6EC]"
           }`}
         >
           <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest">
@@ -379,10 +379,10 @@ export const ServiceInteractiveModule: React.FC<
 
   if (slug === "business-systems") {
     return (
-      <div className="rounded-[24px] border border-white/15 bg-[#3D0020] p-6 sm:p-8">
+      <div className="rounded-[24px] border border-[#771D14]/16 bg-[#F4B99D] text-[#2B1810] p-6 sm:p-8">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="font-sans text-xl font-bold text-[#EFEFEF]">
+            <h3 className="font-sans text-xl font-bold text-[#2B1810]">
               Connected Business Systems
             </h3>
           </div>
@@ -394,8 +394,8 @@ export const ServiceInteractiveModule: React.FC<
                 onClick={() => setSysTab(tab)}
                 className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                   sysTab === tab
-                    ? "border-[#EAA2E5] bg-[#EAA2E5] font-bold text-[#240012]"
-                    : "border-white/15 bg-white/5 text-[#EFEFEF]/80"
+                    ? "border-[#D53F2D] bg-[#D53F2D] font-bold text-[#FFF6EC]"
+                    : "border-[#771D14]/18 bg-[#FFF6EC]/85 text-[#2B1810]"
                 }`}
               >
                 {tab}
@@ -404,7 +404,7 @@ export const ServiceInteractiveModule: React.FC<
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#240012] p-5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#2B1810] p-5 sm:grid-cols-3">
           {[
             {
               k: "Workflow",
@@ -428,11 +428,11 @@ export const ServiceInteractiveModule: React.FC<
               key={stat.k}
               className="rounded-xl border border-white/10 bg-white/5 p-4"
             >
-              <Workflow className="h-4 w-4 text-[#EAA2E5]" />
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-[#EFEFEF]/55">
+              <Workflow className="h-4 w-4 text-[#F19A7F]" />
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-widest text-[#FFF6EC]/55">
                 {stat.k}
               </p>
-              <p className="mt-1 font-sans text-base font-bold text-[#EFEFEF]">
+              <p className="mt-1 font-sans text-base font-bold text-[#FFF6EC]">
                 {stat.v}
               </p>
             </div>
@@ -444,10 +444,10 @@ export const ServiceInteractiveModule: React.FC<
 
   // Default / mobile-app-development
   return (
-    <div className="rounded-[24px] border border-white/15 bg-[#3D0020] p-6 sm:p-8">
+    <div className="rounded-[24px] border border-[#771D14]/16 bg-[#F4B99D] text-[#2B1810] p-6 sm:p-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-            <h3 className="font-sans text-xl font-bold text-[#EFEFEF]">
+            <h3 className="font-sans text-xl font-bold text-[#2B1810]">
             {serviceName} Screen Flow
           </h3>
         </div>
@@ -459,8 +459,8 @@ export const ServiceInteractiveModule: React.FC<
               onClick={() => setMobileScreen(screen)}
               className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
                 mobileScreen === screen
-                  ? "border-[#EAA2E5] bg-[#EAA2E5] font-bold text-[#240012]"
-                  : "border-white/15 bg-white/5 text-[#EFEFEF]/80"
+                  ? "border-[#D53F2D] bg-[#D53F2D] font-bold text-[#FFF6EC]"
+                  : "border-[#771D14]/18 bg-[#FFF6EC]/85 text-[#2B1810]"
               }`}
             >
               {screen}
@@ -469,12 +469,12 @@ export const ServiceInteractiveModule: React.FC<
         </div>
       </div>
 
-      <div className="flex justify-center rounded-2xl border border-white/10 bg-[#240012] p-6">
-        <div className="w-[260px] rounded-[28px] border-4 border-[#EFEFEF]/25 bg-[#3D0020] p-4 shadow-2xl">
+      <div className="flex justify-center rounded-2xl border border-white/10 bg-[#2B1810] p-6">
+        <div className="w-[260px] rounded-[28px] border-4 border-[#FFF6EC]/25 bg-[#F4B99D] p-4 shadow-2xl">
           <div className="mx-auto mb-4 h-1.5 w-14 rounded-full bg-white/20" />
-          <div className="rounded-2xl bg-[#5F0032] p-4 text-[#EFEFEF]">
+          <div className="rounded-2xl bg-[#D53F2D] p-4 text-[#FFF6EC]">
             <div className="flex items-center justify-between">
-              <Palette className="h-4 w-4 text-[#EAA2E5]" />
+              <Palette className="h-4 w-4 text-[#F19A7F]" />
               <span className="font-mono text-[10px] uppercase tracking-widest">
                 iOS &amp; Android
               </span>
@@ -490,7 +490,7 @@ export const ServiceInteractiveModule: React.FC<
               Smooth 60fps gestures, biometric auth, and real-time backend sync.
             </p>
           </div>
-          <div className="mt-3 flex items-center justify-between px-2 font-mono text-[10px] text-[#EFEFEF]/60">
+          <div className="mt-3 flex items-center justify-between px-2 font-mono text-[10px] text-[#FFF6EC]/60">
             <span className="inline-flex items-center gap-1">
               <Layers className="h-3 w-3" /> Tactile UI
             </span>

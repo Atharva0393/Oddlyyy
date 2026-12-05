@@ -35,9 +35,9 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       "Tactile, structured digital learning platform turning chess mastery into a modern interactive curriculum.",
     coverImage: "/images/projects/the-chess-project-cover.png",
-    cardBg: "bg-[#FAF8F3]",
-    cardText: "text-[#020D33]",
-    badgeBg: "bg-[#F3EFE6] text-[#020D33]",
+    cardBg: "bg-[#FFF6EC]",
+    cardText: "text-[#2B1810]",
+    badgeBg: "bg-[#F7D7B0] text-[#771D14]",
     restRotation: -3.5,
     restOffsetY: 16,
   },
@@ -48,9 +48,9 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       "Spatial editorial web experience translating bespoke interior architecture into calm digital storytelling.",
     coverImage: "/images/projects/meraki-designs-cover.webp",
-    cardBg: "bg-[#EAE4D8]",
-    cardText: "text-[#020D33]",
-    badgeBg: "bg-[#EAE4D8]/60 text-[#020D33]",
+    cardBg: "bg-[#F4B99D]",
+    cardText: "text-[#2B1810]",
+    badgeBg: "bg-[#FFF6EC]/85 text-[#771D14]",
     restRotation: -1.2,
     restOffsetY: 4,
   },
@@ -61,9 +61,9 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       "High-contrast charter and booking experience engineered for effortless private yacht reservations on Lake Michigan.",
     coverImage: "/images/projects/chicago-yachts-cover.png",
-    cardBg: "bg-[#FAF8F3]",
-    cardText: "text-[#020D33]",
-    badgeBg: "bg-[#116AF8]/12 text-[#116AF8]",
+    cardBg: "bg-[#FFF6EC]",
+    cardText: "text-[#2B1810]",
+    badgeBg: "bg-[#D53F2D]/12 text-[#A82D1E]",
     restRotation: 1.4,
     restOffsetY: 8,
   },
@@ -74,9 +74,9 @@ const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       "Clean, authoritative corporate identity and web platform accelerating commercial solar adoption.",
     coverImage: "/images/projects/payzero-cover.png",
-    cardBg: "bg-[#EAE4D8]",
-    cardText: "text-[#020D33]",
-    badgeBg: "bg-[#F3EFE6] text-[#020D33]",
+    cardBg: "bg-[#F4B99D]",
+    cardText: "text-[#2B1810]",
+    badgeBg: "bg-[#FFF6EC]/85 text-[#771D14]",
     restRotation: 3.2,
     restOffsetY: 20,
   },
@@ -161,7 +161,7 @@ export function WorkDeck() {
     <section
       ref={sectionRef}
       aria-labelledby="work-deck-heading"
-      className="relative bg-transparent px-4 py-20 text-[#FAF7F2] sm:px-6 lg:px-8 lg:py-28"
+      className="relative bg-transparent px-4 py-20 text-[#2B1810] sm:px-6 lg:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
         {/* Header */}
@@ -169,10 +169,10 @@ export function WorkDeck() {
           <div className="max-w-2xl">
             <h2
               id="work-deck-heading"
-              className="font-display text-[clamp(2.75rem,5vw,4.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#020D33]"
+              className="font-display text-[clamp(2.75rem,5vw,4.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#2B1810]"
             >
               CRAFTED TO{" "}
-              <span className="inline-block rounded-full bg-[#116AF8] px-4 py-0.5 font-serif italic font-normal lowercase text-[#FFFFFF]">
+              <span className="inline-block rounded-full bg-[#D53F2D] px-4 py-0.5 font-serif italic font-normal lowercase text-[#FFF6EC]">
                 be remembered.
               </span>
             </h2>
@@ -208,7 +208,7 @@ export function WorkDeck() {
               >
                 <Link
                   href={`/work/${project.slug}`}
-                  className={`group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#020D33]/12 p-5 shadow-[0_20px_50px_rgba(2,13,51,0.08)] transition-shadow duration-300 hover:shadow-[0_28px_70px_rgba(2,13,51,0.14)] sm:p-6 ${project.cardBg} ${project.cardText}`}
+                  className={`group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#771D14]/14 p-5 shadow-[0_20px_50px_rgba(119,29,20,0.08)] transition-shadow duration-300 hover:shadow-[0_28px_70px_rgba(119,29,20,0.14)] sm:p-6 ${project.cardBg} ${project.cardText}`}
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between gap-3">

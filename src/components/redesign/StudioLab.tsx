@@ -97,26 +97,26 @@ export function StudioLab() {
       aria-labelledby="studio-lab-heading"
       className="bg-transparent px-2.5 sm:px-5 py-14 lg:py-20"
     >
-      <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[28px] md:rounded-[36px] border border-[#5F0032]/15 bg-[#EFEFEF] p-6 text-[#240012] shadow-[0_24px_80px_rgba(95,0,50,0.12)] sm:p-10 lg:p-14">
+      <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[28px] md:rounded-[36px] border border-[#771D14]/14 bg-[#FFF6EC] p-6 text-[#2B1810] shadow-[0_24px_80px_rgba(119,29,20,0.08)] sm:p-10 lg:p-14">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left Column: Editorial Approach Statement + Primary CTA */}
           <div className="flex h-full flex-col justify-between lg:col-span-5">
             <div>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#5F0032]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#A82D1E]">
                 THE ODDLYYY APPROACH / 01–04
               </p>
 
               <h2
                 id="studio-lab-heading"
-                className="mt-4 font-display text-5xl uppercase tracking-[-0.02em] leading-[0.92] text-[#5F0032] sm:text-6xl lg:text-[4.25rem]"
+                className="mt-4 font-display text-5xl uppercase tracking-[-0.02em] leading-[0.92] text-[#2B1810] sm:text-6xl lg:text-[4.25rem]"
               >
                 FROM IDEA TO{" "}
-                <span className="mt-1 inline-block rounded-full bg-[#E8F9A2] px-4 py-0.5 font-serif italic font-normal lowercase text-[#5F0032] ring-1 ring-[#5F0032]/20">
+                <span className="mt-1 inline-block rounded-full bg-[#F4B99D] px-4 py-0.5 font-serif italic font-normal lowercase text-[#771D14] ring-1 ring-[#771D14]/20">
                   impact.
                 </span>
               </h2>
 
-              <p className="mt-6 max-w-md font-primary text-base leading-relaxed text-[#240012]/85 sm:text-lg">
+              <p className="mt-6 max-w-md font-primary text-base leading-relaxed text-[#633C2E] sm:text-lg">
                 Every project starts with a challenge. We bring together
                 strategy, design and technology to turn that challenge into
                 something people can use, remember and grow with.
@@ -126,7 +126,7 @@ export function StudioLab() {
                 <ShinyButton href="/work" variant="blue" size="md">
                   <span>EXPLORE OUR WORK</span>
                   <ArrowUpRight
-                    className="h-4 w-4 text-[#E8F9A2]"
+                    className="h-4 w-4 text-[#FFF6EC]"
                     aria-hidden="true"
                   />
                 </ShinyButton>
@@ -134,25 +134,25 @@ export function StudioLab() {
             </div>
 
             {/* Featured Case Study Context + Closing Prompt */}
-            <div className="mt-10 border-t border-[#5F0032]/15 pt-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#5F0032]/80">
+            <div className="mt-10 border-t border-[#771D14]/14 pt-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#633C2E]">
                 <span>Featured Case Study: {project.title}</span>
                 <Link
                   href={`/work/${project.slug}`}
-                  className="inline-flex items-center gap-1 font-bold text-[#5F0032] hover:underline"
+                  className="inline-flex items-center gap-1 font-bold text-[#A82D1E] hover:underline"
                 >
                   <span>Full Case Study</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#5F0032]/15 bg-[#E8F9A2]/65 px-5 py-4">
-                <span className="font-primary text-sm font-medium text-[#240012]">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#771D14]/14 bg-[#F7D7B0]/65 px-5 py-4">
+                <span className="font-primary text-sm font-medium text-[#2B1810]">
                   Have a challenge of your own?
                 </span>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#5F0032] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#A82D1E] hover:underline"
                 >
                   <span>LET&apos;S BUILD SOMETHING</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -179,15 +179,15 @@ export function StudioLab() {
                     aria-selected={isActive}
                     data-lab-mode={stage.id}
                     onClick={() => setActiveStage(stage.id)}
-                    className={`group flex flex-col items-start rounded-2xl border px-4 py-3 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5F0032] ${
+                    className={`group flex flex-col items-start rounded-2xl border px-4 py-3 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D53F2D] ${
                       isActive
-                        ? "border-[#5F0032] bg-[#5F0032] text-[#EFEFEF] shadow-[0_10px_24px_rgba(95,0,50,0.22)]"
-                        : "border-[#5F0032]/18 bg-white/80 text-[#240012] hover:border-[#5F0032] hover:bg-[#EAA2E5]/25"
+                        ? "border-[#D53F2D] bg-[#D53F2D] text-[#FFF6EC] shadow-[0_10px_24px_rgba(213,63,45,0.22)]"
+                        : "border-[#771D14]/16 bg-[#F7D7B0]/45 text-[#2B1810] hover:border-[#D53F2D] hover:bg-[#F4B99D]/60"
                     }`}
                   >
                     <span
                       className={`font-mono text-[10px] font-bold uppercase tracking-[0.18em] ${
-                        isActive ? "text-[#E8F9A2]" : "text-[#5F0032]/70"
+                        isActive ? "text-[#F7D7B0]" : "text-[#A82D1E]"
                       }`}
                     >
                       {stage.num}
@@ -204,7 +204,7 @@ export function StudioLab() {
             <div
               data-lab-preview
               data-active-mode={activeStage}
-              className="mt-4 overflow-hidden rounded-[24px] border border-[#5F0032]/15 bg-[#5F0032] p-5 text-[#EFEFEF] shadow-xl sm:p-7"
+              className="mt-4 overflow-hidden rounded-[24px] border border-[#771D14]/16 bg-[#F4B99D] p-5 text-[#2B1810] shadow-xl sm:p-7"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -223,7 +223,7 @@ export function StudioLab() {
                   transition={{ duration: 0.24, ease: MOTION_EASINGS.editorial }}
                 >
                   {/* Real Project Visual */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#EFEFEF]/15 bg-[#240012]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#771D14]/18 bg-[#2B1810]">
                     <Image
                       src={currentStage.image}
                       alt={currentStage.imageAlt}
@@ -236,27 +236,27 @@ export function StudioLab() {
                   {/* Stage Details */}
                   <div className="mt-6">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8F9A2]">
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#771D14]">
                         {currentStage.num} / {currentStage.label}
                       </span>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#EAA2E5]">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#633C2E]">
                         {project.title} · {project.year}
                       </span>
                     </div>
 
-                    <h3 className="mt-2 font-display text-2xl uppercase tracking-wide text-[#EFEFEF] sm:text-3xl">
+                    <h3 className="mt-2 font-display text-2xl uppercase tracking-wide text-[#2B1810] sm:text-3xl">
                       {currentStage.title}
                     </h3>
 
-                    <p className="mt-2.5 font-primary text-sm leading-relaxed text-[#EFEFEF]/88 sm:text-base">
+                    <p className="mt-2.5 font-primary text-sm leading-relaxed text-[#2B1810]/85 sm:text-base">
                       {currentStage.description}
                     </p>
 
-                    <div className="mt-5 flex flex-wrap gap-2 border-t border-[#EFEFEF]/15 pt-4">
+                    <div className="mt-5 flex flex-wrap gap-2 border-t border-[#771D14]/16 pt-4">
                       {currentStage.highlights.map((item) => (
                         <span
                           key={item}
-                          className="rounded-full border border-[#EAA2E5]/30 bg-[#3D0020] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#EFEFEF]"
+                          className="rounded-full border border-[#771D14]/18 bg-[#FFF6EC] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#2B1810]"
                         >
                           {item}
                         </span>

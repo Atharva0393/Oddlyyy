@@ -67,35 +67,52 @@
 
 @layer base {
   :root {
-    /* Official Warm Editorial Beige × Deep Navy × Electric Blue Brand Tokens */
-    --color-background: #F3EFE6;
-    --color-background-soft: #EAE4D8;
-    --color-surface: #FAF8F3;
-    --color-surface-secondary: #EAE4D8;
-    --color-primary: #116AF8;
-    --color-secondary: #20BCED;
-    --color-accent: #CDF5FD;
-    --color-text: #020D33;
-    --color-text-muted: #35445F;
-    --color-border: rgba(2, 13, 51, 0.12);
+    /* Official Seven-Shade Beige-to-Red Editorial Palette (Sampled from Swatch) */
+    --palette-beige: #F7D7B0;
+    --palette-peach-soft: #F4B99D;
+    --palette-peach-warm: #F19A7F;
+    --palette-coral: #E76A5C;
+    --palette-red: #D53F2D;
+    --palette-brick: #A82D1E;
+    --palette-burgundy: #771D14;
 
-    --bg-paper: #FAF8F3;
-    --bg-paper-warm: #EAE4D8;
-    --bg-cream: #FAF8F3;
-    --text-ink: #020D33;
-    --accent-terracotta: #116AF8;
-    --electric-blue: #116AF8;
-    --deep-cobalt: #020D33;
-    --secondary-blue: #20BCED;
-    --soft-lavender: #CDF5FD;
-    --muted-blue-grey: #35445F;
-    --notebook-yellow: #EAE4D8;
-    --notebook-pink: #CDF5FD;
-    --notebook-mint: #F3EFE6;
-    --notebook-blue: #116AF8;
-    --notebook-lavender: #CDF5FD;
-    --accent-lavender: #20BCED;
-    --bg-mint: #F3EFE6;
+    /* Semantic Design Tokens */
+    --color-background: #F7D7B0;
+    --color-background-soft: #F4B99D;
+    --color-surface: #FFF6EC;
+    --color-surface-soft: #F4B99D;
+    --color-surface-warm: #F19A7F;
+    --color-surface-coral: #E76A5C;
+    --color-surface-secondary: #F4B99D;
+    --color-primary: #D53F2D;
+    --color-secondary: #F19A7F;
+    --color-accent: #D53F2D;
+    --color-accent-hover: #A82D1E;
+    --color-accent-dark: #771D14;
+    --color-text: #2B1810;
+    --color-text-primary: #2B1810;
+    --color-text-secondary: #633C2E;
+    --color-text-muted: #633C2E;
+    --color-border: rgba(119, 29, 20, 0.14);
+    --color-white: #FFF6EC;
+
+    --bg-paper: #FFF6EC;
+    --bg-paper-warm: #F4B99D;
+    --bg-cream: #FFF6EC;
+    --text-ink: #2B1810;
+    --accent-terracotta: #D53F2D;
+    --electric-blue: #D53F2D;
+    --deep-cobalt: #771D14;
+    --secondary-blue: #E76A5C;
+    --soft-lavender: #F4B99D;
+    --muted-blue-grey: #633C2E;
+    --notebook-yellow: #F4B99D;
+    --notebook-pink: #F19A7F;
+    --notebook-mint: #F7D7B0;
+    --notebook-blue: #D53F2D;
+    --notebook-lavender: #F4B99D;
+    --accent-lavender: #E76A5C;
+    --bg-mint: #F7D7B0;
 
     /* Global Typography Architecture: Anton (Condensed Display) x Bodoni Moda (Editorial Serif) x DM Sans (Body) */
     --font-display: var(--font-anton), 'Arial Narrow', Impact, sans-serif;
@@ -106,85 +123,85 @@
     --font-welcome: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-retro: var(--font-yellowtail), var(--font-accent), cursive;
 
-    /* Standard component color tokens (Warm Beige canvas with Deep Navy & Bright Blue accents) */
-    --background: #F3EFE6;
-    --foreground: #020D33;
-    --surface: #FAF8F3;
-    --color-foreground: #020D33;
-    --color-muted-foreground: #35445F;
-    --color-card: #FAF8F3;
+    /* Standard component color tokens */
+    --background: #F7D7B0;
+    --foreground: #2B1810;
+    --surface: #FFF6EC;
+    --color-foreground: #2B1810;
+    --color-muted-foreground: #633C2E;
+    --color-card: #FFF6EC;
 
-    --card: #FAF8F3;
-    --card-foreground: #020D33;
-    --popover: #FAF8F3;
-    --popover-foreground: #020D33;
-    --primary: #116AF8;
-    --primary-foreground: #FAF8F3;
-    --secondary: #EAE4D8;
-    --secondary-foreground: #020D33;
-    --muted: #EAE4D8;
-    --muted-foreground: #35445F;
-    --accent: #CDF5FD;
-    --accent-foreground: #020D33;
-    --destructive: #116AF8;
-    --destructive-foreground: #FAF8F3;
-    --border: rgba(2, 13, 51, 0.12);
-    --input: rgba(2, 13, 51, 0.18);
-    --ring: #116AF8;
+    --card: #FFF6EC;
+    --card-foreground: #2B1810;
+    --popover: #FFF6EC;
+    --popover-foreground: #2B1810;
+    --primary: #D53F2D;
+    --primary-foreground: #FFF6EC;
+    --secondary: #F4B99D;
+    --secondary-foreground: #2B1810;
+    --muted: #F4B99D;
+    --muted-foreground: #633C2E;
+    --accent: #F4B99D;
+    --accent-foreground: #2B1810;
+    --destructive: #A82D1E;
+    --destructive-foreground: #FFF6EC;
+    --border: rgba(119, 29, 20, 0.14);
+    --input: rgba(119, 29, 20, 0.22);
+    --ring: #D53F2D;
 
     /* Chart / Accent tokens */
-    --chart-1: #116AF8;
-    --chart-2: #20BCED;
-    --chart-3: #CDF5FD;
-    --chart-4: #FAF8F3;
-    --chart-5: #020D33;
+    --chart-1: #D53F2D;
+    --chart-2: #E76A5C;
+    --chart-3: #F19A7F;
+    --chart-4: #F4B99D;
+    --chart-5: #771D14;
   }
 
   * {
-    border-color: rgba(2, 13, 51, 0.12);
+    border-color: rgba(119, 29, 20, 0.14);
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #F3EFE6;
-    color: #020D33;
+    background-color: #F7D7B0;
+    color: #2B1810;
   }
 
   body {
-    background-color: #F3EFE6;
-    color: #020D33;
+    background-color: #F7D7B0;
+    color: #2B1810;
     font-family: var(--font-primary);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #116AF8;
-    color: #FAF8F3;
+    background-color: #D53F2D;
+    color: #FFF6EC;
   }
 }
 
 @layer utilities {
   /* Notebook Ruled Background */
   .bg-notebook-ruled {
-    background-color: #FAF8F3;
+    background-color: #FFF6EC;
     background-image: repeating-linear-gradient(
       transparent,
       transparent 31px,
-      rgba(2, 13, 51, 0.055) 31px,
-      rgba(2, 13, 51, 0.055) 32px
+      rgba(119, 29, 20, 0.06) 31px,
+      rgba(119, 29, 20, 0.06) 32px
     );
     background-size: 100% 32px;
   }
 
   .bg-notebook-paper {
-    background-color: #FAF8F3;
+    background-color: #FFF6EC;
   }
 
   .bg-notebook-warm {
-    background-color: #EAE4D8;
+    background-color: #F4B99D;
   }
 
   /* Typography Utilities: Recoleta x Berthold Pairing */
@@ -436,7 +453,7 @@
     left: 0;
     width: 0%;
     height: 2px;
-    background-color: #A04C34;
+    background-color: #D53F2D;
     transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
 

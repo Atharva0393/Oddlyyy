@@ -112,7 +112,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
           smoothness={isMobile ? 3 : 6}
         >
           <meshPhysicalMaterial
-            color="#FAF8F3"
+            color="#FFF6EC"
             roughness={0.14}
             metalness={0.35}
             clearcoat={1}
@@ -121,36 +121,36 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
           />
         </RoundedBox>
 
-        {/* Inner Deep Navy Precision Frame */}
+        {/* Inner Dark Burgundy Precision Frame */}
         <mesh ref={innerCoreRef} rotation={[0.4, 0.4, 0]}>
           <octahedronGeometry args={[1.24, 0]} />
           <meshPhysicalMaterial
-            color="#020D33"
+            color="#771D14"
             roughness={0.22}
             metalness={0.75}
             wireframe
           />
         </mesh>
 
-        {/* Electric Blue Core Accent */}
+        {/* Signature Red Core Accent */}
         <mesh>
           <octahedronGeometry args={[0.45, 0]} />
           <meshStandardMaterial
-            color="#116AF8"
-            emissive="#116AF8"
+            color="#D53F2D"
+            emissive="#D53F2D"
             emissiveIntensity={0.45}
             roughness={0.28}
           />
         </mesh>
       </Float>
 
-      {/* 2. Frosted Off-White Orbital Ring */}
+      {/* 2. Frosted Light Beige Orbital Ring */}
       <mesh ref={ringRef} rotation={[Math.PI / 3, 0.2, 0]}>
         <torusGeometry
           args={[1.72, 0.095, isMobile ? 16 : 28, isMobile ? 48 : 96]}
         />
         <meshPhysicalMaterial
-          color="#F3EFE6"
+          color="#F7D7B0"
           roughness={0.12}
           metalness={0.2}
           clearcoat={1}
@@ -159,7 +159,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         />
       </mesh>
 
-      {/* 3. Dimensional Soft Beige Satellite */}
+      {/* 3. Dimensional Soft Peach Satellite */}
       <Float
         speed={prefersReduced ? 0 : 2.3}
         floatIntensity={prefersReduced ? 0 : 0.55}
@@ -167,7 +167,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         <mesh position={[-1.9, 0.95, 0.45]}>
           <icosahedronGeometry args={[0.31, 0]} />
           <meshPhysicalMaterial
-            color="#EAE4D8"
+            color="#F4B99D"
             roughness={0.14}
             metalness={0.22}
             clearcoat={1}
@@ -176,7 +176,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         </mesh>
       </Float>
 
-      {/* 4. Dimensional Bright Cyan Pearl */}
+      {/* 4. Dimensional Muted Coral Pearl */}
       <Float
         speed={prefersReduced ? 0 : 2.0}
         floatIntensity={prefersReduced ? 0 : 0.5}
@@ -186,7 +186,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
             args={[0.25, isMobile ? 16 : 32, isMobile ? 16 : 32]}
           />
           <meshPhysicalMaterial
-            color="#20BCED"
+            color="#E76A5C"
             roughness={0.14}
             metalness={0.25}
             clearcoat={1}
@@ -195,7 +195,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         </mesh>
       </Float>
 
-      {/* 5. Electric Blue Accent Capsule */}
+      {/* 5. Signature Red Accent Capsule */}
       <Float
         speed={prefersReduced ? 0 : 2.5}
         floatIntensity={prefersReduced ? 0 : 0.42}
@@ -203,7 +203,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         <mesh position={[1.38, 1.18, -0.58]} rotation={[0.6, 0.4, 0.8]}>
           <capsuleGeometry args={[0.14, 0.34, 8, 16]} />
           <meshPhysicalMaterial
-            color="#116AF8"
+            color="#D53F2D"
             roughness={0.16}
             metalness={0.22}
             clearcoat={1}

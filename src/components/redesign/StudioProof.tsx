@@ -130,17 +130,17 @@ export function StudioProof() {
       aria-labelledby="studio-proof-heading"
       className="bg-transparent px-2.5 sm:px-5 py-6"
     >
-      <div className="mx-auto max-w-[1440px] rounded-[28px] md:rounded-[36px] border border-[#020D33]/12 bg-[#FAF8F3] px-6 py-14 text-[#020D33] sm:px-10 sm:py-18 lg:px-14 lg:py-24 shadow-[0_24px_80px_rgba(2,13,51,0.08)]">
+      <div className="mx-auto max-w-[1440px] rounded-[28px] md:rounded-[36px] border border-[#771D14]/14 bg-[#FFF6EC] px-6 py-14 text-[#2B1810] sm:px-10 sm:py-18 lg:px-14 lg:py-24 shadow-[0_24px_80px_rgba(119,29,20,0.07)]">
         {/* Upper Editorial Headline */}
-        <div className="border-b border-[#020D33]/12 pb-12 text-center lg:pb-14">
+        <div className="border-b border-[#771D14]/14 pb-12 text-center lg:pb-14">
           <h2
             id="studio-proof-heading"
-            className="font-display text-[clamp(3rem,7.2vw,5.75rem)] uppercase tracking-[-0.02em] leading-[0.9] text-[#020D33]"
+            className="font-display text-[clamp(3rem,7.2vw,5.75rem)] uppercase tracking-[-0.02em] leading-[0.9] text-[#2B1810]"
           >
             <span className="block">
               <SplitText text="SMALL STUDIO." stagger={0.04} />
             </span>
-            <span className="mt-2 block whitespace-nowrap font-serif italic font-normal lowercase text-[#020D33] decoration-[#20BCED] underline decoration-2 underline-offset-8">
+            <span className="mt-2 block whitespace-nowrap font-serif italic font-normal lowercase text-[#D53F2D] decoration-[#E76A5C] underline decoration-2 underline-offset-8">
               sharp output.
             </span>
           </h2>
@@ -154,7 +154,7 @@ export function StudioProof() {
               data-proof-item
               className={`group flex flex-col justify-between ${
                 idx > 0
-                  ? "lg:border-l lg:border-[#020D33]/12 lg:pl-8"
+                  ? "lg:border-l lg:border-[#771D14]/14 lg:pl-8"
                   : ""
               } ${idx < PROOF_POINTS.length - 1 ? "lg:pr-8" : ""}`}
             >
@@ -162,27 +162,27 @@ export function StudioProof() {
                 <div className="flex items-center justify-between gap-3">
                   <span
                     data-proof-num
-                    className="inline-flex items-center gap-2 font-display text-4xl tracking-[-0.02em] text-[#020D33] sm:text-5xl"
+                    className="inline-flex items-center gap-2 font-display text-4xl tracking-[-0.02em] text-[#D53F2D] sm:text-5xl"
                   >
                     {point.num}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="inline-block h-2.5 w-2.5 rounded-full bg-[#EAE4D8] ring-1 ring-[#116AF8]/35 transition-colors duration-300 group-hover:bg-[#116AF8]"
+                    className="inline-block h-2.5 w-2.5 rounded-full bg-[#F4B99D] ring-1 ring-[#D53F2D]/35 transition-colors duration-300 group-hover:bg-[#D53F2D]"
                   />
                 </div>
 
                 {/* Horizontal drawing rule */}
                 <div
                   data-proof-divider
-                  className="mt-5 h-px w-full bg-[#020D33]/15 transition-colors duration-300 group-hover:bg-[#116AF8]"
+                  className="mt-5 h-px w-full bg-[#771D14]/16 transition-colors duration-300 group-hover:bg-[#D53F2D]"
                 />
 
-                <h3 className="mt-5 font-display text-[26px] uppercase tracking-[-0.015em] text-[#020D33] sm:text-[28px]">
+                <h3 className="mt-5 font-display text-[26px] uppercase tracking-[-0.015em] text-[#2B1810] sm:text-[28px]">
                   {point.title}
                 </h3>
 
-                <p className="mt-3 font-primary text-[16px] leading-[1.6] text-[#35445F] sm:text-[17px]">
+                <p className="mt-3 font-primary text-[16px] leading-[1.6] text-[#633C2E] sm:text-[17px]">
                   {point.description}
                 </p>
               </div>

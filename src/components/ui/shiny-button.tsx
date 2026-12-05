@@ -30,7 +30,7 @@ function usePrefersReducedMotion() {
   );
 }
 
-export type ShinyButtonVariant = "cream" | "dark" | "blue" | "ghost";
+export type ShinyButtonVariant = "cream" | "dark" | "blue" | "ghost" | "cherry" | "ivory";
 export type ShinyButtonSize = "xs" | "sm" | "md" | "lg";
 
 const VARIANT_PRESETS: Record<
@@ -44,32 +44,46 @@ const VARIANT_PRESETS: Record<
   }
 > = {
   cream: {
-    fillColor: "#FAF8F3",
-    insetColor: "rgba(2, 13, 51, 0.14)",
-    labelColor: "#020D33",
-    accentColor: "#116AF8",
-    accentSoftColor: "#EAE4D8",
+    fillColor: "#FFF6EC",
+    insetColor: "rgba(119, 29, 20, 0.16)",
+    labelColor: "#2B1810",
+    accentColor: "#D53F2D",
+    accentSoftColor: "#F4B99D",
   },
   dark: {
-    fillColor: "#020D33",
-    insetColor: "rgba(250, 248, 243, 0.18)",
-    labelColor: "#FAF8F3",
-    accentColor: "#CDF5FD",
-    accentSoftColor: "#20BCED",
+    fillColor: "#771D14",
+    insetColor: "rgba(255, 246, 236, 0.2)",
+    labelColor: "#FFF6EC",
+    accentColor: "#F4B99D",
+    accentSoftColor: "#F19A7F",
   },
   blue: {
-    fillColor: "#116AF8",
-    insetColor: "rgba(250, 248, 243, 0.22)",
-    labelColor: "#FAF8F3",
-    accentColor: "#CDF5FD",
-    accentSoftColor: "#20BCED",
+    fillColor: "#D53F2D",
+    insetColor: "rgba(255, 246, 236, 0.22)",
+    labelColor: "#FFF6EC",
+    accentColor: "#F19A7F",
+    accentSoftColor: "#F4B99D",
   },
   ghost: {
-    fillColor: "#EAE4D8",
-    insetColor: "rgba(2, 13, 51, 0.16)",
-    labelColor: "#020D33",
-    accentColor: "#116AF8",
-    accentSoftColor: "#20BCED",
+    fillColor: "#F4B99D",
+    insetColor: "rgba(119, 29, 20, 0.16)",
+    labelColor: "#2B1810",
+    accentColor: "#D53F2D",
+    accentSoftColor: "#E76A5C",
+  },
+  cherry: {
+    fillColor: "#D53F2D",
+    insetColor: "rgba(255, 246, 236, 0.22)",
+    labelColor: "#FFF6EC",
+    accentColor: "#F19A7F",
+    accentSoftColor: "#FFF6EC",
+  },
+  ivory: {
+    fillColor: "#FFF6EC",
+    insetColor: "rgba(119, 29, 20, 0.16)",
+    labelColor: "#2B1810",
+    accentColor: "#D53F2D",
+    accentSoftColor: "#E76A5C",
   },
 };
 

@@ -44,8 +44,8 @@ export default function FinalCtaBanner({
 }: FinalCtaBannerProps) {
   const surfaceBg =
     surface === "tidal"
-      ? "bg-[#EAE4D8] border-[#020D33]/12"
-      : "bg-[#FAF8F3] border-[#020D33]/12";
+      ? "bg-[#F4B99D] border-[#771D14]/14"
+      : "bg-[#FFF6EC] border-[#771D14]/14";
 
   if (variant === "inline") {
     return (
@@ -54,17 +54,17 @@ export default function FinalCtaBanner({
         aria-labelledby={headingId}
       >
         <div
-          className={`flex flex-col justify-between gap-4 rounded-2xl border px-6 py-6 sm:flex-row sm:items-center sm:px-8 sm:py-7 ${surfaceBg} text-[#020D33]`}
+          className={`flex flex-col justify-between gap-4 rounded-2xl border px-6 py-6 sm:flex-row sm:items-center sm:px-8 sm:py-7 ${surfaceBg} text-[#2B1810]`}
         >
           <div className="max-w-2xl">
             <h2
               id={headingId}
-              className="font-display text-[clamp(1.75rem,3vw,2.35rem)] uppercase tracking-[-0.015em] leading-[0.98] text-[#020D33]"
+              className="font-display text-[clamp(1.75rem,3vw,2.35rem)] uppercase tracking-[-0.015em] leading-[0.98] text-[#2B1810]"
             >
               {heading}
             </h2>
             {body && (
-              <p className="mt-2 font-primary text-[15px] leading-[1.6] text-[#35445F] sm:text-[16px]">
+              <p className="mt-2 font-primary text-[15px] leading-[1.6] text-[#633C2E] sm:text-[16px]">
                 {body}
               </p>
             )}
@@ -73,7 +73,7 @@ export default function FinalCtaBanner({
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <ShinyButton href={primaryHref} variant="blue" size="sm">
               <span>{primaryLabel}</span>
-              <ArrowUpRight className="h-4 w-4 text-[#EAE4D8]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-[#FFF6EC]" aria-hidden="true" />
             </ShinyButton>
           </div>
         </div>
@@ -88,28 +88,28 @@ export default function FinalCtaBanner({
         aria-labelledby={headingId}
       >
         <div
-          className={`rounded-[28px] border px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16 shadow-[0_18px_50px_rgba(2,13,51,0.08)] ${surfaceBg} text-[#020D33]`}
+          className={`rounded-[28px] border px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16 shadow-[0_18px_50px_rgba(119,29,20,0.08)] ${surfaceBg} text-[#2B1810]`}
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <h2
                 id={headingId}
-                className="font-display text-[clamp(2.25rem,4vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#020D33]"
+                className="font-display text-[clamp(2.25rem,4vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#2B1810]"
               >
                 {heading}
               </h2>
             </div>
 
-            <div className="lg:col-span-5 lg:border-l lg:border-[#020D33]/12 lg:pl-10">
+            <div className="lg:col-span-5 lg:border-l lg:border-[#771D14]/14 lg:pl-10">
               {body && (
-                <p className="font-primary text-[17px] leading-[1.6] text-[#35445F] sm:text-[18px]">
+                <p className="font-primary text-[17px] leading-[1.6] text-[#633C2E] sm:text-[18px]">
                   {body}
                 </p>
               )}
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <ShinyButton href={primaryHref} variant="blue" size="md">
                   <span>{primaryLabel}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#EAE4D8]" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-[#FFF6EC]" aria-hidden="true" />
                 </ShinyButton>
                 {secondaryLabel && secondaryHref && (
                   <ShinyButton href={secondaryHref} variant="cream" size="md">
@@ -131,18 +131,18 @@ export default function FinalCtaBanner({
       aria-labelledby={headingId}
     >
       <div
-        className={`relative overflow-hidden rounded-[28px] md:rounded-[36px] border px-6 py-14 text-center sm:px-12 sm:py-18 lg:px-16 lg:py-22 shadow-[0_20px_60px_rgba(2,13,51,0.08)] ${surfaceBg} text-[#020D33]`}
+        className={`relative overflow-hidden rounded-[28px] md:rounded-[36px] border px-6 py-14 text-center sm:px-12 sm:py-18 lg:px-16 lg:py-22 shadow-[0_20px_60px_rgba(119,29,20,0.08)] ${surfaceBg} text-[#2B1810]`}
       >
         <div className="mx-auto flex max-w-3xl flex-col items-center">
           <h2
             id={headingId}
-            className="font-display text-[clamp(2.5rem,5vw,4.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#020D33]"
+            className="font-display text-[clamp(2.5rem,5vw,4.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#2B1810]"
           >
             {heading}
           </h2>
 
           {body && (
-            <p className="mt-5 max-w-xl font-primary text-[17px] leading-[1.6] text-[#35445F] sm:text-[19px]">
+            <p className="mt-5 max-w-xl font-primary text-[17px] leading-[1.6] text-[#633C2E] sm:text-[19px]">
               {body}
             </p>
           )}
@@ -150,7 +150,7 @@ export default function FinalCtaBanner({
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <ShinyButton href={primaryHref} variant="blue" size="lg">
               <span>{primaryLabel}</span>
-              <ArrowUpRight className="h-4 w-4 text-[#EAE4D8]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-[#FFF6EC]" aria-hidden="true" />
             </ShinyButton>
             {secondaryLabel && secondaryHref && (
               <ShinyButton href={secondaryHref} variant="cream" size="lg">

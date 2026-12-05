@@ -3,26 +3,41 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Menu, Home, Layers, Briefcase, Users, Mail } from "lucide-react";
 import { headerNavItems, primaryNavCta } from "@/content/navigation";
 import { OddlyyyLogo } from "@/components/ui";
+import { LimelightNav, type NavItem as LimelightNavItem } from "@/components/ui/limelight-nav";
 import ShinyButton from "@/components/ui/shiny-button";
 import { MobileMenu } from "./MobileMenu";
-import { MOTION_SPRINGS } from "@/components/motion";
 import { cn } from "@/lib/utils";
+
+const NAV_ICONS: Record<string, React.ReactElement<{ className?: string }>> = {
+  "/": <Home />,
+  "/services": <Layers />,
+  "/work": <Briefcase />,
+  "/about": <Users />,
+  "/contact": <Mail />,
+};
 
 export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
-  const prefersReduced = useReducedMotion();
 
-  // Compute active navigation item
-  const isItemActive = (href: string) => {
-    if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
-  };
+  // Compute active navigation index
+  const activeNavIndex = Math.max(
+    0,
+    headerNavItems.findIndex((item) =>
+      item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
+    )
+  );
+
+  const limelightItems: LimelightNavItem[] = headerNavItems.map((item) => ({
+    id: item.href,
+    href: item.href,
+    label: item.label,
+    icon: NAV_ICONS[item.href] ?? <Layers />,
+  }));
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,9 +58,9 @@ export const Header: React.FC = () => {
           isHome
             ? isFloatingHome
               ? "py-3 bg-transparent pointer-events-none"
-              : "bg-[#F3EFE6]/85 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#020D33]/10"
+              : "bg-[#F7D7B0]/85 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#771D14]/12"
             : cn(
-                "border-b border-[#020D33]/12 bg-[#FAF8F3]/92 backdrop-blur-md",
+                "border-b border-[#771D14]/14 bg-[#FFF6EC]/92 backdrop-blur-md",
                 isScrolled ? "shadow-sm py-2" : "py-2.5 sm:py-3"
               )
         )}
@@ -54,7 +69,7 @@ export const Header: React.FC = () => {
           className={cn(
             "mx-auto flex items-center justify-between transition-all duration-300",
             isFloatingHome
-              ? "max-w-4xl px-4 sm:px-5 py-2 gap-3 lg:gap-5 rounded-full bg-[#FAF8F3]/92 backdrop-blur-md border border-[#020D33]/12 shadow-[0_12px_36px_rgba(2,13,51,0.10)] pointer-events-auto"
+              ? "max-w-4xl px-4 sm:px-5 py-2 gap-3 lg:gap-5 rounded-full bg-[#FFF6EC]/92 backdrop-blur-md border border-[#771D14]/14 shadow-[0_12px_36px_rgba(119,29,20,0.10)] pointer-events-auto"
               : "max-w-7xl px-4 sm:px-6 lg:px-8"
           )}
         >
@@ -74,60 +89,21 @@ export const Header: React.FC = () => {
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <nav
-            aria-label="Main Navigation"
-            className="hidden md:flex items-center gap-1.5 lg:gap-2 pt-0.5"
-          >
-            {headerNavItems.map((item) => {
-              const active = isItemActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "relative py-1.5 text-xs lg:text-sm uppercase tracking-wider font-primary font-semibold transition-colors duration-150 select-none flex items-center gap-1.5 group whitespace-nowrap",
-                    isFloatingHome ? "px-2.5 lg:px-3" : "px-3.5",
-                    isHome ? "rounded-full" : "rounded-t-md",
-                    active
-                      ? "text-[#FFFFFF]"
-                      : "text-[#020D33]/80 hover:text-[#020D33]"
-                  )}
-                  aria-current={active ? "page" : undefined}
-                >
-                  {active ? (
-                    <motion.span
-                      layoutId={prefersReduced ? undefined : "header-active-tab"}
-                      transition={prefersReduced ? { duration: 0 } : MOTION_SPRINGS.tactile}
-                      className={cn(
-                        "absolute inset-0 bg-[#116AF8] border border-[#116AF8] shadow-[0_4px_14px_rgba(17,106,248,0.28)] -z-10",
-                        isHome ? "rounded-full" : "rounded-t-md -translate-y-px"
-                      )}
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <span
-                      className={cn(
-                        "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-150 -z-10",
-                        isHome ? "rounded-full" : "rounded-t-md",
-                        "bg-[#EAE4D8]/80"
-                      )}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span
-                    className={cn(
-                      "w-1.5 h-1.5 rounded-full transition-colors duration-150",
-                      active
-                        ? "bg-[#CDF5FD]"
-                        : "bg-[#020D33]/35 group-hover:bg-[#116AF8]"
-                    )}
-                  />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
+          {/* Desktop Navigation (Limelight Spotlight Bar) */}
+          <div className="hidden md:flex items-center">
+            <LimelightNav
+              items={limelightItems}
+              activeIndex={activeNavIndex}
+              showLabel={true}
+              className={cn(
+                "h-11 border-[#771D14]/12",
+                isFloatingHome
+                  ? "bg-[#F4B99D]/35 border-transparent"
+                  : "bg-[#FFF6EC]/90 shadow-[0_6px_20px_rgba(119,29,20,0.06)]"
+              )}
+              iconContainerClassName={isFloatingHome ? "px-2.5 lg:px-3" : "px-3 lg:px-4"}
+            />
+          </div>
 
           {/* Desktop Right: Contact Button */}
           <div className="hidden md:flex items-center shrink-0">
@@ -137,7 +113,7 @@ export const Header: React.FC = () => {
               size="xs"
             >
               <span>{isHome ? "Let's Talk" : primaryNavCta.label}</span>
-              <span className="inline-block transition-transform duration-200 text-[#CDF5FD]">
+              <span className="inline-block transition-transform duration-200 text-[#F4B99D]">
                 ✦
               </span>
             </ShinyButton>
@@ -154,7 +130,7 @@ export const Header: React.FC = () => {
               onClick={() => setIsMobileMenuOpen(true)}
               aria-expanded={isMobileMenuOpen}
               aria-label="Open mobile navigation menu"
-              className="w-9 h-9 rounded-full border border-[#020D33]/20 bg-[#FAF8F3] flex items-center justify-center text-[#020D33] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#116AF8]"
+              className="w-9 h-9 rounded-full border border-[#771D14]/20 bg-[#FFF6EC] flex items-center justify-center text-[#2B1810] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D53F2D]"
             >
               <Menu className="w-4 h-4" />
             </button>

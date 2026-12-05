@@ -4,45 +4,54 @@
  */
 
 export const colors = {
-  // Primary Background
+  // Primary Background & 7-Shade Beige-to-Red System
+  palette: {
+    beige: "#F7D7B0",
+    peachSoft: "#F4B99D",
+    peachWarm: "#F19A7F",
+    coral: "#E76A5C",
+    red: "#D53F2D",
+    brick: "#A82D1E",
+    burgundy: "#771D14",
+  },
   cream: {
-    DEFAULT: "#F4E4DC",
-    50: "#FAF3EE",
-    100: "#F4E4DC",
-    200: "#EAD4C7",
-    300: "#DFC3B3",
+    DEFAULT: "#F7D7B0",
+    50: "#FFF6EC",
+    100: "#F7D7B0",
+    200: "#F4B99D",
+    300: "#F19A7F",
   },
-  // Primary Dark (Typography & Dark Sections)
+  // Primary Dark (Deep Warm Espresso Typography)
   ink: {
-    DEFAULT: "#202028",
-    pure: "#15151B",
-    800: "#2A2A35",
-    300: "#60606B",
-    200: "#9898A0",
-    100: "#C8C8CC",
-    50: "#E8E8EA",
+    DEFAULT: "#2B1810",
+    pure: "#2B1810",
+    800: "#3B2218",
+    300: "#633C2E",
+    200: "#8C5D4C",
+    100: "#F4B99D",
+    50: "#FFF6EC",
   },
-  // Primary Accent (Buttons & Highlights)
+  // Primary Accent (Signature Red, Deep Brick, Burgundy)
   terracotta: {
-    DEFAULT: "#A04C34",
-    hover: "#8B3E29",
-    active: "#723120",
-    light: "#B85E45",
-    muted: "rgba(160, 76, 52, 0.12)",
+    DEFAULT: "#D53F2D",
+    hover: "#A82D1E",
+    active: "#771D14",
+    light: "#E76A5C",
+    muted: "rgba(213, 63, 45, 0.14)",
   },
-  // Secondary Accent (Cards, Highlights)
+  // Secondary Accent (Soft & Warm Peach)
   lavender: {
-    DEFAULT: "#E4E0FC",
-    hover: "#D6D0F9",
-    tint: "rgba(228, 224, 252, 0.4)",
-    dark: "#685F96",
+    DEFAULT: "#F4B99D",
+    hover: "#F19A7F",
+    tint: "rgba(244, 185, 157, 0.45)",
+    dark: "#A82D1E",
   },
-  // Secondary Background (Cards, Section variations)
+  // Supporting Background (Warm Beige)
   mint: {
-    DEFAULT: "#E4F0E8",
-    hover: "#D5E7DB",
-    tint: "rgba(228, 240, 232, 0.5)",
-    dark: "#52755E",
+    DEFAULT: "#F7D7B0",
+    hover: "#F4B99D",
+    tint: "rgba(247, 215, 176, 0.5)",
+    dark: "#2B1810",
   },
 } as const;
 
