@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
 import ShinyButton from "@/components/ui/shiny-button";
 import InteractiveXRay from "@/components/ui/InteractiveXRay";
+import { RadialGlowBackground } from "@/components/ui/background-components";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Reveal,
@@ -74,6 +75,13 @@ export const RedesignHero: React.FC = () => {
         ref={cardRef}
         className="relative max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-[#FFF3DF] border border-[#480B20]/14 overflow-hidden px-5 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-11 text-[#480B20] min-h-[calc(100svh-5.75rem)] flex flex-col justify-between will-change-transform shadow-[0_24px_80px_rgba(72, 11, 32,0.08)]"
       >
+        <RadialGlowBackground
+          glowColor="#FFC19D"
+          midGlowColor="rgba(255, 65, 77, 0.14)"
+          opacity={0.85}
+          mixBlendMode="multiply"
+        />
+
         <InteractiveXRay
           containerRef={cardRef}
           activeWord={activeWord}
