@@ -303,22 +303,15 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
         <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-px border-l border-dashed border-white/20 md:block" />
         <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px border-t border-dashed border-white/20" />
 
-        {/* TOP ROW: Aligned Tagline + Technical Code Annotation */}
-        <div className="relative z-10 mb-3 flex items-start justify-between gap-4 md:mb-0">
-          <div className="relative pt-1">
-            <p className="font-serif italic text-base leading-snug text-[#FFF3DF]/90 sm:text-lg lg:text-xl">
-              Creative direction.
-              <br />
-              Engineering that lasts.
-            </p>
-            <span className="pointer-events-none absolute left-0 top-full mt-1 whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-[#FFF3DF]/70">
-              {"// layer: blueprint.v2"}
-            </span>
-          </div>
+        {/* TOP ROW: Technical Code Annotations */}
+        <div className="pointer-events-none absolute inset-x-5 top-6 z-10 flex items-start justify-between gap-4 sm:inset-x-10 sm:top-9 lg:inset-x-14 lg:top-11">
+          <span className="whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-[#FFC19D]/80">
+            {"// layer: blueprint.v2"}
+          </span>
 
-          <div className="hidden text-right font-mono text-[11px] leading-relaxed tracking-[0.06em] text-[#FFF3DF]/85 sm:block">
+          <div className="hidden text-right font-mono text-[11px] leading-relaxed tracking-[0.06em] text-[#FFC19D]/85 sm:block">
             <p className="text-[#FFF3DF]">&lt;oddlyyy.studio /&gt;</p>
-            <p className="text-white/60">GRID: 22px · TRACK: 0.16</p>
+            <p className="text-[#FFF3DF]/60">GRID: 22px · TRACK: 0.16</p>
           </div>
         </div>
 

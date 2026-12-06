@@ -88,17 +88,6 @@ export const RedesignHero: React.FC = () => {
           mobileProof={MOBILE_PROOF}
         />
 
-        {/* TOP ROW: Editorial Tagline */}
-        <div className="relative z-20 flex items-start justify-between gap-4 mb-3 md:mb-0">
-          <Reveal immediate delay={0.08} y={10} className="pt-1">
-            <p className="font-serif italic text-base sm:text-lg lg:text-xl text-[#480B20] leading-snug">
-              Creative direction.
-              <br />
-              Engineering that lasts.
-            </p>
-          </Reveal>
-        </div>
-
         {/* CENTER HEADLINE COMPOSITION */}
         <div className="relative z-20 my-auto py-4 md:py-2 md:text-center">
           <h1 className="font-display uppercase tracking-[-0.02em] leading-[0.92] text-[#480B20] select-none">
