@@ -116,7 +116,7 @@ export const RedesignWorkOverview: React.FC = () => {
             showCaption
             showPagination
             showNavigation
-            cardWidth="clamp(220px, min(58vw, 39.5svh), 385px)"
+            cardWidth="clamp(280px, min(74vw, 62svh), 580px)"
             label="Client case studies"
           />
         </div>

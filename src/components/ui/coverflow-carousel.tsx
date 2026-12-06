@@ -272,7 +272,7 @@ export function CoverflowCarousel({
           <div
             className="relative select-none"
             style={{
-              height: "var(--cf-card)",
+              height: "calc(var(--cf-card) * 0.625)",
               transformStyle: "preserve-3d",
             }}
           >
@@ -289,7 +289,7 @@ export function CoverflowCarousel({
                   if (index !== selected) goTo(index);
                 }}
                 className={cn(
-                  "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl border border-[#480B20]/15 bg-[#FFF3DF] shadow-[0_24px_60px_-15px_rgba(72, 11, 32,0.22)] will-change-transform",
+                  "absolute left-1/2 top-0 aspect-[16/10] overflow-hidden rounded-2xl border border-[#480B20]/15 bg-[#FFF3DF] shadow-[0_24px_60px_-15px_rgba(72,11,32,0.22)] will-change-transform",
                   index !== selected && "cursor-pointer",
                   cardClassName,
                 )}
