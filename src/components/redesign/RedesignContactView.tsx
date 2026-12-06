@@ -413,7 +413,7 @@ export const RedesignContactView: React.FC = () => {
         <div className="relative z-10 mx-auto max-w-[1440px]">
           <h1 className="max-w-5xl font-display text-6xl uppercase tracking-[-0.02em] leading-[0.92] text-[#2B1810] sm:text-7xl lg:text-[5.75rem]">
             <SplitText text="LET'S BUILD" immediate stagger={0.05} />{" "}
-            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-normal lowercase text-[#FFF4E8]">
+            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF4E8]">
               something unmistakable.
             </span>
           </h1>

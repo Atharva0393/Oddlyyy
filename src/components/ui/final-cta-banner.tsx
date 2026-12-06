@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import ShinyButton from "@/components/ui/shiny-button";
+import HalftoneFlowHero from "@/components/ui/halftone-flow-hero";
 
 export type CtaVariant = "primary" | "inline" | "service";
 export type CtaSurface = "gallery" | "tidal";
@@ -47,6 +48,8 @@ export default function FinalCtaBanner({
       ? "bg-[#F4B99D] border-[#771D14]/14"
       : "bg-[#FFF6EC] border-[#771D14]/14";
 
+  const halftonePalette = surface === "tidal" ? "oddlyyyPeach" : "oddlyyy";
+
   if (variant === "inline") {
     return (
       <section
@@ -54,9 +57,10 @@ export default function FinalCtaBanner({
         aria-labelledby={headingId}
       >
         <div
-          className={`flex flex-col justify-between gap-4 rounded-2xl border px-6 py-6 sm:flex-row sm:items-center sm:px-8 sm:py-7 ${surfaceBg} text-[#2B1810]`}
+          className={`relative overflow-hidden flex flex-col justify-between gap-4 rounded-2xl border px-6 py-6 sm:flex-row sm:items-center sm:px-8 sm:py-7 ${surfaceBg} text-[#2B1810]`}
         >
-          <div className="max-w-2xl">
+          <HalftoneFlowHero backgroundOnly palette={halftonePalette} dotSize={7} />
+          <div className="relative z-10 max-w-2xl">
             <h2
               id={headingId}
               className="font-display text-[clamp(1.75rem,3vw,2.35rem)] uppercase tracking-[-0.015em] leading-[0.98] text-[#2B1810]"
@@ -70,7 +74,7 @@ export default function FinalCtaBanner({
             )}
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <div className="relative z-10 flex shrink-0 flex-wrap items-center gap-3">
             <ShinyButton href={primaryHref} variant="blue" size="sm">
               <span>{primaryLabel}</span>
               <ArrowUpRight className="h-4 w-4 text-[#FFF6EC]" aria-hidden="true" />
@@ -88,9 +92,10 @@ export default function FinalCtaBanner({
         aria-labelledby={headingId}
       >
         <div
-          className={`rounded-[28px] border px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16 shadow-[0_18px_50px_rgba(119,29,20,0.08)] ${surfaceBg} text-[#2B1810]`}
+          className={`relative overflow-hidden rounded-[28px] border px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16 shadow-[0_18px_50px_rgba(119,29,20,0.08)] ${surfaceBg} text-[#2B1810]`}
         >
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <HalftoneFlowHero backgroundOnly palette={halftonePalette} dotSize={7} />
+          <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <h2
                 id={headingId}
@@ -133,7 +138,8 @@ export default function FinalCtaBanner({
       <div
         className={`relative overflow-hidden rounded-[28px] md:rounded-[36px] border px-6 py-14 text-center sm:px-12 sm:py-18 lg:px-16 lg:py-22 shadow-[0_20px_60px_rgba(119,29,20,0.08)] ${surfaceBg} text-[#2B1810]`}
       >
-        <div className="mx-auto flex max-w-3xl flex-col items-center">
+        <HalftoneFlowHero backgroundOnly palette={halftonePalette} dotSize={7} />
+        <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center">
           <h2
             id={headingId}
             className="font-display text-[clamp(2.5rem,5vw,4.5rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#2B1810]"

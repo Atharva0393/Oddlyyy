@@ -147,7 +147,7 @@ export const RedesignWorkOverview: React.FC = () => {
         <div className="mb-10">
           <h2 className="font-display text-[clamp(2.5rem,4.5vw,3.75rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#2B1810]">
             CLIENT{" "}
-            <span className="font-serif italic font-normal lowercase text-[#D53F2D]">
+            <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#D53F2D]">
               case studies.
             </span>
           </h2>
@@ -239,7 +239,7 @@ export const RedesignWorkOverview: React.FC = () => {
         headline={
           <>
             Have a project that demands{" "}
-            <span className="font-serif italic font-normal text-[#D53F2D] underline decoration-[#E76A5C] decoration-2 underline-offset-[8px]">
+            <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#D53F2D] underline decoration-[#E76A5C] decoration-2 underline-offset-[8px]">
               unconventional craft?
             </span>
           </>

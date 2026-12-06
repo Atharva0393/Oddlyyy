@@ -246,7 +246,7 @@ export default function PerspectiveTunnelHero({
           </p>
           <h1 className="mt-3 font-display text-6xl uppercase tracking-[-0.02em] text-[#2B1810] sm:text-7xl">
             {headlineTop}{" "}
-            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-normal lowercase text-[#FFF4E8]">
+            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF4E8]">
               {headlineAccent}
             </span>
           </h1>
@@ -310,7 +310,7 @@ export default function PerspectiveTunnelHero({
           ) : null}
           <h1 className="font-display text-6xl uppercase tracking-[-0.02em] leading-[0.9] text-[#2B1810] sm:text-7xl md:text-8xl">
             {headlineTop}{" "}
-            <span className="mt-2 inline-block rounded-full bg-[#D53F2D] px-6 py-0.5 font-serif italic font-normal lowercase text-[#FFF4E8] shadow-[0_12px_32px_rgba(119,29,20,0.22)]">
+            <span className="mt-2 inline-block rounded-full bg-[#D53F2D] px-6 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF4E8] shadow-[0_12px_32px_rgba(119,29,20,0.22)]">
               {headlineAccent}
             </span>
           </h1>

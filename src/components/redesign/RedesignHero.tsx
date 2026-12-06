@@ -92,7 +92,7 @@ export const RedesignHero: React.FC = () => {
           <h1 className="font-display uppercase tracking-[-0.02em] leading-[0.92] text-[#2B1810] select-none">
             <span className="flex flex-col md:flex-row md:items-center md:justify-center gap-2 md:gap-5 text-[clamp(2.85rem,11vw,5.25rem)] md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem]">
               <SplitText text="WE MAKE" immediate stagger={0.05} />
-              <span className="inline-flex items-center justify-center self-start md:self-auto px-5 py-1 md:px-8 md:py-2 rounded-full bg-[#D53F2D] text-[#FFF6EC] shadow-[0_12px_32px_rgba(119,29,20,0.22)] font-serif italic font-normal lowercase tracking-[-0.02em] text-[clamp(2.1rem,8vw,4rem)] md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] min-w-[165px] md:min-w-[270px] overflow-hidden">
+              <span className="inline-flex items-center justify-center self-start md:self-auto px-5 py-1 md:px-8 md:py-2 rounded-full bg-[#D53F2D] text-[#FFF6EC] shadow-[0_12px_32px_rgba(119,29,20,0.22)] font-serif italic font-semibold tracking-[-0.02em] lowercase tracking-[-0.02em] text-[clamp(2.1rem,8vw,4rem)] md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] min-w-[165px] md:min-w-[270px] overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={activeWord}

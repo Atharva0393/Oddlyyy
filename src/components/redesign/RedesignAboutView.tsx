@@ -148,7 +148,7 @@ export const RedesignAboutView: React.FC = () => {
         <div className="relative z-10 mx-auto w-full max-w-[1440px]">
           <h1 className="max-w-5xl font-display text-6xl uppercase tracking-[-0.02em] leading-[0.92] text-[#2B1810] sm:text-7xl lg:text-[6.25rem]">
             <SplitText text="WE WERE NEVER" immediate stagger={0.05} />{" "}
-            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-normal lowercase text-[#FFF4E8]">
+            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF4E8]">
               really into normal.
             </span>
           </h1>
@@ -166,7 +166,7 @@ export const RedesignAboutView: React.FC = () => {
           <div className="lg:col-span-5">
             <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#2B1810]">
               THE INTERNET GOT{" "}
-              <span className="font-serif italic font-normal lowercase text-[#2B1810]">
+              <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810]">
                 too polite.
               </span>
             </h2>
@@ -191,7 +191,7 @@ export const RedesignAboutView: React.FC = () => {
         <div className="mb-10">
           <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#2B1810]">
             THE ODDLYYY{" "}
-            <span className="font-serif italic font-normal lowercase text-[#2B1810]">
+            <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810]">
               code.
             </span>
           </h2>
@@ -232,7 +232,7 @@ export const RedesignAboutView: React.FC = () => {
             <div>
               <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#2B1810] sm:text-5xl">
                 Serious craft.{" "}
-                <span className="font-serif italic font-normal text-[#A82D1E]">
+                <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#A82D1E]">
                   zero stiffness.
                 </span>
               </h2>
@@ -273,7 +273,7 @@ export const RedesignAboutView: React.FC = () => {
         <div className="mb-10">
           <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#2B1810] sm:text-5xl">
             BUILT IN{" "}
-            <span className="font-serif italic font-normal lowercase text-[#2B1810]">
+            <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810]">
               focused sprints.
             </span>
           </h2>
@@ -293,7 +293,7 @@ export const RedesignAboutView: React.FC = () => {
           <div className="max-w-2xl">
             <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#2B1810] sm:text-5xl">
               DESIGNED &amp; ENGINEERED{" "}
-              <span className="font-serif italic font-normal lowercase text-[#2B1810]">
+              <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810]">
                 directly by makers.
               </span>
             </h2>
@@ -319,7 +319,7 @@ export const RedesignAboutView: React.FC = () => {
         headline={
           <>
             READY TO MAKE SOMETHING{" "}
-            <span className="font-serif italic font-normal lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+            <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
               memorable?
             </span>
           </>

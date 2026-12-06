@@ -16,7 +16,7 @@ export function ClosingExperience() {
         heading={
           <>
             <span className="block">HAVE SOMETHING</span>
-            <span className="mt-1 block font-serif italic font-normal lowercase text-[#D53F2D] underline decoration-[#E76A5C] decoration-2 underline-offset-[10px]">
+            <span className="mt-1 block font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#D53F2D] underline decoration-[#E76A5C] decoration-[2.5px] underline-offset-[10px]">
               interesting in mind?
             </span>
           </>

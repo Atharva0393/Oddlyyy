@@ -353,7 +353,14 @@
     letter-spacing: -0.01em;
   }
 
-  /* 13. Highlight text: Highlighted phrase or word */
+  /* 13. Highlight text: Highlighted headline phrase or word */
+  .headline-highlight {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
   .type-highlight {
     font-family: var(--font-accent);
     color: var(--accent-terracotta);

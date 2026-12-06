@@ -242,7 +242,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
           <div className="rounded-[26px] border border-[#2B1810]/15 bg-[#FFF6EC] p-6 text-[#2B1810] shadow-[0_24px_60px_rgba(9,36,52,0.35)] sm:p-10">
             <h2 className="font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
               When standard templates{" "}
-              <span className="font-serif italic font-normal text-[#2B1810]">
+              <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#2B1810]">
                 fall short.
               </span>
             </h2>
@@ -337,7 +337,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
         <section className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#2B1810] sm:text-4xl">
             Common{" "}
-            <span className="font-serif italic font-normal text-[#2B1810]">
+            <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#2B1810]">
               questions.
             </span>
           </h2>
@@ -418,7 +418,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "digital-platforms": (
                 <>
                   READY FOR A WEBSITE THAT{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
                     works as hard as you do?
                   </span>
                 </>
@@ -426,7 +426,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "ai-automation": (
                 <>
                   LET&apos;S MAKE THE REPETITIVE WORK{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
                     disappear.
                   </span>
                 </>
@@ -434,7 +434,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "brand-identity": (
                 <>
                   LET&apos;S GIVE YOUR BRAND A{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
                     recognisable point of view.
                   </span>
                 </>
@@ -442,7 +442,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "content-campaigns": (
                 <>
                   HAVE A STORY WORTH{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
                     putting out there?
                   </span>
                 </>
@@ -450,7 +450,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "the-odd-jobs": (
                 <>
                   HAVE AN IDEA THAT DOESN&apos;T{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
                     fit a category?
                   </span>
                 </>
@@ -458,7 +458,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "business-systems": (
                 <>
                   LET&apos;S MAKE YOUR BUSINESS WORK BETTER{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
                     behind the scenes.
                   </span>
                 </>
@@ -466,7 +466,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
               "mobile-app-development": (
                 <>
                   HAVE AN APP IDEA?{" "}
-                  <span className="font-serif italic font-normal lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+                  <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
                     let&apos;s bring it to life.
                   </span>
                 </>
@@ -475,7 +475,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
           )[service.slug] ?? (
             <>
               {service.ctaTitle}{" "}
-              <span className="font-serif italic font-normal text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+              <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
                 {service.ctaHighlightWord}
               </span>
             </>

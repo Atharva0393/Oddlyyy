@@ -231,7 +231,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
           <div className="lg:col-span-5">
             <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#2B1810] sm:text-4xl">
               OVERVIEW &amp;{" "}
-              <span className="font-serif italic font-normal lowercase text-[#2B1810]">
+              <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#2B1810]">
                 direction.
               </span>
             </h2>
@@ -410,7 +410,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
         headline={
           <>
             Inspired by{" "}
-            <span className="font-serif italic font-normal text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
+            <span className="font-serif italic font-semibold tracking-[-0.02em] text-[#2B1810] underline decoration-[#F4B99D] decoration-2 underline-offset-[8px]">
               {project.title}?
             </span>
           </>

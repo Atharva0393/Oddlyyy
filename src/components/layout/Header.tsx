@@ -3,21 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Home, Layers, Briefcase, Users, Mail } from "lucide-react";
+import { Menu } from "lucide-react";
 import { headerNavItems, primaryNavCta } from "@/content/navigation";
 import { OddlyyyLogo } from "@/components/ui";
 import { LimelightNav, type NavItem as LimelightNavItem } from "@/components/ui/limelight-nav";
 import ShinyButton from "@/components/ui/shiny-button";
 import { MobileMenu } from "./MobileMenu";
 import { cn } from "@/lib/utils";
-
-const NAV_ICONS: Record<string, React.ReactElement<{ className?: string }>> = {
-  "/": <Home />,
-  "/services": <Layers />,
-  "/work": <Briefcase />,
-  "/about": <Users />,
-  "/contact": <Mail />,
-};
 
 export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -36,7 +28,6 @@ export const Header: React.FC = () => {
     id: item.href,
     href: item.href,
     label: item.label,
-    icon: NAV_ICONS[item.href] ?? <Layers />,
   }));
 
   useEffect(() => {

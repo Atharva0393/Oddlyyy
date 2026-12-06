@@ -111,7 +111,7 @@ export function StudioLab() {
                 className="mt-4 font-display text-5xl uppercase tracking-[-0.02em] leading-[0.92] text-[#2B1810] sm:text-6xl lg:text-[4.25rem]"
               >
                 FROM IDEA TO{" "}
-                <span className="mt-1 inline-block rounded-full bg-[#F4B99D] px-4 py-0.5 font-serif italic font-normal lowercase text-[#771D14] ring-1 ring-[#771D14]/20">
+                <span className="mt-1 inline-block rounded-full bg-[#F4B99D] px-4 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#771D14] ring-1 ring-[#771D14]/20">
                   impact.
                 </span>
               </h2>

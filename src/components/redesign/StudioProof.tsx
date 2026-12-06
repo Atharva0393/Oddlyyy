@@ -74,7 +74,7 @@ export function StudioProof() {
             >
               <span className="flex flex-wrap items-center gap-3 sm:gap-4 text-[clamp(2.85rem,7.2vw,5.4rem)] lg:text-[4.75rem] xl:text-[5.5rem]">
                 <span>WE MAKE</span>
-                <span className="inline-flex items-center justify-center rounded-full bg-[#D53F2D] px-5 py-1 md:px-7 md:py-1.5 font-serif italic font-normal lowercase tracking-[-0.02em] text-[#FFF8EC] shadow-[0_12px_32px_rgba(119,29,20,0.20)] text-[clamp(2.1rem,5.5vw,3.9rem)] lg:text-[3.5rem] xl:text-[4.1rem]">
+                <span className="inline-flex items-center justify-center rounded-full bg-[#D53F2D] px-5 py-1 md:px-7 md:py-1.5 font-serif italic font-semibold tracking-[-0.02em] lowercase tracking-[-0.02em] text-[#FFF8EC] shadow-[0_12px_32px_rgba(119,29,20,0.20)] text-[clamp(2.1rem,5.5vw,3.9rem)] lg:text-[3.5rem] xl:text-[4.1rem]">
                   digital
                 </span>
               </span>

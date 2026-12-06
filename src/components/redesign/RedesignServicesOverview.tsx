@@ -253,7 +253,7 @@ export const RedesignServicesOverview: React.FC = () => {
         headline={
           <>
             NOT SURE WHICH{" "}
-            <span className="font-serif italic font-normal lowercase text-[#D53F2D] underline decoration-[#E76A5C] decoration-2 underline-offset-[8px]">
+            <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#D53F2D] underline decoration-[#E76A5C] decoration-2 underline-offset-[8px]">
               discipline fits?
             </span>
           </>
