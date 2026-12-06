@@ -70,9 +70,9 @@ export function WorkDeck() {
               id="work-deck-heading"
               className="font-display text-[clamp(1.65rem,2.75vw,2.65rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#480B20]"
             >
-              CRAFTED TO{" "}
+              IDEAS MADE{" "}
               <span className="inline-block rounded-full bg-[#D90832] px-3 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF3DF] sm:px-3.5">
-                be remembered.
+                real.
               </span>
             </h2>
           </div>
