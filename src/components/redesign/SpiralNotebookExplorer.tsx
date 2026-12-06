@@ -414,7 +414,6 @@ export function SpiralNotebookExplorer({
   const prefersReduced = useReducedMotion();
   const activeService = services[activeIndex] ?? services[0];
   const formattedNum = activeService.num.padStart(2, "0");
-  const totalFormatted = String(services.length).padStart(2, "0");
 
   return (
     <div
@@ -509,27 +508,9 @@ export function SpiralNotebookExplorer({
               style={{ transformOrigin: "top center" }}
               className="relative z-10 flex min-h-[375px] flex-col justify-between p-5 pt-3 sm:min-h-[410px] sm:p-7 sm:pt-4"
             >
-              {/* Top Page Metadata + Cherry Riot Stamp */}
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#480B20]/12 pb-3">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#D90832]">
-                      PAGE {formattedNum} / {totalFormatted}
-                    </span>
-                    <span className="hidden h-3 w-px bg-[#480B20]/20 sm:inline-block" />
-                    <span className="hidden font-accent text-base text-[#D90832] sm:inline-block">
-                      {activeService.note}
-                    </span>
-                  </div>
-
-                  {/* Bold Cherry Riot rubber stamp */}
-                  <span className="inline-flex -rotate-2 items-center rounded-md border-2 border-[#D90832] bg-[#D90832]/10 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#D90832]">
-                    {activeService.stamp}
-                  </span>
-                </div>
-
                 {/* Main Page Content: Two-column landscape notebook spread */}
-                <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-12 md:items-stretch">
+                <div className="mt-2 grid grid-cols-1 gap-5 md:grid-cols-12 md:items-stretch">
                   {/* Left: Number, Title, Description, Tags */}
                   <div className="flex flex-col justify-between md:col-span-7">
                     <div>
