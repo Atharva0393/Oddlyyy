@@ -42,17 +42,17 @@ export type ShinyButtonSize = "xs" | "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ShinyButtonVariant, string> = {
   cream:
-    "bg-[#FFF3DF]/75 text-[#480B20] border border-[#480B20]/15 hover:bg-[#FFF3DF]/92",
+    "bg-[#FFF3DF]/80 text-[#480B20] border border-[#480B20]/15 hover:bg-[#FFF3DF]/95",
   ivory:
-    "bg-[#FFF3DF]/75 text-[#480B20] border border-[#480B20]/15 hover:bg-[#FFF3DF]/92",
+    "bg-[#FFF3DF]/80 text-[#480B20] border border-[#480B20]/15 hover:bg-[#FFF3DF]/95",
   cherry:
-    "bg-[#D90832]/88 text-[#FFF3DF] border border-[#FFF3DF]/25 hover:bg-[#FF414D]/92",
+    "bg-[#D90832]/90 text-[#FFF3DF] border border-[#FFF3DF]/25 hover:bg-[#FF414D]/95",
   blue:
-    "bg-[#D90832]/88 text-[#FFF3DF] border border-[#FFF3DF]/25 hover:bg-[#FF414D]/92",
+    "bg-[#D90832]/90 text-[#FFF3DF] border border-[#FFF3DF]/25 hover:bg-[#FF414D]/95",
   dark:
-    "bg-[#480B20]/90 text-[#FFF3DF] border border-[#FFF3DF]/22 hover:bg-[#480B20]",
+    "bg-[#480B20]/90 text-[#FFF3DF] border border-[#FFF3DF]/25 hover:bg-[#480B20]",
   ghost:
-    "bg-[#FFC19D]/70 text-[#480B20] border border-[#480B20]/15 hover:bg-[#FFC19D]/90",
+    "bg-[#FFC19D]/75 text-[#480B20] border border-[#480B20]/15 hover:bg-[#FFC19D]/90",
 };
 
 const SIZE_CLASSES: Record<ShinyButtonSize, string> = {
