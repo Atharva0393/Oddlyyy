@@ -126,17 +126,17 @@ const MiniatureFigure: React.FC<MiniatureFigureProps> = ({
         <>
           <mesh position={[-0.06, 0.2, 0]} castShadow>
             <cylinderGeometry args={[0.042, 0.036, 0.4, 12]} />
-            <meshStandardMaterial color="#30231F" roughness={0.75} />
+            <meshStandardMaterial color="#480B20" roughness={0.75} />
           </mesh>
           <mesh position={[0.06, 0.2, 0]} castShadow>
             <cylinderGeometry args={[0.042, 0.036, 0.4, 12]} />
-            <meshStandardMaterial color="#30231F" roughness={0.75} />
+            <meshStandardMaterial color="#480B20" roughness={0.75} />
           </mesh>
         </>
       ) : (
         <mesh position={[0, 0.26, 0.08]} castShadow>
           <boxGeometry args={[0.18, 0.08, 0.22]} />
-          <meshStandardMaterial color="#30231F" roughness={0.75} />
+          <meshStandardMaterial color="#480B20" roughness={0.75} />
         </mesh>
       )}
 
@@ -153,7 +153,7 @@ const MiniatureFigure: React.FC<MiniatureFigureProps> = ({
       <mesh position={[0, baseY + 0.59, 0]}>
         <torusGeometry args={[0.075, 0.018, 8, 16]} />
         <meshStandardMaterial
-          color={accentShirt ? "#FFF8EC" : studioConfig.accentColor}
+          color={accentShirt ? "#FFF3DF" : studioConfig.accentColor}
           roughness={0.5}
         />
       </mesh>
@@ -170,7 +170,7 @@ const MiniatureFigure: React.FC<MiniatureFigureProps> = ({
       {/* Architectural Head */}
       <mesh ref={headRef} position={[0, baseY + 0.7, 0]} castShadow>
         <sphereGeometry args={[0.085, 16, 16]} />
-        <meshStandardMaterial color="#FFF8EC" roughness={0.55} />
+        <meshStandardMaterial color="#FFF3DF" roughness={0.55} />
       </mesh>
     </HotspotGroup>
   );
@@ -329,7 +329,7 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
             <mesh position={[0, 0.9, 1.25]}>
               <boxGeometry args={[0.035, 0.42, 1.65]} />
               <meshPhysicalMaterial
-                color="#FFF8EC"
+                color="#FFF3DF"
                 roughness={0.22}
                 metalness={0.05}
                 transparent
@@ -396,13 +396,13 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
         >
           <mesh castShadow>
             <boxGeometry args={[0.72, 0.46, 0.04]} />
-            <meshStandardMaterial color="#30231F" roughness={0.35} metalness={0.4} />
+            <meshStandardMaterial color="#480B20" roughness={0.35} metalness={0.4} />
           </mesh>
           <mesh position={[0, 0, 0.024]}>
             <planeGeometry args={[0.64, 0.38]} />
             <meshStandardMaterial
-              color="#FFF8EC"
-              emissive="#FFF4E8"
+              color="#FFF3DF"
+              emissive="#FFF3DF"
               emissiveIntensity={activeDepartment === 0 ? 0.35 : 0.15}
             />
           </mesh>
@@ -423,7 +423,7 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
 
         {/* Animated Rearranging Colour Swatches */}
         <group ref={swatchesRef} position={[0.42, 0, 1.62]}>
-          {[studioConfig.accentColor, "#F4B99D", "#30231F"].map((col, idx) => (
+          {[studioConfig.accentColor, "#FFC19D", "#480B20"].map((col, idx) => (
             <mesh key={idx} position={[(idx - 1) * 0.12, 0.58, 0]} castShadow>
               <boxGeometry args={[0.09, 0.12, 0.02]} />
               <meshStandardMaterial color={col} roughness={0.45} />
@@ -441,7 +441,7 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
             <coneGeometry args={[0.09, 0.12, 14]} />
             <meshStandardMaterial
               color={studioConfig.accentColor}
-              emissive="#FFF4E8"
+              emissive="#FFF3DF"
               emissiveIntensity={0.25}
             />
           </mesh>
@@ -493,13 +493,13 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
           <group position={[-0.36, 0, 0.04]} rotation={[0, 0.18, 0]}>
             <mesh castShadow>
               <boxGeometry args={[0.6, 0.4, 0.035]} />
-              <meshStandardMaterial color="#30231F" roughness={0.35} />
+              <meshStandardMaterial color="#480B20" roughness={0.35} />
             </mesh>
             <mesh position={[0, 0, 0.02]}>
               <planeGeometry args={[0.54, 0.34]} />
               <meshStandardMaterial
-                color="#FFF8EC"
-                emissive="#FFF4E8"
+                color="#FFF3DF"
+                emissive="#FFF3DF"
                 emissiveIntensity={activeDepartment === 1 ? 0.35 : 0.12}
               />
             </mesh>
@@ -517,13 +517,13 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
           <group position={[0.36, 0, 0.04]} rotation={[0, -0.18, 0]}>
             <mesh castShadow>
               <boxGeometry args={[0.6, 0.4, 0.035]} />
-              <meshStandardMaterial color="#30231F" roughness={0.35} />
+              <meshStandardMaterial color="#480B20" roughness={0.35} />
             </mesh>
             <mesh position={[0, 0, 0.02]}>
               <planeGeometry args={[0.54, 0.34]} />
               <meshStandardMaterial
-                color="#2B1810"
-                emissive="#771D14"
+                color="#480B20"
+                emissive="#480B20"
                 emissiveIntensity={activeDepartment === 1 ? 0.25 : 0.1}
               />
             </mesh>
@@ -531,7 +531,7 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
               <mesh key={idx} position={[-0.06, y, 0.024]}>
                 <planeGeometry args={[0.32 - idx * 0.05, 0.025]} />
                 <meshStandardMaterial
-                  color={idx === 1 ? studioConfig.accentColor : "#F4B99D"}
+                  color={idx === 1 ? studioConfig.accentColor : "#FFC19D"}
                 />
               </mesh>
             ))}
@@ -588,7 +588,7 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
         >
           <mesh position={[0, 0.04, 0]} castShadow>
             <cylinderGeometry args={[0.14, 0.16, 0.08, 16]} />
-            <meshStandardMaterial color="#30231F" roughness={0.4} metalness={0.5} />
+            <meshStandardMaterial color="#480B20" roughness={0.4} metalness={0.5} />
           </mesh>
           <group ref={robotArmRef} position={[0, 0.1, 0]}>
             <mesh position={[0, 0.14, 0]} castShadow>
@@ -631,7 +631,7 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
           <mesh ref={dataPulseRef} position={[0, 0.66, 0.12]}>
             <sphereGeometry args={[0.032, 10, 10]} />
             <meshStandardMaterial
-              color="#FFF8EC"
+              color="#FFF3DF"
               emissive={studioConfig.accentColor}
               emissiveIntensity={1.1}
             />
@@ -682,12 +682,12 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
           <group ref={phoneProtoRef} position={[0, 0.74, 0]}>
             <mesh castShadow>
               <boxGeometry args={[0.2, 0.38, 0.03]} />
-              <meshStandardMaterial color="#30231F" roughness={0.3} metalness={0.5} />
+              <meshStandardMaterial color="#480B20" roughness={0.3} metalness={0.5} />
             </mesh>
             <mesh position={[0, 0, 0.018]}>
               <planeGeometry args={[0.16, 0.32]} />
               <meshStandardMaterial
-                color="#FFF8EC"
+                color="#FFF3DF"
                 emissive={studioConfig.accentColor}
                 emissiveIntensity={activeDepartment === 3 ? 0.3 : 0.12}
               />
@@ -707,7 +707,7 @@ export const MiniatureStudioModel: React.FC<MiniatureStudioModelProps> = ({
           </mesh>
           <mesh position={[0, 0, 0.015]}>
             <planeGeometry args={[0.36, 0.24]} />
-            <meshStandardMaterial color="#FFF8EC" />
+            <meshStandardMaterial color="#FFF3DF" />
           </mesh>
         </group>
 

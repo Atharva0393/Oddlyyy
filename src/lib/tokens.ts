@@ -4,54 +4,54 @@
  */
 
 export const colors = {
-  // Primary Background & 7-Shade Beige-to-Red System
+  // Primary Cherry Riot 5-Colour System
   palette: {
-    beige: "#FFF4E8",
-    peachSoft: "#F4B99D",
-    peachWarm: "#F19A7F",
-    coral: "#E76A5C",
-    red: "#D53F2D",
-    brick: "#A82D1E",
-    burgundy: "#771D14",
+    beige: "#FFF3DF",
+    peachSoft: "#FFC19D",
+    peachWarm: "#FFC19D",
+    coral: "#FF414D",
+    red: "#D90832",
+    brick: "#FF414D",
+    burgundy: "#480B20",
   },
   cream: {
-    DEFAULT: "#FFF4E8",
-    50: "#FFF6EC",
-    100: "#FFF4E8",
-    200: "#F4B99D",
-    300: "#F19A7F",
+    DEFAULT: "#FFF3DF",
+    50: "#FFF3DF",
+    100: "#FFF3DF",
+    200: "#FFC19D",
+    300: "#FFC19D",
   },
-  // Primary Dark (Deep Warm Espresso Typography)
+  // Primary Dark (Black Cherry Typography)
   ink: {
-    DEFAULT: "#2B1810",
-    pure: "#2B1810",
-    800: "#3B2218",
-    300: "#633C2E",
-    200: "#8C5D4C",
-    100: "#F4B99D",
-    50: "#FFF6EC",
+    DEFAULT: "#480B20",
+    pure: "#480B20",
+    800: "#480B20",
+    300: "rgba(72, 11, 32, 0.78)",
+    200: "rgba(72, 11, 32, 0.6)",
+    100: "#FFC19D",
+    50: "#FFF3DF",
   },
-  // Primary Accent (Signature Red, Deep Brick, Burgundy)
+  // Primary Accent (Cherry Red & Poppy)
   terracotta: {
-    DEFAULT: "#D53F2D",
-    hover: "#A82D1E",
-    active: "#771D14",
-    light: "#E76A5C",
-    muted: "rgba(213, 63, 45, 0.14)",
+    DEFAULT: "#D90832",
+    hover: "#FF414D",
+    active: "#480B20",
+    light: "#FF414D",
+    muted: "rgba(217, 8, 50, 0.14)",
   },
-  // Secondary Accent (Soft & Warm Peach)
+  // Secondary Accent (Peach)
   lavender: {
-    DEFAULT: "#F4B99D",
-    hover: "#F19A7F",
-    tint: "rgba(244, 185, 157, 0.45)",
-    dark: "#A82D1E",
+    DEFAULT: "#FFC19D",
+    hover: "#FF414D",
+    tint: "rgba(255, 193, 157, 0.45)",
+    dark: "#480B20",
   },
-  // Supporting Background (Warm Beige)
+  // Supporting Background (Vanilla)
   mint: {
-    DEFAULT: "#FFF4E8",
-    hover: "#F4B99D",
-    tint: "rgba(255, 244, 232, 0.5)",
-    dark: "#2B1810",
+    DEFAULT: "#FFF3DF",
+    hover: "#FFC19D",
+    tint: "rgba(255, 243, 223, 0.5)",
+    dark: "#480B20",
   },
 } as const;
 
@@ -81,13 +81,13 @@ export const radii = {
 } as const;
 
 export const shadows = {
-  sm: "0 2px 8px -2px rgba(32, 32, 40, 0.06)",
-  md: "0 6px 20px -4px rgba(32, 32, 40, 0.08)",
-  lg: "0 16px 36px -8px rgba(32, 32, 40, 0.12)",
-  offsetSm: "2px 2px 0px #202028",
-  offsetMd: "4px 4px 0px #202028",
-  offsetLg: "6px 6px 0px #202028",
-  offsetTerracotta: "4px 4px 0px #A04C34",
+  sm: "0 2px 8px -2px rgba(72, 11, 32, 0.06)",
+  md: "0 6px 20px -4px rgba(72, 11, 32, 0.08)",
+  lg: "0 16px 36px -8px rgba(72, 11, 32, 0.12)",
+  offsetSm: "2px 2px 0px #480B20",
+  offsetMd: "4px 4px 0px #480B20",
+  offsetLg: "6px 6px 0px #480B20",
+  offsetTerracotta: "4px 4px 0px #D90832",
 } as const;
 
 export const containers = {

@@ -108,7 +108,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
   );
 
   const cardContent = (
-    <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-[#FFF6EC] shadow-[0_24px_60px_rgba(119,29,20,0.24)] ring-1 ring-[#2B1810]/20 transition-all duration-500 hover:ring-2 hover:ring-[#2B1810] hover:shadow-[0_28px_75px_rgba(119,29,20,0.34)]">
+    <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-[#FFF3DF] shadow-[0_24px_60px_rgba(72, 11, 32,0.24)] ring-1 ring-[#480B20]/20 transition-all duration-500 hover:ring-2 hover:ring-[#480B20] hover:shadow-[0_28px_75px_rgba(72, 11, 32,0.34)]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={card.item.src}
@@ -116,19 +116,19 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
         draggable={false}
         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#2B1810]/90 via-[#2B1810]/15 to-transparent flex items-end justify-between gap-2 p-4 sm:p-5">
+      <div className="absolute inset-0 bg-gradient-to-t from-[#480B20]/90 via-[#480B20]/15 to-transparent flex items-end justify-between gap-2 p-4 sm:p-5">
         <div>
           {card.item.category && (
-            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#FFF4E8] mb-1">
+            <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-[#FFF3DF] mb-1">
               {card.item.category}
             </span>
           )}
-          <span className="font-display text-base sm:text-lg uppercase tracking-wide text-[#FFF6EC] drop-shadow-md">
+          <span className="font-display text-base sm:text-lg uppercase tracking-wide text-[#FFF3DF] drop-shadow-md">
             {card.item.title}
           </span>
         </div>
         {card.item.href && (
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF4E8] text-[#2B1810] transition-transform duration-300 group-hover:scale-110">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF3DF] text-[#480B20] transition-transform duration-300 group-hover:scale-110">
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         )}
@@ -167,7 +167,7 @@ export interface PerspectiveTunnelHeroProps {
 
 /**
  * Scroll-driven 3D Z-space perspective tunnel showcase for the Oddlyyy Work page.
- * Styled in Tidal (#FFF4E8), Gallery (#FFFFFF), Lavender Rose (#F4B99D), and Mulberry Wood (#2B1810).
+ * Styled in Tidal (#FFF3DF), Gallery (#FFFFFF), Lavender Rose (#FFC19D), and Mulberry Wood (#480B20).
  */
 export default function PerspectiveTunnelHero({
   items = DEFAULT_ITEMS,
@@ -241,22 +241,22 @@ export default function PerspectiveTunnelHero({
     return (
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#2B1810]">
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#480B20]">
             {eyebrow}
           </p>
-          <h1 className="mt-3 font-display text-6xl uppercase tracking-[-0.02em] text-[#2B1810] sm:text-7xl">
+          <h1 className="mt-3 font-display text-6xl uppercase tracking-[-0.02em] text-[#480B20] sm:text-7xl">
             {headlineTop}{" "}
-            <span className="inline-block rounded-full bg-[#D53F2D] px-5 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF4E8]">
+            <span className="inline-block rounded-full bg-[#D90832] px-5 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF3DF]">
               {headlineAccent}
             </span>
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-[#2B1810]/80">
+          <p className="mx-auto mt-4 max-w-xl text-base text-[#480B20]/80">
             {subtitle}
           </p>
         </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <div key={item.title} className="aspect-[4/5] overflow-hidden rounded-2xl border border-[#2B1810]/20 bg-[#FFF6EC]">
+            <div key={item.title} className="aspect-[4/5] overflow-hidden rounded-2xl border border-[#480B20]/20 bg-[#FFF3DF]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={item.src} alt={item.title} className="h-full w-full object-cover" />
             </div>
@@ -273,7 +273,7 @@ export default function PerspectiveTunnelHero({
       className="relative h-[320vh] w-full bg-transparent"
     >
       <div
-        className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(255,246,236,0.75)_0%,rgba(255,244,232,0.92)_62%,rgba(244,185,157,0.35)_100%)] text-[#2B1810] select-none"
+        className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_45%,rgba(255, 243, 223,0.75)_0%,rgba(255, 243, 223,0.92)_62%,rgba(255, 193, 157,0.35)_100%)] text-[#480B20] select-none"
         style={{
           perspective: stage.isMobile ? "900px" : "1200px",
           transformStyle: "preserve-3d",
@@ -284,19 +284,19 @@ export default function PerspectiveTunnelHero({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-45"
           style={{
-            backgroundImage: "radial-gradient(rgba(119,29,20,0.22) 1px, transparent 1px)",
+            backgroundImage: "radial-gradient(rgba(72, 11, 32,0.22) 1px, transparent 1px)",
             backgroundSize: "28px 28px",
             maskImage: "radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 100%)",
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(244,185,157,0.28)_0%,transparent_65%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255, 193, 157,0.28)_0%,transparent_65%)]"
         />
 
         {/* Depth Ring Guides */}
-        <div className="pointer-events-none absolute h-[48vmin] w-[48vmin] rounded-full border border-[#2B1810]/15" />
-        <div className="pointer-events-none absolute h-[76vmin] w-[76vmin] rounded-full border border-dashed border-[#2B1810]/20" />
+        <div className="pointer-events-none absolute h-[48vmin] w-[48vmin] rounded-full border border-[#480B20]/15" />
+        <div className="pointer-events-none absolute h-[76vmin] w-[76vmin] rounded-full border border-dashed border-[#480B20]/20" />
 
         {/* Central Anchor Typography */}
         <motion.div
@@ -304,17 +304,17 @@ export default function PerspectiveTunnelHero({
           className="pointer-events-none relative z-10 flex max-w-2xl flex-col items-center px-6 text-center"
         >
           {eyebrow ? (
-            <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.34em] text-[#2B1810]">
+            <p className="mb-4 font-mono text-[11px] font-bold uppercase tracking-[0.34em] text-[#480B20]">
               {eyebrow}
             </p>
           ) : null}
-          <h1 className="font-display text-6xl uppercase tracking-[-0.02em] leading-[0.9] text-[#2B1810] sm:text-7xl md:text-8xl">
+          <h1 className="font-display text-6xl uppercase tracking-[-0.02em] leading-[0.9] text-[#480B20] sm:text-7xl md:text-8xl">
             {headlineTop}{" "}
-            <span className="mt-2 inline-block rounded-full bg-[#D53F2D] px-6 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF4E8] shadow-[0_12px_32px_rgba(119,29,20,0.22)]">
+            <span className="mt-2 inline-block rounded-full bg-[#D90832] px-6 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF3DF] shadow-[0_12px_32px_rgba(72, 11, 32,0.22)]">
               {headlineAccent}
             </span>
           </h1>
-          <p className="mt-5 max-w-[40ch] text-sm font-medium leading-relaxed text-[#2B1810]/80 sm:text-base">
+          <p className="mt-5 max-w-[40ch] text-sm font-medium leading-relaxed text-[#480B20]/80 sm:text-base">
             {subtitle}
           </p>
         </motion.div>
@@ -322,10 +322,10 @@ export default function PerspectiveTunnelHero({
         {/* Scroll Prompt */}
         <motion.div
           style={{ opacity: promptOpacity }}
-          className="pointer-events-none absolute bottom-8 z-20 flex flex-col items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#2B1810]"
+          className="pointer-events-none absolute bottom-8 z-20 flex flex-col items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#480B20]"
         >
           <span>Scroll to Explore</span>
-          <div className="h-6 w-px bg-gradient-to-b from-[#2B1810] to-transparent" />
+          <div className="h-6 w-px bg-gradient-to-b from-[#480B20] to-transparent" />
         </motion.div>
 
         {/* 3D Z-Space Plane */}

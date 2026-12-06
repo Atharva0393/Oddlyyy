@@ -289,7 +289,7 @@ function OddMark() {
       role="img"
     >
       <path d={logoData.letters} fill="currentColor" fillRule="evenodd" />
-      <path d={logoData.dot} fill="#D53F2D" fillRule="evenodd" />
+      <path d={logoData.dot} fill="#D90832" fillRule="evenodd" />
     </svg>
   )
 }
@@ -485,7 +485,7 @@ const CSS =
   ".tpf-bub:hover b,.tpf-bub:focus-visible b{max-width:8em;opacity:1}" +
   ".tpf-word{display:block;overflow:hidden;padding:0 .04em;line-height:.98;max-width:min(90cqw,680px);margin:0 auto;text-decoration:none}" +
   ".tpf-word-inner{display:block;width:100%;transition:transform 1s var(--ease) .5s}" +
-  ".tpf-brand-svg{display:block;width:100%;height:auto;max-height:140px;filter:drop-shadow(0 2px 6px rgba(32,32,40,0.06))}" +
+  ".tpf-brand-svg{display:block;width:100%;height:auto;max-height:140px;filter:drop-shadow(0 2px 6px rgba(72, 11, 32,0.06))}" +
   ".tpf:not(.s3) .tpf-word-inner{transform:translateY(125%);transition-delay:0s}" +
   ".tpf-side{top:76%;display:grid;justify-items:center;gap:max(10px,1.9cqmin);font-size:max(13px,2.1cqmin);transform:translateX(-50%)}" +
   ".tpf-side .tpf-ico{width:1.35em;height:1.35em;transition:transform .35s var(--ease)}" +
@@ -588,11 +588,11 @@ export default function PushpinTearFooter({
   copyright = "© 2026 Oddlyyy. All rights reserved.",
   credit = "",
   handle = { label: "@oddlyyy.studio", href: "/contact" },
-  sheet = "#F4B99D",
-  paper = "#FFF6EC",
-  sheetInk = "#2B1810",
-  paperInk = "#2B1810",
-  pinColor = "#D53F2D",
+  sheet = "#FFC19D",
+  paper = "#FFF3DF",
+  sheetInk = "#480B20",
+  paperInk = "#480B20",
+  pinColor = "#D90832",
   seed = 23,
   height = "100svh",
   fontSans = 'var(--font-primary), system-ui, sans-serif',
@@ -869,16 +869,16 @@ export default function PushpinTearFooter({
   }
 
   // ---- colours ----------------------------------------------------------------
-  const pinBase = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(pinColor) ? pinColor : "#D53F2D"
+  const pinBase = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(pinColor) ? pinColor : "#D90832"
   // flaps are the back of the sheet: warm off-white / light beige paper
-  const flapBase = mixHex(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(paper) ? paper : "#FFF6EC", "#FFF4E8", 0.45)
+  const flapBase = mixHex(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(paper) ? paper : "#FFF3DF", "#FFF3DF", 0.45)
   const vars = {
     height: typeof height === "number" ? height + "px" : height,
     "--tpf-sheet": sheet,
     "--tpf-paper": paper,
     "--tpf-on-sheet": sheetInk,
     "--tpf-on-paper": paperInk ?? sheetInk,
-    "--tpf-rim": mixHex(flapBase, "#FFF6EC", 0.55),
+    "--tpf-rim": mixHex(flapBase, "#FFF3DF", 0.55),
     "--tpf-sans": fontSans,
   } as React.CSSProperties
 
@@ -896,12 +896,12 @@ export default function PushpinTearFooter({
         <defs>
           <radialGradient id={uid + "v"} cx=".5" cy=".78" r=".75">
             <stop offset=".45" stopColor="#fff" stopOpacity="0" />
-            <stop offset="1" stopColor="#771D14" stopOpacity=".07" />
+            <stop offset="1" stopColor="#480B20" stopOpacity=".07" />
           </radialGradient>
           <linearGradient id={uid + "l"} x1="0" y1="0" x2=".35" y2="1">
             <stop offset="0" stopColor="#fff" stopOpacity=".13" />
             <stop offset=".55" stopColor="#fff" stopOpacity="0" />
-            <stop offset="1" stopColor="#2B1810" stopOpacity=".12" />
+            <stop offset="1" stopColor="#480B20" stopOpacity=".12" />
           </linearGradient>
           {grain && (
             <pattern id={uid + "g"} width="160" height="160" patternUnits="userSpaceOnUse">
@@ -909,16 +909,16 @@ export default function PushpinTearFooter({
             </pattern>
           )}
           <filter id={uid + "d"} x="-5%" y="-5%" width="110%" height="120%">
-            <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#2B1810" floodOpacity=".2" />
+            <feDropShadow dx="0" dy="3" stdDeviation="3.5" floodColor="#480B20" floodOpacity=".2" />
           </filter>
           <filter id={uid + "f"} x="-30%" y="-30%" width="160%" height="170%">
-            <feDropShadow dx="-2" dy="4" stdDeviation="4" floodColor="#2B1810" floodOpacity=".18" />
+            <feDropShadow dx="-2" dy="4" stdDeviation="4" floodColor="#480B20" floodOpacity=".18" />
           </filter>
           {Array.from({ length: FLAPS * 2 }, (_, k) => (
             <linearGradient key={k} id={uid + "fg" + k} ref={(el) => { gradRefs.current[k] = el }} gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor={mixHex(flapBase, "#771D14", 0.22)} />
-              <stop offset=".5" stopColor={mixHex(flapBase, "#771D14", 0.06)} />
-              <stop offset="1" stopColor="#FFF6EC" />
+              <stop offset="0" stopColor={mixHex(flapBase, "#480B20", 0.22)} />
+              <stop offset=".5" stopColor={mixHex(flapBase, "#480B20", 0.06)} />
+              <stop offset="1" stopColor="#FFF3DF" />
             </linearGradient>
           ))}
           <path id={uid + "s"} ref={sheetRef} />
@@ -1065,7 +1065,7 @@ export default function PushpinTearFooter({
                 aria-label="oddlyyy."
               >
                 <path d={logoData.letters} fill="currentColor" fillRule="evenodd" />
-                <path d={logoData.dot} fill="#D53F2D" fillRule="evenodd" />
+                <path d={logoData.dot} fill="#D90832" fillRule="evenodd" />
               </svg>
             ) : (
               <span>{brand}</span>

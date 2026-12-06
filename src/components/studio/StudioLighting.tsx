@@ -14,7 +14,7 @@ export const StudioLighting: React.FC<StudioLightingProps> = ({ isMobile }) => {
         <Lightformer
           form="rect"
           intensity={2.1}
-          color="#FFF8EC"
+          color="#FFF3DF"
           position={[5, 6, 5]}
           scale={[8, 5, 1]}
           target={[0, 0, 0]}
@@ -22,7 +22,7 @@ export const StudioLighting: React.FC<StudioLightingProps> = ({ isMobile }) => {
         <Lightformer
           form="rect"
           intensity={1.3}
-          color="#F4B99D"
+          color="#FFC19D"
           position={[-6, 3, 2]}
           scale={[6, 4, 1]}
           target={[0, 0, 0]}
@@ -38,13 +38,13 @@ export const StudioLighting: React.FC<StudioLightingProps> = ({ isMobile }) => {
       </Environment>
 
       {/* Soft warm architectural illumination */}
-      <ambientLight intensity={0.72} color="#FFF8EC" />
+      <ambientLight intensity={0.72} color="#FFF3DF" />
 
       {/* Warm directional key light */}
       <directionalLight
         position={[5.5, 8.5, 6.5]}
         intensity={1.45}
-        color="#FFF8EC"
+        color="#FFF3DF"
         castShadow={!isMobile}
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
@@ -61,7 +61,7 @@ export const StudioLighting: React.FC<StudioLightingProps> = ({ isMobile }) => {
       <directionalLight
         position={[-5, 3.5, -4]}
         intensity={0.55}
-        color="#F4B99D"
+        color="#FFC19D"
       />
 
       {/* Active foreground department warm accent spotlight */}
@@ -70,7 +70,7 @@ export const StudioLighting: React.FC<StudioLightingProps> = ({ isMobile }) => {
         angle={0.48}
         penumbra={0.85}
         intensity={1.35}
-        color="#FFF8EC"
+        color="#FFF3DF"
         distance={14}
       />
 
@@ -82,7 +82,7 @@ export const StudioLighting: React.FC<StudioLightingProps> = ({ isMobile }) => {
         blur={2.2}
         far={3.5}
         resolution={isMobile ? 256 : 512}
-        color="#2B1810"
+        color="#480B20"
       />
     </>
   );

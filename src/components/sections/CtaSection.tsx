@@ -88,12 +88,12 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="relative max-w-4xl mx-auto rounded-2xl sm:rounded-3xl lg:rounded-[32px] border-[2.5px] sm:border-[3px] border-ink bg-[#FFF8EF] overflow-hidden shadow-[0_8px_0_0_#202028] sm:shadow-[0_10px_0_0_#202028]"
+        className="relative max-w-4xl mx-auto rounded-2xl sm:rounded-3xl lg:rounded-[32px] border-[2.5px] sm:border-[3px] border-ink bg-[#FFF3DF] overflow-hidden shadow-[0_8px_0_0_#480B20] sm:shadow-[0_10px_0_0_#480B20]"
       >
         {/* =========================================================================
             TOP SECTION : CREAM MESSAGE / INVITATION SECTION
             ========================================================================= */}
-        <div className="relative bg-[#FFF8EF] px-5 pt-6 pb-4 sm:px-8 sm:pt-8 sm:pb-5 lg:px-10 lg:pt-9 lg:pb-6 z-20">
+        <div className="relative bg-[#FFF3DF] px-5 pt-6 pb-4 sm:px-8 sm:pt-8 sm:pb-5 lg:px-10 lg:pt-9 lg:pb-6 z-20">
           {/* Subtle Paper Grain */}
           <div
             className="absolute inset-0 bg-noise opacity-10 pointer-events-none"
@@ -104,7 +104,7 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
           {(eyebrow || annotation) && (
             <div className="relative z-10 flex flex-wrap items-center justify-center gap-2.5 pb-2">
               {eyebrow && (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-[#FFF8EF] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider select-none shadow-sm">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-[#FFF3DF] font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider select-none shadow-sm">
                   <span className="w-2 h-2 rounded-full bg-terracotta animate-pulse" />
                   <span>{eyebrow}</span>
                 </div>
@@ -225,7 +225,7 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
         {/* =========================================================================
             TRANSITION: Scalloped Wavy Paper Edge (Cream scallops pointing downward)
             ========================================================================= */}
-        <div className="w-full h-5 sm:h-5.5 lg:h-6 overflow-hidden pointer-events-none relative z-15 -mt-[1px] bg-[#A04C34]">
+        <div className="w-full h-5 sm:h-5.5 lg:h-6 overflow-hidden pointer-events-none relative z-15 -mt-[1px] bg-[#D90832]">
           <svg className="w-full h-full" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <pattern
@@ -236,7 +236,7 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
               >
                 <path
                   d="M 0 0 L 0 8 Q 9 24 18 24 Q 27 24 36 8 L 36 0 Z"
-                  fill="#FFF8EF"
+                  fill="#FFF3DF"
                 />
               </pattern>
             </defs>
@@ -247,7 +247,7 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
         {/* =========================================================================
             BOTTOM SECTION : ODDLYYY TERRACOTTA INTERACTIVE CTA SECTION
             ========================================================================= */}
-        <div className="relative bg-[#A04C34] pt-6 pb-9 sm:pt-8 sm:pb-11 lg:pt-10 lg:pb-13 px-4 sm:px-6 overflow-hidden z-10">
+        <div className="relative bg-[#D90832] pt-6 pb-9 sm:pt-8 sm:pb-11 lg:pt-10 lg:pb-13 px-4 sm:px-6 overflow-hidden z-10">
           {/* Subtle Tactile Noise Grain */}
           <div
             className="absolute inset-0 bg-noise opacity-15 pointer-events-none"
@@ -259,8 +259,8 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
             className="absolute inset-0 pointer-events-none opacity-80"
             style={{
               backgroundImage: `
-                linear-gradient(to right, rgba(32, 32, 40, 0.18) 1.2px, transparent 1.2px),
-                linear-gradient(to bottom, rgba(32, 32, 40, 0.18) 1.2px, transparent 1.2px)
+                linear-gradient(to right, rgba(72, 11, 32, 0.18) 1.2px, transparent 1.2px),
+                linear-gradient(to bottom, rgba(72, 11, 32, 0.18) 1.2px, transparent 1.2px)
               `,
               backgroundSize: "46px 46px",
             }}
@@ -271,7 +271,7 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
           <div className="relative z-10 flex flex-col items-center justify-center gap-2.5 w-full px-4">
             <Link
               href={primaryButtonHref}
-              className="group relative inline-flex items-center justify-center rounded-full bg-[#FFF8EF] border-[2.5px] sm:border-[3px] border-ink shadow-[0_5px_0_0_#202028] hover:shadow-[0_8px_0_0_#202028] hover:-translate-y-1 active:translate-y-1 active:shadow-[0_2px_0_0_#202028] px-8 sm:px-11 lg:px-14 py-3 sm:py-3.5 lg:py-4 transition-all duration-200 select-none cursor-pointer text-center max-w-full"
+              className="group relative inline-flex items-center justify-center rounded-full bg-[#FFF3DF] border-[2.5px] sm:border-[3px] border-ink shadow-[0_5px_0_0_#480B20] hover:shadow-[0_8px_0_0_#480B20] hover:-translate-y-1 active:translate-y-1 active:shadow-[0_2px_0_0_#480B20] px-8 sm:px-11 lg:px-14 py-3 sm:py-3.5 lg:py-4 transition-all duration-200 select-none cursor-pointer text-center max-w-full"
             >
               <span className="font-retro text-xl sm:text-2xl lg:text-[32px] text-ink leading-none relative inline-block border-b-[2px] sm:border-b-[2.5px] border-ink pb-0.5 tracking-wide">
                 {displayButtonLabel}
@@ -281,7 +281,7 @@ export const CtaSection: React.FC<CtaSectionProps> = ({
             {secondaryButtonLabel && (
               <Link
                 href={secondaryButtonHref}
-                className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-primary font-semibold text-[#FFF8EF]/85 hover:text-[#FFF8EF] transition-colors underline underline-offset-4 decoration-[#FFF8EF]/40 hover:decoration-[#FFF8EF] select-none pt-1"
+                className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-primary font-semibold text-[#FFF3DF]/85 hover:text-[#FFF3DF] transition-colors underline underline-offset-4 decoration-[#FFF3DF]/40 hover:decoration-[#FFF3DF] select-none pt-1"
               >
                 <span>{secondaryButtonLabel}</span>
                 <span className="transition-transform group-hover:translate-x-0.5">&rarr;</span>

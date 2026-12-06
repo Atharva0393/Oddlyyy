@@ -63,7 +63,7 @@ export const CapabilityTicker: React.FC<CapabilityTickerProps> = ({ className })
     return (
       <div
         className={cn(
-          "w-full border-b border-[#222126]/12 bg-[#222126] text-[#F7F6F0] py-3.5 px-4",
+          "w-full border-b border-[#480B20]/12 bg-[#480B20] text-[#FFF3DF] py-3.5 px-4",
           className
         )}
         aria-label="Oddlyyy capabilities"
@@ -93,7 +93,7 @@ export const CapabilityTicker: React.FC<CapabilityTickerProps> = ({ className })
       onFocus={handlePause}
       onBlur={handleResume}
       className={cn(
-        "relative w-full overflow-hidden border-b border-[#222126]/12 bg-[#222126] text-[#F7F6F0] py-3.5 select-none",
+        "relative w-full overflow-hidden border-b border-[#480B20]/12 bg-[#480B20] text-[#FFF3DF] py-3.5 select-none",
         className
       )}
       aria-label="Oddlyyy capabilities"
@@ -108,7 +108,7 @@ export const CapabilityTicker: React.FC<CapabilityTickerProps> = ({ className })
             {CAPABILITIES.map((item, idx) => (
               <span
                 key={`${dupIndex}-${idx}`}
-                className="inline-flex items-center gap-4 px-4 sm:px-6 font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#F7F6F0]/90 whitespace-nowrap"
+                className="inline-flex items-center gap-4 px-4 sm:px-6 font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[#FFF3DF]/90 whitespace-nowrap"
               >
                 <span className="text-[#FFD84D] text-xs" aria-hidden="true">
                   ✦

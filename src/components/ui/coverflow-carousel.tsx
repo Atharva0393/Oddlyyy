@@ -263,7 +263,7 @@ export function CoverflowCarousel({
               nudge(1);
             }
           }}
-          className="cursor-grab overflow-hidden py-3 lg:py-4 outline-none ring-[#D53F2D] focus-visible:ring-2 active:cursor-grabbing"
+          className="cursor-grab overflow-hidden py-3 lg:py-4 outline-none ring-[#D90832] focus-visible:ring-2 active:cursor-grabbing"
           style={{
             perspective: `calc(var(--cf-card) * ${perspective})`,
             touchAction: "pan-y",
@@ -289,7 +289,7 @@ export function CoverflowCarousel({
                   if (index !== selected) goTo(index);
                 }}
                 className={cn(
-                  "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl border border-[#771D14]/15 bg-[#FFF6EC] shadow-[0_24px_60px_-15px_rgba(119,29,20,0.22)] will-change-transform",
+                  "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-2xl border border-[#480B20]/15 bg-[#FFF3DF] shadow-[0_24px_60px_-15px_rgba(72, 11, 32,0.22)] will-change-transform",
                   index !== selected && "cursor-pointer",
                   cardClassName,
                 )}
@@ -313,7 +313,7 @@ export function CoverflowCarousel({
               type="button"
               aria-label="Previous slide"
               onClick={() => nudge(-1)}
-              className="absolute left-3 top-1/2 z-[200] -translate-y-1/2 rounded-full border border-[#771D14]/18 bg-[#FFF8EC]/85 p-2.5 text-[#2B1810] backdrop-blur transition hover:border-[#D53F2D] hover:bg-[#D53F2D] hover:text-[#FFF8EC]"
+              className="absolute left-3 top-1/2 z-[200] -translate-y-1/2 rounded-full border border-[#480B20]/18 bg-[#FFF3DF]/85 p-2.5 text-[#480B20] backdrop-blur transition hover:border-[#D90832] hover:bg-[#D90832] hover:text-[#FFF3DF]"
             >
               <ChevronLeft className="size-5" />
             </button>
@@ -321,7 +321,7 @@ export function CoverflowCarousel({
               type="button"
               aria-label="Next slide"
               onClick={() => nudge(1)}
-              className="absolute right-3 top-1/2 z-[200] -translate-y-1/2 rounded-full border border-[#771D14]/18 bg-[#FFF8EC]/85 p-2.5 text-[#2B1810] backdrop-blur transition hover:border-[#D53F2D] hover:bg-[#D53F2D] hover:text-[#FFF8EC]"
+              className="absolute right-3 top-1/2 z-[200] -translate-y-1/2 rounded-full border border-[#480B20]/18 bg-[#FFF3DF]/85 p-2.5 text-[#480B20] backdrop-blur transition hover:border-[#D90832] hover:bg-[#D90832] hover:text-[#FFF3DF]"
             >
               <ChevronRight className="size-5" />
             </button>
@@ -334,20 +334,20 @@ export function CoverflowCarousel({
           key={selected}
           className="mt-0.5 flex flex-col items-center px-6 text-center duration-300 animate-in fade-in"
         >
-          <p className="font-display text-xl uppercase leading-tight tracking-tight text-[#2B1810] sm:text-[1.65rem]">
+          <p className="font-display text-xl uppercase leading-tight tracking-tight text-[#480B20] sm:text-[1.65rem]">
             {active.title}
           </p>
           {active.subtitle && (
-            <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#A82D1E]">
+            <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D90832]">
               {active.subtitle}
             </p>
           )}
           {active.meta && active.meta.length > 0 && (
-            <dl className="mt-2 w-full max-w-[260px] divide-y divide-[#771D14]/12 border-y border-[#771D14]/12 text-[12px]">
+            <dl className="mt-2 w-full max-w-[260px] divide-y divide-[#480B20]/12 border-y border-[#480B20]/12 text-[12px]">
               {active.meta.map((row) => (
                 <div key={row.label} className="flex justify-between py-1">
-                  <dt className="text-[#633C2E]">{row.label}</dt>
-                  <dd className="font-medium text-[#2B1810]">{row.value}</dd>
+                  <dt className="text-[#480B20]/80">{row.label}</dt>
+                  <dd className="font-medium text-[#480B20]">{row.value}</dd>
                 </div>
               ))}
             </dl>
@@ -355,7 +355,7 @@ export function CoverflowCarousel({
           {active.href && (
             <Link
               href={active.href}
-              className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#771D14]/20 bg-[#FFF8EC] px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#2B1810] transition-colors hover:border-[#D53F2D] hover:bg-[#D53F2D] hover:text-[#FFF8EC]"
+              className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#480B20]/20 bg-[#FFF3DF] px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#480B20] transition-colors hover:border-[#D90832] hover:bg-[#D90832] hover:text-[#FFF3DF]"
             >
               <span>Open Case Study</span>
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -376,8 +376,8 @@ export function CoverflowCarousel({
               className={cn(
                 "size-2 rounded-full transition-all",
                 index === selected
-                  ? "w-5 bg-[#D53F2D] opacity-100"
-                  : "bg-[#2B1810] opacity-25 hover:opacity-55",
+                  ? "w-5 bg-[#D90832] opacity-100"
+                  : "bg-[#480B20] opacity-25 hover:opacity-55",
               )}
             />
           ))}

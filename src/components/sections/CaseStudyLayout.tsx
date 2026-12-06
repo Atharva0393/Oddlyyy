@@ -59,7 +59,7 @@ const ProjectHeroGraphic: React.FC<{ project: ProjectItem }> = ({ project }) => 
       className={cn(
         "relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[21/9] rounded-3xl overflow-hidden border-2 border-ink/20 shadow-ink-offset transition-all duration-500",
         project.cardColor === "lavender"
-          ? "bg-gradient-to-br from-[#1C1F2E] via-[#202028] to-[#12131C]"
+          ? "bg-gradient-to-br from-[#1C1F2E] via-[#480B20] to-[#12131C]"
           : project.cardColor === "mint"
           ? "bg-gradient-to-br from-[#24211E] via-[#2D2A26] to-[#1A1816]"
           : "bg-gradient-to-br from-[#102B50] via-[#1B365D] to-[#0A1A33]"

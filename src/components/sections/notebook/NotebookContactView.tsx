@@ -181,25 +181,25 @@ function ContactFormInner() {
       {/* Taped top washi strip */}
       <WashiTape color="yellow" className="absolute -top-3 left-10" angle={-2} />
 
-      <div className="bg-white border border-[#222126] rounded-xl p-6 sm:p-10 shadow-[5px_6px_0px_#222126]">
+      <div className="bg-white border border-[#480B20] rounded-xl p-6 sm:p-10 shadow-[5px_6px_0px_#480B20]">
         {submitted ? (
           <div className="py-12 sm:py-16 text-center space-y-5 animate-in fade-in duration-300">
-            <div className="w-14 h-14 rounded-full bg-[#FFD84D] border border-[#222126] flex items-center justify-center mx-auto text-[#222126] shadow-[2px_2px_0px_#222126]">
+            <div className="w-14 h-14 rounded-full bg-[#FFD84D] border border-[#480B20] flex items-center justify-center mx-auto text-[#480B20] shadow-[2px_2px_0px_#480B20]">
               <CheckCircle2 className="w-7 h-7 text-terracotta" />
             </div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#222126]/60 font-bold block">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#480B20]/60 font-bold block">
               MESSAGE RECEIVED // STUDIO INBOX
             </span>
-            <h3 className="font-primary font-bold text-4xl sm:text-5xl text-[#222126] uppercase">
+            <h3 className="font-primary font-bold text-4xl sm:text-5xl text-[#480B20] uppercase">
               NOTE RECEIVED.
             </h3>
-            <p className="font-primary text-base sm:text-lg text-[#222126]/80 max-w-md mx-auto leading-relaxed">
+            <p className="font-primary text-base sm:text-lg text-[#480B20]/80 max-w-md mx-auto leading-relaxed">
               Thanks for reaching out! Your note has been delivered directly to
               the Oddlyyy studio team. We read every message and will get back
               to you within 24 hours.
             </p>
             {selectedProject && (
-              <div className="inline-block px-3.5 py-1.5 rounded-full bg-[#FAF7F2] border border-[#222126]/20 font-mono text-xs text-[#222126]/70">
+              <div className="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF3DF] border border-[#480B20]/20 font-mono text-xs text-[#480B20]/70">
                 Referencing: <strong>{selectedProject.title}</strong>
               </div>
             )}
@@ -214,7 +214,7 @@ function ContactFormInner() {
                   setErrorMessage(null);
                   mountTimestamp.current = Date.now();
                 }}
-                className="font-mono text-xs font-bold uppercase tracking-wider text-terracotta underline hover:text-[#222126] transition-colors cursor-pointer"
+                className="font-mono text-xs font-bold uppercase tracking-wider text-terracotta underline hover:text-[#480B20] transition-colors cursor-pointer"
               >
                 Send another note
               </button>
@@ -222,15 +222,15 @@ function ContactFormInner() {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="border-b border-[#222126]/12 pb-4">
-              <h3 className="font-display text-3xl sm:text-4xl text-[#222126] uppercase leading-tight">
+            <div className="border-b border-[#480B20]/12 pb-4">
+              <h3 className="font-display text-3xl sm:text-4xl text-[#480B20] uppercase leading-tight">
                 TELL US ABOUT YOUR PROJECT.
               </h3>
             </div>
 
             {/* Contextual Case Study Badge (if user arrived from a project) */}
             {selectedProject && (
-              <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-md bg-[#FFF8D6] border border-[#222126] text-xs font-mono text-[#222126] shadow-[2px_2px_0px_#222126]">
+              <div className="flex items-center justify-between gap-2 px-3.5 py-2 rounded-md bg-[#FFF8D6] border border-[#480B20] text-xs font-mono text-[#480B20] shadow-[2px_2px_0px_#480B20]">
                 <div className="flex items-center gap-1.5">
                   <span className="text-terracotta font-bold">✦</span>
                   <span>
@@ -241,7 +241,7 @@ function ContactFormInner() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="text-[#222126]/60 hover:text-terracotta p-0.5 rounded transition-colors cursor-pointer"
+                  className="text-[#480B20]/60 hover:text-terracotta p-0.5 rounded transition-colors cursor-pointer"
                   title="Remove case study reference"
                   aria-label="Remove case study reference"
                 >
@@ -280,7 +280,7 @@ function ContactFormInner() {
 
             {/* Discipline Selection */}
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#222126]/70 mb-2.5 font-bold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#480B20]/70 mb-2.5 font-bold">
                 WHAT ARE YOU EXPLORING?
               </label>
               <div className="flex flex-wrap gap-2">
@@ -293,8 +293,8 @@ function ContactFormInner() {
                       onClick={() => toggleService(srv)}
                       className={`text-xs font-mono px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${
                         active
-                          ? "bg-[#FFD84D] text-[#222126] border-[#222126] font-bold shadow-[2px_2px_0px_#222126] -translate-y-0.5"
-                          : "bg-[#FAF7F2] text-[#222126]/80 border-[#222126]/20 hover:border-[#222126]"
+                          ? "bg-[#FFD84D] text-[#480B20] border-[#480B20] font-bold shadow-[2px_2px_0px_#480B20] -translate-y-0.5"
+                          : "bg-[#FFF3DF] text-[#480B20]/80 border-[#480B20]/20 hover:border-[#480B20]"
                       }`}
                     >
                       {srv}
@@ -307,7 +307,7 @@ function ContactFormInner() {
             {/* Name & Company */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#222126]/70 mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#480B20]/70 mb-1.5 font-bold">
                   Your Name *
                 </label>
                 <input
@@ -318,12 +318,12 @@ function ContactFormInner() {
                   onChange={(e) =>
                     setFormData({ ...formData, name: e.target.value })
                   }
-                  className="w-full bg-[#FAF7F2] border border-[#222126]/20 rounded-md px-4 py-3 text-sm text-[#222126] placeholder:text-[#222126]/40 focus:border-[#222126] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full bg-[#FFF3DF] border border-[#480B20]/20 rounded-md px-4 py-3 text-sm text-[#480B20] placeholder:text-[#480B20]/40 focus:border-[#480B20] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-[#222126]/70 mb-1.5 font-bold">
+                <label className="block text-xs font-mono uppercase tracking-wider text-[#480B20]/70 mb-1.5 font-bold">
                   Company / Organization
                 </label>
                 <input
@@ -333,14 +333,14 @@ function ContactFormInner() {
                   onChange={(e) =>
                     setFormData({ ...formData, company: e.target.value })
                   }
-                  className="w-full bg-[#FAF7F2] border border-[#222126]/20 rounded-md px-4 py-3 text-sm text-[#222126] placeholder:text-[#222126]/40 focus:border-[#222126] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full bg-[#FFF3DF] border border-[#480B20]/20 rounded-md px-4 py-3 text-sm text-[#480B20] placeholder:text-[#480B20]/40 focus:border-[#480B20] focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
             </div>
 
             {/* Email */}
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#222126]/70 mb-1.5 font-bold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#480B20]/70 mb-1.5 font-bold">
                 Email Address *
               </label>
               <input
@@ -351,13 +351,13 @@ function ContactFormInner() {
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                className="w-full bg-[#FAF7F2] border border-[#222126]/20 rounded-md px-4 py-3 text-sm text-[#222126] placeholder:text-[#222126]/40 focus:border-[#222126] focus:bg-white focus:outline-none transition-colors"
+                className="w-full bg-[#FFF3DF] border border-[#480B20]/20 rounded-md px-4 py-3 text-sm text-[#480B20] placeholder:text-[#480B20]/40 focus:border-[#480B20] focus:bg-white focus:outline-none transition-colors"
               />
             </div>
 
             {/* Message */}
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-[#222126]/70 mb-1.5 font-bold">
+              <label className="block text-xs font-mono uppercase tracking-wider text-[#480B20]/70 mb-1.5 font-bold">
                 What are you thinking? *
               </label>
               <textarea
@@ -368,7 +368,7 @@ function ContactFormInner() {
                 onChange={(e) =>
                   setFormData({ ...formData, message: e.target.value })
                 }
-                className="w-full bg-[#FAF7F2] border border-[#222126]/20 rounded-md px-4 py-3 text-sm text-[#222126] placeholder:text-[#222126]/40 focus:border-[#222126] focus:bg-white focus:outline-none resize-none transition-colors"
+                className="w-full bg-[#FFF3DF] border border-[#480B20]/20 rounded-md px-4 py-3 text-sm text-[#480B20] placeholder:text-[#480B20]/40 focus:border-[#480B20] focus:bg-white focus:outline-none resize-none transition-colors"
               />
             </div>
 
@@ -378,7 +378,7 @@ function ContactFormInner() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#222126] text-[#F7F6F0] font-bold text-sm sm:text-base uppercase tracking-wider rounded-md border border-[#222126] shadow-[4px_4px_0px_#FFD84D] hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#FFD84D] active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#480B20] text-[#FFF3DF] font-bold text-sm sm:text-base uppercase tracking-wider rounded-md border border-[#480B20] shadow-[4px_4px_0px_#FFD84D] hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#FFD84D] active:translate-y-0 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -412,7 +412,7 @@ export const NotebookContactView: React.FC = () => {
         {/* Top Header Section */}
         <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16 space-y-4">
           <ClipReveal immediate delay={0.05}>
-            <h1 className="font-primary font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#222126] uppercase leading-[0.9] tracking-tight">
+            <h1 className="font-primary font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#480B20] uppercase leading-[0.9] tracking-tight">
               GOT SOMETHING <br />
               <span className="font-recoleta italic font-normal text-terracotta lowercase">
                 good in mind?
@@ -421,7 +421,7 @@ export const NotebookContactView: React.FC = () => {
           </ClipReveal>
 
           <Reveal immediate delay={0.14} y={12}>
-            <p className="font-primary text-lg sm:text-xl text-[#222126]/80 max-w-xl mx-auto leading-relaxed">
+            <p className="font-primary text-lg sm:text-xl text-[#480B20]/80 max-w-xl mx-auto leading-relaxed">
               Tell us what you&apos;re thinking. Big idea, small idea, half-formed
               idea. We&apos;re listening.
             </p>
@@ -441,22 +441,22 @@ export const NotebookContactView: React.FC = () => {
           <Reveal immediate delay={0.24} y={16} className="lg:col-span-5 space-y-8">
             {/* Direct Email Card */}
             <TiltedPaper maxTilt={3}>
-              <div className="relative bg-[#FAF7F2] border border-[#222126] rounded-xl p-6 sm:p-7 shadow-[4px_4px_0px_#222126] rotate-1">
+              <div className="relative bg-[#FFF3DF] border border-[#480B20] rounded-xl p-6 sm:p-7 shadow-[4px_4px_0px_#480B20] rotate-1">
                 <WashiTape color="mint" className="absolute -top-3 right-8" angle={3} />
 
-                <span className="font-mono text-xs uppercase tracking-widest text-[#222126]/60 font-bold block mb-2">
+                <span className="font-mono text-xs uppercase tracking-widest text-[#480B20]/60 font-bold block mb-2">
                   DIRECT INBOX
                 </span>
 
                 <a
                   href="mailto:hello@oddlyyy.studio"
-                  className="font-primary font-bold text-2xl sm:text-3xl text-[#222126] hover:text-terracotta transition-colors flex items-center justify-between group"
+                  className="font-primary font-bold text-2xl sm:text-3xl text-[#480B20] hover:text-terracotta transition-colors flex items-center justify-between group"
                 >
                   <span>hello@oddlyyy.studio</span>
                   <ArrowUpRight className="w-5 h-5 text-terracotta transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </a>
 
-                <p className="font-primary text-xs sm:text-sm text-[#222126]/70 mt-2">
+                <p className="font-primary text-xs sm:text-sm text-[#480B20]/70 mt-2">
                   Prefer email directly? Send us your brief or questions anytime.
                 </p>
               </div>
@@ -467,7 +467,7 @@ export const NotebookContactView: React.FC = () => {
               <p className="mb-3">
                 Oddlyyy is a distributed, remote-first independent creative studio.
               </p>
-              <div className="space-y-1 font-mono text-xs text-[#222126]/80">
+              <div className="space-y-1 font-mono text-xs text-[#480B20]/80">
                 <p>✦ Location: Remote-first &amp; Global</p>
                 <p>✦ Response time: Under 24 hours</p>
                 <p>✦ Capacity: Selected client partnerships</p>

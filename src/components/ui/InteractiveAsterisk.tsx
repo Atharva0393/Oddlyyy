@@ -23,10 +23,10 @@ export const animationConfig = {
   idlePositionY: 0.27,
   idleHorizontalAmplitude: 0.09,
   idleVerticalAmplitude: 24,
-  accentColor: "#D53F2D",
-  highlightColor: "#F19A7F",
-  midtoneColor: "#E76A5C",
-  shadowColor: "#771D14",
+  accentColor: "#D90832",
+  highlightColor: "#FFC19D",
+  midtoneColor: "#FF414D",
+  shadowColor: "#480B20",
 } as const;
 
 export interface InteractiveAsteriskProps {

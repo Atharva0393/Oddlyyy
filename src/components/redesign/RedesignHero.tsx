@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
 import ShinyButton from "@/components/ui/shiny-button";
-import InteractiveAsterisk from "@/components/ui/InteractiveAsterisk";
+import InteractiveXRay from "@/components/ui/InteractiveXRay";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Reveal,
@@ -18,10 +18,10 @@ import {
 const CYCLING_WORDS = ["digital", "websites", "brands", "systems"];
 
 const MOBILE_PROOF = [
-  { title: "07 Disciplines", sub: "Web, AI, Brand & Apps", bg: "bg-[#FFF6EC] text-[#2B1810]" },
-  { title: "Direct Makers", sub: "Zero account layers", bg: "bg-[#F4B99D] text-[#2B1810]" },
-  { title: "04 Flagships", sub: "Live client builds", bg: "bg-[#FFF6EC] text-[#2B1810]" },
-  { title: "Remote-First", sub: "Independent studio", bg: "bg-[#F4B99D] text-[#2B1810]" },
+  { title: "07 Disciplines", sub: "Web, AI, Brand & Apps", bg: "bg-[#FFF3DF] text-[#480B20]" },
+  { title: "Direct Makers", sub: "Zero account layers", bg: "bg-[#FFC19D] text-[#480B20]" },
+  { title: "04 Flagships", sub: "Live client builds", bg: "bg-[#FFF3DF] text-[#480B20]" },
+  { title: "Remote-First", sub: "Independent studio", bg: "bg-[#FFC19D] text-[#480B20]" },
 ];
 
 export const RedesignHero: React.FC = () => {
@@ -72,14 +72,18 @@ export const RedesignHero: React.FC = () => {
     >
       <div
         ref={cardRef}
-        className="relative max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-[#FFF4E8] border border-[#771D14]/14 overflow-hidden px-5 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-11 text-[#2B1810] min-h-[calc(100svh-5.75rem)] flex flex-col justify-between will-change-transform shadow-[0_24px_80px_rgba(119,29,20,0.08)]"
+        className="relative max-w-[1440px] mx-auto rounded-[28px] md:rounded-[36px] bg-[#FFF3DF] border border-[#480B20]/14 overflow-hidden px-5 py-6 sm:px-10 sm:py-9 lg:px-14 lg:py-11 text-[#480B20] min-h-[calc(100svh-5.75rem)] flex flex-col justify-between will-change-transform shadow-[0_24px_80px_rgba(72, 11, 32,0.08)]"
       >
-        <InteractiveAsterisk containerRef={cardRef} />
+        <InteractiveXRay
+          containerRef={cardRef}
+          activeWord={activeWord}
+          mobileProof={MOBILE_PROOF}
+        />
 
         {/* TOP ROW: Editorial Tagline */}
         <div className="relative z-20 flex items-start justify-between gap-4 mb-3 md:mb-0">
           <Reveal immediate delay={0.08} y={10} className="pt-1">
-            <p className="font-serif italic text-base sm:text-lg lg:text-xl text-[#2B1810] leading-snug">
+            <p className="font-serif italic text-base sm:text-lg lg:text-xl text-[#480B20] leading-snug">
               Creative direction.
               <br />
               Engineering that lasts.
@@ -89,10 +93,10 @@ export const RedesignHero: React.FC = () => {
 
         {/* CENTER HEADLINE COMPOSITION */}
         <div className="relative z-20 my-auto py-4 md:py-2 md:text-center">
-          <h1 className="font-display uppercase tracking-[-0.02em] leading-[0.92] text-[#2B1810] select-none">
+          <h1 className="font-display uppercase tracking-[-0.02em] leading-[0.92] text-[#480B20] select-none">
             <span className="flex flex-col md:flex-row md:items-center md:justify-center gap-2 md:gap-5 text-[clamp(2.85rem,11vw,5.25rem)] md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem]">
               <SplitText text="WE MAKE" immediate stagger={0.05} />
-              <span className="inline-flex items-center justify-center self-start md:self-auto px-5 py-1 md:px-8 md:py-2 rounded-full bg-[#D53F2D] text-[#FFF6EC] shadow-[0_12px_32px_rgba(119,29,20,0.22)] font-serif italic font-semibold tracking-[-0.02em] lowercase tracking-[-0.02em] text-[clamp(2.1rem,8vw,4rem)] md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] min-w-[165px] md:min-w-[270px] overflow-hidden">
+              <span className="inline-flex items-center justify-center self-start md:self-auto px-5 py-1 md:px-8 md:py-2 rounded-full bg-[#D90832] text-[#FFF3DF] shadow-[0_12px_32px_rgba(72, 11, 32,0.22)] font-serif italic font-semibold tracking-[-0.02em] lowercase tracking-[-0.02em] text-[clamp(2.1rem,8vw,4rem)] md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] min-w-[165px] md:min-w-[270px] overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={activeWord}
@@ -108,7 +112,7 @@ export const RedesignHero: React.FC = () => {
               </span>
             </span>
 
-            <span className="block text-[clamp(2.4rem,9.5vw,4.75rem)] md:text-7xl lg:text-[6.25rem] xl:text-[7.5rem] text-[#2B1810] mt-2 md:mt-3">
+            <span className="block text-[clamp(2.4rem,9.5vw,4.75rem)] md:text-7xl lg:text-[6.25rem] xl:text-[7.5rem] text-[#480B20] mt-2 md:mt-3">
               <SplitText text="FEEL DIFFERENT." immediate delay={0.16} stagger={0.045} />
             </span>
           </h1>
@@ -119,7 +123,7 @@ export const RedesignHero: React.FC = () => {
           {MOBILE_PROOF.map((item) => (
             <div
               key={item.title}
-              className={`${item.bg} p-3 rounded-2xl border border-[#771D14]/14`}
+              className={`${item.bg} p-3 rounded-2xl border border-[#480B20]/14`}
             >
               <span className="block font-primary font-bold text-xs uppercase tracking-tight">
                 {item.title}
@@ -132,9 +136,9 @@ export const RedesignHero: React.FC = () => {
         </div>
 
         {/* BOTTOM ROW: Studio Pitch + Dual Pill CTAs */}
-        <div className="relative z-20 flex flex-col md:flex-row md:items-end justify-between gap-5 pt-2 border-t border-[#771D14]/14">
+        <div className="relative z-20 flex flex-col md:flex-row md:items-end justify-between gap-5 pt-2 border-t border-[#480B20]/14">
           <Reveal immediate delay={0.3} y={12} className="max-w-md pt-3">
-            <p className="font-primary text-sm sm:text-base text-[#633C2E] leading-relaxed">
+            <p className="font-primary text-sm sm:text-base text-[#480B20]/80 leading-relaxed">
               An independent creative-tech studio crafting bespoke digital platforms,
               intelligent AI automations, and distinctive brand systems that refuse to blend in.
             </p>
@@ -144,14 +148,14 @@ export const RedesignHero: React.FC = () => {
             <Magnetic radius={95} strength={0.18}>
               <ShinyButton href="/contact" variant="cherry" size="md" className="flex-1 md:flex-initial">
                 <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4 text-[#FFF6EC]" />
+                <ArrowUpRight className="w-4 h-4 text-[#FFF3DF]" />
               </ShinyButton>
             </Magnetic>
 
             <Magnetic radius={95} strength={0.18}>
               <ShinyButton href="/work" variant="ivory" size="md" className="flex-1 md:flex-initial">
                 <span>View Our Work</span>
-                <Play className="w-3.5 h-3.5 fill-current text-[#D53F2D]" />
+                <Play className="w-3.5 h-3.5 fill-current text-[#D90832]" />
               </ShinyButton>
             </Magnetic>
           </Reveal>

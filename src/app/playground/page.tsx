@@ -41,8 +41,8 @@ export default function DesignPlaygroundPage() {
   const colorPalette = [
     {
       name: "Warm Cream",
-      token: "bg-cream / #F4E4DC",
-      hex: "#F4E4DC",
+      token: "bg-cream / #FFF3DF",
+      hex: "#FFF3DF",
       rgb: "244, 228, 220",
       role: "Primary Website Background",
       usage: "Body background, card surfaces, button text contrast",
@@ -52,8 +52,8 @@ export default function DesignPlaygroundPage() {
     },
     {
       name: "Odd Ink",
-      token: "bg-ink / #202028",
-      hex: "#202028",
+      token: "bg-ink / #480B20",
+      hex: "#480B20",
       rgb: "32, 32, 40",
       role: "Primary Dark & Typography",
       usage: "Headings, body copy, dark inverted sections, borders, offset shadows",
@@ -63,8 +63,8 @@ export default function DesignPlaygroundPage() {
     },
     {
       name: "Terracotta",
-      token: "bg-terracotta / #A04C34",
-      hex: "#A04C34",
+      token: "bg-terracotta / #D90832",
+      hex: "#D90832",
       rgb: "160, 76, 52",
       role: "Primary Accent",
       usage: "Primary CTA buttons, text highlights, active indicators, live badges",
@@ -74,8 +74,8 @@ export default function DesignPlaygroundPage() {
     },
     {
       name: "Soft Lavender",
-      token: "bg-lavender / #E4E0FC",
-      hex: "#E4E0FC",
+      token: "bg-lavender / #FFC19D",
+      hex: "#FFC19D",
       rgb: "228, 224, 252",
       role: "Secondary Accent",
       usage: "Accent cards, secondary buttons, tags, micro-badges",
@@ -85,8 +85,8 @@ export default function DesignPlaygroundPage() {
     },
     {
       name: "Soft Mint",
-      token: "bg-mint / #E4F0E8",
-      hex: "#E4F0E8",
+      token: "bg-mint / #FFC19D",
+      hex: "#FFC19D",
       rgb: "228, 240, 232",
       role: "Secondary Background",
       usage: "Alternate capability cards, section backgrounds, subtle chips",
@@ -861,14 +861,14 @@ export default function DesignPlaygroundPage() {
             eyebrow="08 / Full Section Contexts"
             title="Example Light &amp; Dark section executions"
             annotation="Contextual immersion"
-            description="Demonstrating how the approved palette handles high-impact dark sections (Odd Ink #202028), primary light sections (Warm Cream #F4E4DC), and subtle secondary atmospheres (Mint &amp; Lavender)."
+            description="Demonstrating how the approved palette handles high-impact dark sections (Odd Ink #480B20), primary light sections (Warm Cream #FFF3DF), and subtle secondary atmospheres (Mint &amp; Lavender)."
           />
 
-          {/* 1. Primary Light Section (Warm Cream #F4E4DC) */}
+          {/* 1. Primary Light Section (Warm Cream #FFF3DF) */}
           <div className="p-8 sm:p-12 md:p-16 rounded-3xl bg-cream border-2 border-ink/15 space-y-8">
             <div className="flex items-center justify-between text-xs font-mono text-ink/60 uppercase tracking-wider pb-4 border-b border-ink/10">
               <span>Section Type: Primary Light Canvas</span>
-              <span>Tokens: bg-cream (#F4E4DC) / text-ink (#202028)</span>
+              <span>Tokens: bg-cream (#FFF3DF) / text-ink (#480B20)</span>
             </div>
 
             <div className="max-w-3xl space-y-4">
@@ -889,11 +889,11 @@ export default function DesignPlaygroundPage() {
             </div>
           </div>
 
-          {/* 2. Inverted Dark Section (Odd Ink #202028) */}
+          {/* 2. Inverted Dark Section (Odd Ink #480B20) */}
           <div className="p-8 sm:p-12 md:p-16 rounded-3xl bg-ink text-cream border-2 border-ink space-y-8">
             <div className="flex items-center justify-between text-xs font-mono text-cream/50 uppercase tracking-wider pb-4 border-b border-cream/15">
               <span>Section Type: Dark Mode Inversion</span>
-              <span>Tokens: bg-ink (#202028) / text-cream (#F4E4DC)</span>
+              <span>Tokens: bg-ink (#480B20) / text-cream (#FFF3DF)</span>
             </div>
 
             <div className="max-w-3xl space-y-4">
@@ -902,7 +902,7 @@ export default function DesignPlaygroundPage() {
                 Flawless inversion for high-drama agency moments.
               </h2>
               <p className="text-body-lg text-cream/80 leading-relaxed font-primary">
-                When inverted into Odd Ink (#202028), the exact same design tokens provide deep contrast
+                When inverted into Odd Ink (#480B20), the exact same design tokens provide deep contrast
                 without jarring eye fatigue.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -917,11 +917,11 @@ export default function DesignPlaygroundPage() {
             </div>
           </div>
 
-          {/* 3. Alternating Atmosphere: Soft Mint (#E4F0E8) */}
+          {/* 3. Alternating Atmosphere: Soft Mint (#FFC19D) */}
           <div className="p-8 sm:p-12 md:p-16 rounded-3xl bg-mint text-ink border-2 border-ink/15 space-y-8">
             <div className="flex items-center justify-between text-xs font-mono text-ink/60 uppercase tracking-wider pb-4 border-b border-ink/10">
               <span>Section Type: Atmospheric Accent Canvas</span>
-              <span>Tokens: bg-mint (#E4F0E8) / text-ink (#202028)</span>
+              <span>Tokens: bg-mint (#FFC19D) / text-ink (#480B20)</span>
             </div>
 
             <div className="max-w-3xl space-y-4">

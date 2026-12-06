@@ -18,11 +18,11 @@ export interface StudioSceneProps {
 
 const StaticStudioFallback: React.FC = () => (
   <div className="flex h-full w-full items-center justify-center">
-    <div className="flex h-56 w-56 flex-col items-center justify-center rounded-full border-2 border-[#D53F2D]/35 bg-[#FFF8EC] shadow-[0_24px_60px_rgba(119,29,20,0.12)]">
-      <span className="font-display text-3xl uppercase tracking-tight text-[#2B1810]">
+    <div className="flex h-56 w-56 flex-col items-center justify-center rounded-full border-2 border-[#D90832]/35 bg-[#FFF3DF] shadow-[0_24px_60px_rgba(72, 11, 32,0.12)]">
+      <span className="font-display text-3xl uppercase tracking-tight text-[#480B20]">
         ODDLYYY
       </span>
-      <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A82D1E]">
+      <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#D90832]">
         Creative Studio Model
       </span>
     </div>
@@ -198,7 +198,7 @@ export const StudioScene: React.FC<StudioSceneProps> = ({
       {hotspotLabel && (
         <div
           aria-live="polite"
-          className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full border border-[#771D14]/18 bg-[#FFF8EC]/95 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#2B1810] shadow-sm backdrop-blur-sm"
+          className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 rounded-full border border-[#480B20]/18 bg-[#FFF3DF]/95 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#480B20] shadow-sm backdrop-blur-sm"
         >
           {hotspotLabel}
         </div>

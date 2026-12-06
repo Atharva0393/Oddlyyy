@@ -22,7 +22,7 @@ export const YellowNote: React.FC<YellowNoteProps> = ({
   return (
     <div
       className={cn(
-        "relative p-5 sm:p-6 bg-[#FFD84D] text-[#222126] border border-[#222126] shadow-[4px_4px_0px_#222126] transition-transform hover:rotate-0 duration-200",
+        "relative p-5 sm:p-6 bg-[#FFD84D] text-[#480B20] border border-[#480B20] shadow-[4px_4px_0px_#480B20] transition-transform hover:rotate-0 duration-200",
         className
       )}
       style={{ transform: `rotate(${rotate}deg)` }}
@@ -35,7 +35,7 @@ export const YellowNote: React.FC<YellowNoteProps> = ({
         />
       )}
       {title && (
-        <h4 className="font-display text-xl sm:text-2xl tracking-wide uppercase mb-2 border-b border-[#222126]/20 pb-1">
+        <h4 className="font-display text-xl sm:text-2xl tracking-wide uppercase mb-2 border-b border-[#480B20]/20 pb-1">
           {title}
         </h4>
       )}

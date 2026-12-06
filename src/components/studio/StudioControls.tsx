@@ -24,7 +24,7 @@ export const StudioControls: React.FC<StudioControlsProps> = ({
           type="button"
           onClick={onPrev}
           aria-label="Previous department"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#771D14]/20 bg-[#FFF8EC] text-[#2B1810] transition-colors hover:border-[#D53F2D] hover:bg-[#D53F2D] hover:text-[#FFF8EC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D53F2D]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#480B20]/20 bg-[#FFF3DF] text-[#480B20] transition-colors hover:border-[#D90832] hover:bg-[#D90832] hover:text-[#FFF3DF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D90832]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -33,22 +33,22 @@ export const StudioControls: React.FC<StudioControlsProps> = ({
           type="button"
           onClick={onNext}
           aria-label="Next department"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#771D14]/20 bg-[#FFF8EC] text-[#2B1810] transition-colors hover:border-[#D53F2D] hover:bg-[#D53F2D] hover:text-[#FFF8EC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D53F2D]"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#480B20]/20 bg-[#FFF3DF] text-[#480B20] transition-colors hover:border-[#D90832] hover:bg-[#D90832] hover:text-[#FFF3DF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D90832]"
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
 
         <span
           aria-live="polite"
-          className="ml-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#2B1810]"
+          className="ml-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#480B20]"
         >
-          <span className="text-[#D53F2D]">{dept.code}</span>
-          <span className="mx-2 text-[#633C2E]/60">—</span>
+          <span className="text-[#D90832]">{dept.code}</span>
+          <span className="mx-2 text-[#480B20]/80/60">—</span>
           <span>{dept.label}</span>
         </span>
       </div>
 
-      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#633C2E]">
+      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#480B20]/80">
         Drag to rotate
       </span>
     </div>

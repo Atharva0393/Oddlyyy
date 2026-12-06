@@ -112,7 +112,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
           smoothness={isMobile ? 3 : 6}
         >
           <meshPhysicalMaterial
-            color="#FFF6EC"
+            color="#FFF3DF"
             roughness={0.14}
             metalness={0.35}
             clearcoat={1}
@@ -125,7 +125,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         <mesh ref={innerCoreRef} rotation={[0.4, 0.4, 0]}>
           <octahedronGeometry args={[1.24, 0]} />
           <meshPhysicalMaterial
-            color="#771D14"
+            color="#480B20"
             roughness={0.22}
             metalness={0.75}
             wireframe
@@ -136,8 +136,8 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         <mesh>
           <octahedronGeometry args={[0.45, 0]} />
           <meshStandardMaterial
-            color="#D53F2D"
-            emissive="#D53F2D"
+            color="#D90832"
+            emissive="#D90832"
             emissiveIntensity={0.45}
             roughness={0.28}
           />
@@ -150,7 +150,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
           args={[1.72, 0.095, isMobile ? 16 : 28, isMobile ? 48 : 96]}
         />
         <meshPhysicalMaterial
-          color="#FFF4E8"
+          color="#FFF3DF"
           roughness={0.12}
           metalness={0.2}
           clearcoat={1}
@@ -167,7 +167,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         <mesh position={[-1.9, 0.95, 0.45]}>
           <icosahedronGeometry args={[0.31, 0]} />
           <meshPhysicalMaterial
-            color="#F4B99D"
+            color="#FFC19D"
             roughness={0.14}
             metalness={0.22}
             clearcoat={1}
@@ -186,7 +186,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
             args={[0.25, isMobile ? 16 : 32, isMobile ? 16 : 32]}
           />
           <meshPhysicalMaterial
-            color="#E76A5C"
+            color="#FF414D"
             roughness={0.14}
             metalness={0.25}
             clearcoat={1}
@@ -203,7 +203,7 @@ export const HeroObject: React.FC<HeroObjectProps> = ({
         <mesh position={[1.38, 1.18, -0.58]} rotation={[0.6, 0.4, 0.8]}>
           <capsuleGeometry args={[0.14, 0.34, 8, 16]} />
           <meshPhysicalMaterial
-            color="#D53F2D"
+            color="#D90832"
             roughness={0.16}
             metalness={0.22}
             clearcoat={1}

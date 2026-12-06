@@ -22,13 +22,13 @@ export const Tag: React.FC<TagProps> = ({
 
   const baseVariantClasses = {
     cream: "bg-cream/70 text-ink border-ink/15 hover:border-ink",
-    lavender: "bg-[#D6D0F9] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(34,33,38,0.12)] hover:-translate-y-0.5",
-    mint: "bg-[#A9DCC4] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(34,33,38,0.12)] hover:-translate-y-0.5",
+    lavender: "bg-[#D6D0F9] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(72, 11, 32,0.12)] hover:-translate-y-0.5",
+    mint: "bg-[#A9DCC4] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(72, 11, 32,0.12)] hover:-translate-y-0.5",
     ink: "bg-ink text-cream border-ink",
-    yellow: "bg-[#FFD84D] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(34,33,38,0.12)] hover:-translate-y-0.5",
-    pink: "bg-[#F3B5CB] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(34,33,38,0.12)] hover:-translate-y-0.5",
-    blue: "bg-[#A9BAF0] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(34,33,38,0.12)] hover:-translate-y-0.5",
-    peach: "bg-[#FED7AA] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(34,33,38,0.12)] hover:-translate-y-0.5",
+    yellow: "bg-[#FFD84D] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(72, 11, 32,0.12)] hover:-translate-y-0.5",
+    pink: "bg-[#F3B5CB] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(72, 11, 32,0.12)] hover:-translate-y-0.5",
+    blue: "bg-[#A9BAF0] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(72, 11, 32,0.12)] hover:-translate-y-0.5",
+    peach: "bg-[#FED7AA] text-ink border-ink/20 hover:border-ink shadow-[1.5px_1.5px_0px_rgba(72, 11, 32,0.12)] hover:-translate-y-0.5",
   };
 
   const activeClasses =

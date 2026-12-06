@@ -6,16 +6,16 @@ import { OddlyyyLogo } from "@/components/ui/OddlyyyLogo"
 // Oddlyyy customized showcase demo
 export default function DemoOddlyyy() {
   return (
-    <div className="w-full bg-[#A04C34]">
+    <div className="w-full bg-[#D90832]">
       <PushpinTearFooter
         brand="oddlyyy."
         name="Be the exception."
         logoHref="/"
         logo={<OddlyyyLogo size="sm" variant="cream" interactive={false} />}
-        sheet="#A04C34"
-        paper="#F4E4DC"
-        sheetInk="#F4E4DC"
-        paperInk="#202028"
+        sheet="#D90832"
+        paper="#FFF3DF"
+        sheetInk="#FFF3DF"
+        paperInk="#480B20"
         seed={23}
         email="hello@oddlyyy.studio"
         newsletter={{ label: "clever little systems, once a month", placeholder: "your@email.com" }}

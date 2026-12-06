@@ -210,7 +210,7 @@ export const GALLERY_HEADING_DEFAULTS = {
 } as const;
 
 function transformThinkingButtonSource(source: string, mode: EffectMode) {
-  const background = mode === "light" ? "#f4f7fb" : "#111318";
+  const background = mode === "light" ? "#FFF3DF" : "#111318";
   const plate = mode === "light"
     ? ["#60a5fa", "#3b82f6", "#2563eb"]
     : ["#2563eb", "#1d4ed8", "#1e40af"];
@@ -682,7 +682,7 @@ function transformGalleryHeadingSource(
   mode: EffectMode,
   variant: GalleryHeadingConfiguration,
 ) {
-  const background = mode === "light" ? "#f4f7fb" : "#000000";
+  const background = mode === "light" ? "#FFF3DF" : "#000000";
   const ink = mode === "light" ? variant.ink.light : variant.ink.dark;
   const font = GALLERY_HEADING_FONTS[variant.type.font];
 
@@ -1354,7 +1354,7 @@ function transformEpiludeWordmarkSource(source: string, mode: EffectMode) {
 }
 
 function transformAudioWordmarkSource(source: string, mode: EffectMode) {
-  const background = mode === "light" ? "#f4f7fb" : "#000";
+  const background = mode === "light" ? "#FFF3DF" : "#000";
   const ink = mode === "light" ? "#172033" : "#E8EEE9";
   const secondaryInk = mode === "light" ? "#536076" : "#c9d4cc";
   const accent = mode === "light" ? "#315efb" : "#7080ff";
@@ -1383,7 +1383,7 @@ const EFFECTS = {
     background: "#0d0a12",
     theme: {
       nativeMode: "dark",
-      lightBackground: "#f4f7fb",
+      lightBackground: "#FFF3DF",
       darkBackground: "#0d0a12",
       invertBackground: true,
     },
@@ -1450,7 +1450,7 @@ const EFFECTS = {
     background: "#050505",
     theme: {
       nativeMode: "dark",
-      lightBackground: "#f4f7fb",
+      lightBackground: "#FFF3DF",
       darkBackground: "#050505",
       invertBackground: true,
     },
@@ -1465,7 +1465,7 @@ const EFFECTS = {
     background: "#020614",
     theme: {
       nativeMode: "dark",
-      lightBackground: "#f4f7fb",
+      lightBackground: "#FFF3DF",
       darkBackground: "#020614",
       invertBackground: true,
     },
@@ -1480,7 +1480,7 @@ const EFFECTS = {
     background: "#03090d",
     theme: {
       nativeMode: "dark",
-      lightBackground: "#f4f7fb",
+      lightBackground: "#FFF3DF",
       darkBackground: "#03090d",
       invertBackground: true,
     },
@@ -1494,7 +1494,7 @@ const EFFECTS = {
     source: thinkingSource,
     background: "#111318",
     theme: {
-      lightBackground: "#f4f7fb",
+      lightBackground: "#FFF3DF",
       darkBackground: "#111318",
     },
     transformSource: transformThinkingButtonSource,
@@ -1504,28 +1504,28 @@ const EFFECTS = {
     title: "Sliding Text CTA button",
     source: slidingTextCtaSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     targets: [{ selector: ".component-wrapper button", role: "button", preserveTransform: true }],
   },
   floatingDotsCta: {
     title: "Floating Dots CTA button",
     source: floatingDotsCtaSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     targets: [{ selector: ".component-wrapper button", role: "button", preserveTransform: true }],
   },
   launchButton: {
     title: "Gradient Launch button",
     source: launchButtonSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     targets: [{ selector: ".component-wrapper button", role: "button", preserveTransform: true }],
   },
   dotBorderButton: {
     title: "Dot Border button",
     source: dotBorderButtonSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     transformSource: transformDotBorderButtonSource,
     targets: [{ selector: ".component-wrapper .btn-wrapper", role: "button", preserveTransform: true }],
   },
@@ -1533,35 +1533,35 @@ const EFFECTS = {
     title: "Gradient CTA button",
     source: gradientCtaSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     targets: [{ selector: ".component-wrapper button", role: "button", preserveTransform: true }],
   },
   spinningBorderButton: {
     title: "Spinning Border button",
     source: spinningBorderButtonSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     targets: [{ selector: ".component-wrapper button", role: "button", preserveTransform: true }],
   },
   glassmorphismCta: {
     title: "Glassmorphism CTA button",
     source: glassmorphismCtaSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     targets: [{ selector: ".component-wrapper a", role: "button", preserveTransform: true }],
   },
   generateButton: {
     title: "Generate button",
     source: generateButtonSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     targets: [{ selector: ".component-wrapper .btn-wrapper", role: "button", preserveTransform: true }],
   },
   gradientPillButton: {
     title: "Gradient Pill button",
     source: gradientPillButtonSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     transformSource: transformGradientPillButtonSource,
     targets: [{ selector: ".component-wrapper button", role: "button", preserveTransform: true }],
   },
@@ -1569,7 +1569,7 @@ const EFFECTS = {
     title: "Gradient Beam CTA button",
     source: gradientBeamCtaSource,
     background: "#111318",
-    theme: { lightBackground: "#f4f7fb", darkBackground: "#111318" },
+    theme: { lightBackground: "#FFF3DF", darkBackground: "#111318" },
     targets: [{ selector: ".component-wrapper button", role: "button", preserveTransform: true }],
   },
   recursiveErosion: {
@@ -1589,7 +1589,7 @@ const EFFECTS = {
     background: "#000000",
     theme: {
       nativeMode: "dark",
-      lightBackground: "#f4f7fb",
+      lightBackground: "#FFF3DF",
       darkBackground: "#000000",
       invertBackground: true,
     },
@@ -1609,7 +1609,7 @@ const EFFECTS = {
     source: epiludeFooterSource,
     background: "#0c0c0d",
     theme: {
-      lightBackground: "#f4f7fb",
+      lightBackground: "#FFF3DF",
       darkBackground: "#0c0c0d",
     },
     transformSource: transformEpiludeWordmarkSource,
@@ -1620,7 +1620,7 @@ const EFFECTS = {
     source: audioWordmarkSource,
     background: "#000000",
     theme: {
-      lightBackground: "#f4f7fb",
+      lightBackground: "#FFF3DF",
       darkBackground: "#000000",
     },
     transformSource: transformAudioWordmarkSource,
@@ -1631,7 +1631,7 @@ const EFFECTS = {
     source: galleryHeadingSource,
     background: "#000000",
     theme: {
-      lightBackground: "#f4f7fb",
+      lightBackground: "#FFF3DF",
       darkBackground: "#000000",
     },
     transformSource: (source, mode) => transformGalleryHeadingSource(source, mode, GALLERY_HEADING_VARIANTS[GALLERY_HEADING_DEFAULTS.variant]),

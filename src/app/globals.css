@@ -67,52 +67,52 @@
 
 @layer base {
   :root {
-    /* Official Seven-Shade Beige-to-Red Editorial Palette (Sampled from Swatch) */
-    --palette-beige: #FFF4E8;
-    --palette-peach-soft: #F4B99D;
-    --palette-peach-warm: #F19A7F;
-    --palette-coral: #E76A5C;
-    --palette-red: #D53F2D;
-    --palette-brick: #A82D1E;
-    --palette-burgundy: #771D14;
+    /* Official Cherry Riot Editorial Palette */
+    --palette-beige: #FFF3DF;
+    --palette-peach-soft: #FFC19D;
+    --palette-peach-warm: #FFC19D;
+    --palette-coral: #FF414D;
+    --palette-red: #D90832;
+    --palette-brick: #FF414D;
+    --palette-burgundy: #480B20;
 
     /* Semantic Design Tokens */
-    --color-background: #FFF4E8;
-    --color-background-soft: #F4B99D;
-    --color-surface: #FFF6EC;
-    --color-surface-soft: #F4B99D;
-    --color-surface-warm: #F19A7F;
-    --color-surface-coral: #E76A5C;
-    --color-surface-secondary: #F4B99D;
-    --color-primary: #D53F2D;
-    --color-secondary: #F19A7F;
-    --color-accent: #D53F2D;
-    --color-accent-hover: #A82D1E;
-    --color-accent-dark: #771D14;
-    --color-text: #2B1810;
-    --color-text-primary: #2B1810;
-    --color-text-secondary: #633C2E;
-    --color-text-muted: #633C2E;
-    --color-border: rgba(119, 29, 20, 0.14);
-    --color-white: #FFF6EC;
+    --color-background: #FFF3DF;
+    --color-background-soft: #FFC19D;
+    --color-surface: #FFF3DF;
+    --color-surface-soft: #FFC19D;
+    --color-surface-warm: #FFC19D;
+    --color-surface-coral: #FF414D;
+    --color-surface-secondary: #FFC19D;
+    --color-primary: #D90832;
+    --color-secondary: #FFC19D;
+    --color-accent: #D90832;
+    --color-accent-hover: #FF414D;
+    --color-accent-dark: #480B20;
+    --color-text: #480B20;
+    --color-text-primary: #480B20;
+    --color-text-secondary: rgba(72, 11, 32, 0.78);
+    --color-text-muted: rgba(72, 11, 32, 0.78);
+    --color-border: rgba(72, 11, 32, 0.14);
+    --color-white: #FFF3DF;
 
-    --bg-paper: #FFF6EC;
-    --bg-paper-warm: #F4B99D;
-    --bg-cream: #FFF6EC;
-    --text-ink: #2B1810;
-    --accent-terracotta: #D53F2D;
-    --electric-blue: #D53F2D;
-    --deep-cobalt: #771D14;
-    --secondary-blue: #E76A5C;
-    --soft-lavender: #F4B99D;
-    --muted-blue-grey: #633C2E;
-    --notebook-yellow: #F4B99D;
-    --notebook-pink: #F19A7F;
-    --notebook-mint: #FFF4E8;
-    --notebook-blue: #D53F2D;
-    --notebook-lavender: #F4B99D;
-    --accent-lavender: #E76A5C;
-    --bg-mint: #FFF4E8;
+    --bg-paper: #FFF3DF;
+    --bg-paper-warm: #FFC19D;
+    --bg-cream: #FFF3DF;
+    --text-ink: #480B20;
+    --accent-terracotta: #D90832;
+    --electric-blue: #D90832;
+    --deep-cobalt: #480B20;
+    --secondary-blue: #FF414D;
+    --soft-lavender: #FFC19D;
+    --muted-blue-grey: rgba(72, 11, 32, 0.78);
+    --notebook-yellow: #FFC19D;
+    --notebook-pink: #FFC19D;
+    --notebook-mint: #FFF3DF;
+    --notebook-blue: #D90832;
+    --notebook-lavender: #FFC19D;
+    --accent-lavender: #FF414D;
+    --bg-mint: #FFF3DF;
 
     /* Global Typography Architecture: Anton (Condensed Display) x Bodoni Moda (Editorial Serif) x DM Sans (Body) */
     --font-display: var(--font-anton), 'Arial Narrow', Impact, sans-serif;
@@ -124,84 +124,84 @@
     --font-retro: var(--font-yellowtail), var(--font-accent), cursive;
 
     /* Standard component color tokens */
-    --background: #FFF4E8;
-    --foreground: #2B1810;
-    --surface: #FFF6EC;
-    --color-foreground: #2B1810;
-    --color-muted-foreground: #633C2E;
-    --color-card: #FFF6EC;
+    --background: #FFF3DF;
+    --foreground: #480B20;
+    --surface: #FFF3DF;
+    --color-foreground: #480B20;
+    --color-muted-foreground: rgba(72, 11, 32, 0.78);
+    --color-card: #FFF3DF;
 
-    --card: #FFF6EC;
-    --card-foreground: #2B1810;
-    --popover: #FFF6EC;
-    --popover-foreground: #2B1810;
-    --primary: #D53F2D;
-    --primary-foreground: #FFF6EC;
-    --secondary: #F4B99D;
-    --secondary-foreground: #2B1810;
-    --muted: #F4B99D;
-    --muted-foreground: #633C2E;
-    --accent: #F4B99D;
-    --accent-foreground: #2B1810;
-    --destructive: #A82D1E;
-    --destructive-foreground: #FFF6EC;
-    --border: rgba(119, 29, 20, 0.14);
-    --input: rgba(119, 29, 20, 0.22);
-    --ring: #D53F2D;
+    --card: #FFF3DF;
+    --card-foreground: #480B20;
+    --popover: #FFF3DF;
+    --popover-foreground: #480B20;
+    --primary: #D90832;
+    --primary-foreground: #FFF3DF;
+    --secondary: #FFC19D;
+    --secondary-foreground: #480B20;
+    --muted: #FFC19D;
+    --muted-foreground: rgba(72, 11, 32, 0.78);
+    --accent: #FFC19D;
+    --accent-foreground: #480B20;
+    --destructive: #D90832;
+    --destructive-foreground: #FFF3DF;
+    --border: rgba(72, 11, 32, 0.14);
+    --input: rgba(72, 11, 32, 0.22);
+    --ring: #D90832;
 
     /* Chart / Accent tokens */
-    --chart-1: #D53F2D;
-    --chart-2: #E76A5C;
-    --chart-3: #F19A7F;
-    --chart-4: #F4B99D;
-    --chart-5: #771D14;
+    --chart-1: #D90832;
+    --chart-2: #FF414D;
+    --chart-3: #FFC19D;
+    --chart-4: #FFF3DF;
+    --chart-5: #480B20;
   }
 
   * {
-    border-color: rgba(119, 29, 20, 0.14);
+    border-color: rgba(72, 11, 32, 0.14);
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #FFF4E8;
-    color: #2B1810;
+    background-color: #FFF3DF;
+    color: #480B20;
   }
 
   body {
-    background-color: #FFF4E8;
-    color: #2B1810;
+    background-color: #FFF3DF;
+    color: #480B20;
     font-family: var(--font-primary);
     min-height: 100vh;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #D53F2D;
-    color: #FFF6EC;
+    background-color: #D90832;
+    color: #FFF3DF;
   }
 }
 
 @layer utilities {
   /* Notebook Ruled Background */
   .bg-notebook-ruled {
-    background-color: #FFF6EC;
+    background-color: #FFF3DF;
     background-image: repeating-linear-gradient(
       transparent,
       transparent 31px,
-      rgba(119, 29, 20, 0.06) 31px,
-      rgba(119, 29, 20, 0.06) 32px
+      rgba(72, 11, 32, 0.06) 31px,
+      rgba(72, 11, 32, 0.06) 32px
     );
     background-size: 100% 32px;
   }
 
   .bg-notebook-paper {
-    background-color: #FFF6EC;
+    background-color: #FFF3DF;
   }
 
   .bg-notebook-warm {
-    background-color: #F4B99D;
+    background-color: #FFC19D;
   }
 
   /* Typography Utilities: Recoleta x Berthold Pairing */
@@ -378,41 +378,41 @@
 
   /* Editorial hairline border */
   .border-ink-hairline {
-    border-color: rgba(34, 33, 38, 0.15);
+    border-color: rgba(72, 11, 32, 0.15);
   }
 
   /* Quirky offset shadow utilities */
   .shadow-ink-offset {
-    box-shadow: 3px 3px 0px #222126;
+    box-shadow: 3px 3px 0px #480B20;
   }
 
   .shadow-ink-offset-lg {
-    box-shadow: 5px 5px 0px #222126;
+    box-shadow: 5px 5px 0px #480B20;
   }
 
   .shadow-terracotta-offset {
-    box-shadow: 3px 3px 0px #A94F35;
+    box-shadow: 3px 3px 0px #D90832;
   }
 
   /* Notebook Scrapbook Elements */
   .shadow-paper {
-    box-shadow: 0 1px 3px rgba(34, 33, 38, 0.06), 0 4px 12px rgba(34, 33, 38, 0.04);
+    box-shadow: 0 1px 3px rgba(72, 11, 32, 0.06), 0 4px 12px rgba(72, 11, 32, 0.04);
   }
 
   .shadow-paper-lift {
-    box-shadow: 0 4px 12px rgba(34, 33, 38, 0.08), 0 12px 24px rgba(34, 33, 38, 0.06);
+    box-shadow: 0 4px 12px rgba(72, 11, 32, 0.08), 0 12px 24px rgba(72, 11, 32, 0.06);
   }
 
   .shadow-hard {
-    box-shadow: 3px 3px 0px #222126;
+    box-shadow: 3px 3px 0px #480B20;
   }
 
   .shadow-hard-sm {
-    box-shadow: 2px 2px 0px #222126;
+    box-shadow: 2px 2px 0px #480B20;
   }
 
   .shadow-hard-lg {
-    box-shadow: 5px 5px 0px #222126;
+    box-shadow: 5px 5px 0px #480B20;
   }
 
   .shadow-hard-yellow {
@@ -420,7 +420,7 @@
   }
 
   .shadow-hard-terracotta {
-    box-shadow: 3px 3px 0px #A94F35;
+    box-shadow: 3px 3px 0px #D90832;
   }
 
   /* Washi Tape strip utility */
@@ -443,7 +443,7 @@
 
   /* Noise grain effect for tactile agency print feel */
   .bg-noise {
-    background-image: radial-gradient(rgba(32, 32, 40, 0.04) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(72, 11, 32, 0.04) 1px, transparent 1px);
     background-size: 16px 16px;
   }
 
@@ -460,7 +460,7 @@
     left: 0;
     width: 0%;
     height: 2px;
-    background-color: #D53F2D;
+    background-color: #D90832;
     transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   }
 

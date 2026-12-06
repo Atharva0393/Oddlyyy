@@ -53,7 +53,7 @@ export const NotebookHero: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[calc(100svh-4rem)] flex flex-col justify-center pt-6 xs:pt-8 sm:py-8 lg:py-10 pb-12 sm:pb-16 overflow-hidden border-b border-[#222126]/12"
+      className="relative min-h-[calc(100svh-4rem)] flex flex-col justify-center pt-6 xs:pt-8 sm:py-8 lg:py-10 pb-12 sm:pb-16 overflow-hidden border-b border-[#480B20]/12"
     >
       <div
         ref={contentRef}
@@ -70,7 +70,7 @@ export const NotebookHero: React.FC = () => {
         {/* 2. MAIN CENTER HERO HEADLINE: Bold Berthold x Expressive Recoleta Typography */}
         <div className="relative w-full max-w-4xl xl:max-w-5xl mx-auto flex items-center justify-center mb-3.5 xs:mb-4 sm:mb-6">
           <div className="w-full px-2 sm:px-4 text-center">
-            <h1 className="text-[clamp(2.25rem,9.5vw,3.75rem)] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6.75rem] 2xl:text-[7.75rem] text-[#222126] leading-[0.92] sm:leading-[0.88] tracking-tight uppercase select-none">
+            <h1 className="text-[clamp(2.25rem,9.5vw,3.75rem)] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6.75rem] 2xl:text-[7.75rem] text-[#480B20] leading-[0.92] sm:leading-[0.88] tracking-tight uppercase select-none">
               <span ref={topLineRef} className="font-primary font-black block sm:whitespace-nowrap will-change-transform">
                 <SplitText text="GOOD IDEAS" immediate delay={0.08} stagger={0.07} duration={0.65} />
               </span>
@@ -109,7 +109,7 @@ export const NotebookHero: React.FC = () => {
 
         {/* 3. SMALL EDITORIAL ANNOTATION BELOW HEADLINE */}
         <Reveal immediate delay={0.36} y={10} className="mb-4 xs:mb-5 sm:mb-6">
-          <span className="font-accent text-sm xs:text-base sm:text-lg md:text-xl text-[#222126]/60 select-none inline-flex items-center gap-1.5">
+          <span className="font-accent text-sm xs:text-base sm:text-lg md:text-xl text-[#480B20]/60 select-none inline-flex items-center gap-1.5">
             <span>a little different, on purpose</span>
             <span className="text-sm xs:text-base sm:text-lg leading-none font-accent">&#x2192;&#xFE0E;</span>
           </span>
@@ -117,7 +117,7 @@ export const NotebookHero: React.FC = () => {
 
         {/* 4. DESCRIPTION: Centered, readable, comfortable line-height */}
         <Reveal immediate delay={0.44} y={14}>
-          <p className="font-primary text-[14px] xs:text-[15px] sm:text-base lg:text-[19px] text-[#222126]/85 max-w-[320px] xs:max-w-md sm:max-w-xl lg:max-w-2xl mx-auto leading-relaxed xs:leading-[1.65] font-normal mb-6 xs:mb-7 sm:mb-8 text-center px-2">
+          <p className="font-primary text-[14px] xs:text-[15px] sm:text-base lg:text-[19px] text-[#480B20]/85 max-w-[320px] xs:max-w-md sm:max-w-xl lg:max-w-2xl mx-auto leading-relaxed xs:leading-[1.65] font-normal mb-6 xs:mb-7 sm:mb-8 text-center px-2">
             We&apos;re Oddlyyy. A creative studio building distinctive brands,
             digital experiences and clever little things that refuse to blend in.
           </p>
@@ -128,7 +128,7 @@ export const NotebookHero: React.FC = () => {
           <Magnetic strength={0.22}>
             <Link
               href="/work"
-              className="group inline-flex items-center justify-center gap-2 h-11 xs:h-12 sm:h-13 px-7 xs:px-8 sm:px-10 bg-[#222126] text-[#F7F6F0] font-bold text-xs xs:text-[13px] sm:text-sm uppercase tracking-wider rounded-lg border border-[#222126] shadow-[3px_3px_0px_#FFD84D] hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#FFD84D] active:translate-y-0 transition-all select-none"
+              className="group inline-flex items-center justify-center gap-2 h-11 xs:h-12 sm:h-13 px-7 xs:px-8 sm:px-10 bg-[#480B20] text-[#FFF3DF] font-bold text-xs xs:text-[13px] sm:text-sm uppercase tracking-wider rounded-lg border border-[#480B20] shadow-[3px_3px_0px_#FFD84D] hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#FFD84D] active:translate-y-0 transition-all select-none"
             >
               <span>SEE WHAT WE COOK</span>
               <ArrowUpRight className="w-3.5 h-3.5 xs:w-4 xs:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-[#FFD84D]" />

@@ -27,7 +27,7 @@ export const PolaroidFrame: React.FC<PolaroidFrameProps> = ({
   return (
     <div
       className={cn(
-        "relative p-3 pb-5 bg-white border border-[#222126]/20 shadow-[3px_4px_12px_rgba(34,33,38,0.08)] transition-transform hover:rotate-0 duration-300",
+        "relative p-3 pb-5 bg-white border border-[#480B20]/20 shadow-[3px_4px_12px_rgba(72, 11, 32,0.08)] transition-transform hover:rotate-0 duration-300",
         className
       )}
       style={{ transform: `rotate(${rotate}deg)` }}
@@ -56,7 +56,7 @@ export const PolaroidFrame: React.FC<PolaroidFrameProps> = ({
       )}
 
       {/* Photo canvas */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F2EDE3] border border-[#222126]/10">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F2EDE3] border border-[#480B20]/10">
         <Image
           src={src}
           alt={alt}
@@ -67,7 +67,7 @@ export const PolaroidFrame: React.FC<PolaroidFrameProps> = ({
       </div>
 
       {caption && (
-        <p className="mt-3 text-center font-accent text-sm sm:text-base text-[#222126]/80 font-medium">
+        <p className="mt-3 text-center font-accent text-sm sm:text-base text-[#480B20]/80 font-medium">
           {caption}
         </p>
       )}

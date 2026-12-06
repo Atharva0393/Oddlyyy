@@ -22,7 +22,7 @@ const POSITIVE_WORDS = [
 const PARTICLE_EMOJIS = ["❤️", "💖", "✨", "✦", "★", "🧡", "🌸"];
 
 const BADGE_COLORS = [
-  "bg-[#FFD84D] text-[#222126] border-[#222126]/20",
+  "bg-[#FFD84D] text-[#480B20] border-[#480B20]/20",
   "bg-[#A9DCC4] text-[#1D4A38] border-[#1D4A38]/20",
   "bg-[#F3B5CB] text-[#5C1D33] border-[#5C1D33]/20",
   "bg-[#A9BAF0] text-[#1E2C68] border-[#1E2C68]/20",
@@ -138,7 +138,7 @@ export const AboutWhyWeStarted: React.FC = () => {
             <motion.div
               whileHover={shouldReduceMotion ? {} : { rotate: 1, scale: 1.02 }}
               transition={{ duration: 0.3 }}
-              className="relative w-full max-w-sm rounded-[32px] p-8 sm:p-10 bg-[#FAF3EE] border border-ink/15 shadow-[0_12px_32px_rgba(32,32,40,0.06)] select-none overflow-visible"
+              className="relative w-full max-w-sm rounded-[32px] p-8 sm:p-10 bg-[#FFF3DF] border border-ink/15 shadow-[0_12px_32px_rgba(72, 11, 32,0.06)] select-none overflow-visible"
             >
               {/* Corner Tape Detail */}
               <div
@@ -197,7 +197,7 @@ export const AboutWhyWeStarted: React.FC = () => {
                     onMouseEnter={handleHover}
                     whileHover={{ scale: 1.12, rotate: 6 }}
                     whileTap={{ scale: 0.88, rotate: -6 }}
-                    className="group w-16 h-16 rounded-full border-2 border-terracotta/40 hover:border-terracotta bg-[#FAF3EE] hover:bg-terracotta/10 flex items-center justify-center text-terracotta transition-all duration-200 cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta select-none"
+                    className="group w-16 h-16 rounded-full border-2 border-terracotta/40 hover:border-terracotta bg-[#FFF3DF] hover:bg-terracotta/10 flex items-center justify-center text-terracotta transition-all duration-200 cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta select-none"
                     aria-label="Tap to stamp"
                   >
                     {/* Idle asterisk, transforms to heart on hover */}

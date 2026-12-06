@@ -18,8 +18,8 @@ export const HALFTONE_PALETTES = {
   ember: { ground: "#110d0b", flow: "#d9521d", hot: "#ffb27c", text: "#fbf3ea" },
   cobalt: { ground: "#070a16", flow: "#3360f2", hot: "#a8c0ff", text: "#eef2ff" },
   jade: { ground: "#06110d", flow: "#1f9a6b", hot: "#a6f0c8", text: "#ecfbf3" },
-  oddlyyy: { ground: "#FFF6EC", flow: "#F4B99D", hot: "#E76A5C", text: "#2B1810" },
-  oddlyyyPeach: { ground: "#F4B99D", flow: "#E76A5C", hot: "#D53F2D", text: "#2B1810" },
+  oddlyyy: { ground: "#FFF3DF", flow: "#FFC19D", hot: "#FF414D", text: "#480B20" },
+  oddlyyyPeach: { ground: "#FFC19D", flow: "#FF414D", hot: "#D90832", text: "#480B20" },
 } satisfies Record<string, HalftonePalette>
 
 export type HalftonePaletteName = keyof typeof HALFTONE_PALETTES

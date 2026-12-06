@@ -11,12 +11,12 @@ export const Footer: React.FC = () => {
       brand="oddlyyy."
       name="Be the exception."
       logoHref="/"
-      logo={<OddlyyyLogo size="sm" variant="cream" inkColor="#FFF4E8" dotColor="#F4B99D" interactive={false} />}
-      sheet="#D53F2D"
-      paper="#FFF6EC"
-      sheetInk="#FFF4E8"
-      paperInk="#2B1810"
-      pinColor="#D53F2D"
+      logo={<OddlyyyLogo size="sm" variant="cream" inkColor="#FFF3DF" dotColor="#FFC19D" interactive={false} />}
+      sheet="#D90832"
+      paper="#FFF3DF"
+      sheetInk="#FFF3DF"
+      paperInk="#480B20"
+      pinColor="#D90832"
       seed={42}
       email={siteConfig.email}
       newsletter={null}

@@ -37,7 +37,7 @@ const SERVICE_CARD_COPY: Record<
       "Custom Platforms",
     ],
     ctaLabel: "EXPLORE WEB & DIGITAL",
-    glowColor: "#F4B99D",
+    glowColor: "#FFC19D",
   },
   "ai-automation": {
     headline: "AI & AUTOMATION",
@@ -55,7 +55,7 @@ const SERVICE_CARD_COPY: Record<
       "Custom AI Pipelines",
     ],
     ctaLabel: "EXPLORE AI & AUTOMATION",
-    glowColor: "#FFF4E8",
+    glowColor: "#FFF3DF",
   },
   "brand-identity": {
     headline: "BRAND IDENTITY",
@@ -73,7 +73,7 @@ const SERVICE_CARD_COPY: Record<
       "Brand Guidelines",
     ],
     ctaLabel: "EXPLORE BRAND IDENTITY",
-    glowColor: "#FFF6EC",
+    glowColor: "#FFF3DF",
   },
   "content-campaigns": {
     headline: "CONTENT & CAMPAIGNS",
@@ -91,7 +91,7 @@ const SERVICE_CARD_COPY: Record<
       "Launch Assets",
     ],
     ctaLabel: "EXPLORE CONTENT & CAMPAIGNS",
-    glowColor: "#F4B99D",
+    glowColor: "#FFC19D",
   },
   "the-odd-jobs": {
     headline: "THE ODD JOBS",
@@ -109,7 +109,7 @@ const SERVICE_CARD_COPY: Record<
       "Unusual Briefs",
     ],
     ctaLabel: "EXPLORE THE ODD JOBS",
-    glowColor: "#FFF4E8",
+    glowColor: "#FFF3DF",
   },
   "business-systems": {
     headline: "BUSINESS SYSTEMS",
@@ -127,7 +127,7 @@ const SERVICE_CARD_COPY: Record<
       "Business Workflows",
     ],
     ctaLabel: "EXPLORE BUSINESS SYSTEMS",
-    glowColor: "#FFF6EC",
+    glowColor: "#FFF3DF",
   },
   "mobile-app-development": {
     headline: "MOBILE APP DEVELOPMENT",
@@ -145,7 +145,7 @@ const SERVICE_CARD_COPY: Record<
       "App Integrations",
     ],
     ctaLabel: "EXPLORE MOBILE APPS",
-    glowColor: "#F4B99D",
+    glowColor: "#FFC19D",
   },
 };
 
@@ -227,14 +227,14 @@ export const RedesignServicesOverview: React.FC = () => {
   );
 
   return (
-    <div ref={rootRef} className="bg-transparent text-[#2B1810]">
+    <div ref={rootRef} className="bg-transparent text-[#480B20]">
       {/* 1. FULL-STAGE 3D INTERACTIVE SERVICES WHEEL (Pinned on Desktop & Tablet) */}
       <div
         ref={pinSectionRef}
         data-services-wheel-pin
         className="mx-auto max-w-[1440px] px-2.5 pt-2 pb-6 sm:px-5"
       >
-        <div className="relative w-full overflow-hidden rounded-[28px] md:rounded-[36px] border border-[#771D14]/16 bg-[radial-gradient(circle_at_50%_45%,rgba(255,246,236,0.94)_0%,rgba(255,244,232,0.88)_72%,rgba(244,185,157,0.35)_100%)] shadow-[0_24px_60px_rgba(119,29,20,0.10)] md:h-[calc(100svh-5.75rem)] md:min-h-[38rem]">
+        <div className="relative w-full overflow-hidden rounded-[28px] md:rounded-[36px] border border-[#480B20]/16 bg-[radial-gradient(circle_at_50%_45%,rgba(255, 243, 223,0.94)_0%,rgba(255, 243, 223,0.88)_72%,rgba(255, 193, 157,0.35)_100%)] shadow-[0_24px_60px_rgba(72, 11, 32,0.10)] md:h-[calc(100svh-5.75rem)] md:min-h-[38rem]">
           <WorksWheel
             items={SERVICE_WHEEL_ITEMS}
             label="Services '26"
@@ -253,7 +253,7 @@ export const RedesignServicesOverview: React.FC = () => {
         headline={
           <>
             NOT SURE WHICH{" "}
-            <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#D53F2D] underline decoration-[#E76A5C] decoration-2 underline-offset-[8px]">
+            <span className="font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#D90832] underline decoration-[#FF414D] decoration-2 underline-offset-[8px]">
               discipline fits?
             </span>
           </>

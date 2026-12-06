@@ -60,7 +60,7 @@ export function WorkDeck() {
   return (
     <section
       aria-labelledby="work-deck-heading"
-      className="relative bg-transparent px-4 py-10 text-[#2B1810] sm:px-6 md:py-6 lg:px-8 lg:py-4 xl:py-5"
+      className="relative bg-transparent px-4 py-10 text-[#480B20] sm:px-6 md:py-6 lg:px-8 lg:py-4 xl:py-5"
     >
       <div className="mx-auto max-w-7xl">
         {/* Header */}
@@ -68,10 +68,10 @@ export function WorkDeck() {
           <div className="max-w-3xl">
             <h2
               id="work-deck-heading"
-              className="font-display text-[clamp(1.65rem,2.75vw,2.65rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#2B1810]"
+              className="font-display text-[clamp(1.65rem,2.75vw,2.65rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#480B20]"
             >
               CRAFTED TO{" "}
-              <span className="inline-block rounded-full bg-[#D53F2D] px-3 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF6EC] sm:px-3.5">
+              <span className="inline-block rounded-full bg-[#D90832] px-3 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF3DF] sm:px-3.5">
                 be remembered.
               </span>
             </h2>

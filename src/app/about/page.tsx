@@ -50,7 +50,7 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="min-h-screen bg-transparent text-[#FAF7F2]">
+    <main className="min-h-screen bg-transparent text-[#FFF3DF]">
       <JsonLd data={[breadcrumbSchema, aboutPageSchema]} />
       <RedesignAboutView />
     </main>

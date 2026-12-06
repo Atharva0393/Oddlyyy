@@ -49,9 +49,9 @@ export const Header: React.FC = () => {
           isHome
             ? isFloatingHome
               ? "py-3 bg-transparent pointer-events-none"
-              : "bg-[#FFF4E8]/85 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#771D14]/12"
+              : "bg-[#FFF3DF]/85 backdrop-blur-md py-3 sm:py-3.5 border-b border-[#480B20]/12"
             : cn(
-                "border-b border-[#771D14]/14 bg-[#FFF6EC]/92 backdrop-blur-md",
+                "border-b border-[#480B20]/14 bg-[#FFF3DF]/92 backdrop-blur-md",
                 isScrolled ? "shadow-sm py-2" : "py-2.5 sm:py-3"
               )
         )}
@@ -60,7 +60,7 @@ export const Header: React.FC = () => {
           className={cn(
             "mx-auto flex items-center justify-between transition-all duration-300",
             isFloatingHome
-              ? "max-w-4xl px-4 sm:px-5 py-2 gap-3 lg:gap-5 rounded-full bg-[#FFF6EC]/92 backdrop-blur-md border border-[#771D14]/14 shadow-[0_12px_36px_rgba(119,29,20,0.10)] pointer-events-auto"
+              ? "max-w-4xl px-4 sm:px-5 py-2 gap-3 lg:gap-5 rounded-full bg-[#FFF3DF]/92 backdrop-blur-md border border-[#480B20]/14 shadow-[0_12px_36px_rgba(72, 11, 32,0.10)] pointer-events-auto"
               : "max-w-7xl px-4 sm:px-6 lg:px-8"
           )}
         >
@@ -87,10 +87,10 @@ export const Header: React.FC = () => {
               activeIndex={activeNavIndex}
               showLabel={true}
               className={cn(
-                "h-11 border-[#771D14]/12",
+                "h-11 border-[#480B20]/12",
                 isFloatingHome
-                  ? "bg-[#F4B99D]/35 border-transparent"
-                  : "bg-[#FFF6EC]/90 shadow-[0_6px_20px_rgba(119,29,20,0.06)]"
+                  ? "bg-[#FFC19D]/35 border-transparent"
+                  : "bg-[#FFF3DF]/90 shadow-[0_6px_20px_rgba(72, 11, 32,0.06)]"
               )}
               iconContainerClassName={isFloatingHome ? "px-2.5 lg:px-3" : "px-3 lg:px-4"}
             />
@@ -104,7 +104,7 @@ export const Header: React.FC = () => {
               size="xs"
             >
               <span>{isHome ? "Let's Talk" : primaryNavCta.label}</span>
-              <span className="inline-block transition-transform duration-200 text-[#F4B99D]">
+              <span className="inline-block transition-transform duration-200 text-[#FFC19D]">
                 ✦
               </span>
             </ShinyButton>
@@ -121,7 +121,7 @@ export const Header: React.FC = () => {
               onClick={() => setIsMobileMenuOpen(true)}
               aria-expanded={isMobileMenuOpen}
               aria-label="Open mobile navigation menu"
-              className="w-9 h-9 rounded-full border border-[#771D14]/20 bg-[#FFF6EC] flex items-center justify-center text-[#2B1810] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D53F2D]"
+              className="w-9 h-9 rounded-full border border-[#480B20]/20 bg-[#FFF3DF] flex items-center justify-center text-[#480B20] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D90832]"
             >
               <Menu className="w-4 h-4" />
             </button>

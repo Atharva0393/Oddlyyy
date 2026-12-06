@@ -143,12 +143,12 @@ const cardRotations = [
 ];
 
 const badgeStyleMap: Record<string, string> = {
-  terracotta: "bg-[#C2410C] text-cream border-[#222126]",
-  yellow: "bg-[#FFD84D] text-[#222126] border-[#222126]",
-  blue: "bg-[#4A69E2] text-white border-[#222126]",
-  mint: "bg-[#10B981] text-white border-[#222126]",
-  lavender: "bg-[#8B5CF6] text-white border-[#222126]",
-  crimson: "bg-[#BE123C] text-white border-[#222126]",
+  terracotta: "bg-[#C2410C] text-cream border-[#480B20]",
+  yellow: "bg-[#FFD84D] text-[#480B20] border-[#480B20]",
+  blue: "bg-[#4A69E2] text-white border-[#480B20]",
+  mint: "bg-[#10B981] text-white border-[#480B20]",
+  lavender: "bg-[#8B5CF6] text-white border-[#480B20]",
+  crimson: "bg-[#BE123C] text-white border-[#480B20]",
 };
 
 const tagStyleMap: Record<string, { bg: string; text: string; border: string }> = {
@@ -238,7 +238,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 <Magnetic strength={0.18}>
                   <Link
                     href={`/contact?service=${service.slug}`}
-                    className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#FAF3EE] border-2 border-ink text-ink font-primary font-bold text-sm sm:text-base shadow-ink-offset hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+                    className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#FFF3DF] border-2 border-ink text-ink font-primary font-bold text-sm sm:text-base shadow-ink-offset hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
                   >
                     <span>{service.primaryCtaLabel}</span>
                   </Link>
@@ -292,7 +292,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               <div
                 key={item.title}
                 data-deliverable-card
-                className="group relative p-7 sm:p-8 lg:p-9 rounded-[26px] bg-[#FFFDF9] border-2 border-ink shadow-[4px_4px_0px_#222126] hover:shadow-[7px_7px_0px_#222126] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[300px] sm:min-h-[330px]"
+                className="group relative p-7 sm:p-8 lg:p-9 rounded-[26px] bg-[#FFFDF9] border-2 border-ink shadow-[4px_4px_0px_#480B20] hover:shadow-[7px_7px_0px_#480B20] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[300px] sm:min-h-[330px]"
               >
                 {/* Scrapbook Washi Tape on alternating corners */}
                 <WashiTape
@@ -345,7 +345,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
       {/* ------------------------------------------------------------------ */}
       {/* SECTION C : HOW WE WORK (STUDIO NOTICE BOARD PINNED PROCESS)       */}
       {/* ------------------------------------------------------------------ */}
-      <section className="py-16 sm:py-24 border-b-2 border-ink/15 bg-[#FAF3EE]/85 relative overflow-visible">
+      <section className="py-16 sm:py-24 border-b-2 border-ink/15 bg-[#FFF3DF]/85 relative overflow-visible">
         <SectionContainer>
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 sm:mb-14">
             <div className="max-w-2xl space-y-2">
@@ -372,7 +372,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
             {/* Pinned Sticky Note on Desktop */}
             <div className="hidden lg:block relative shrink-0">
               <NoticeBoardPin color="yellow" className="absolute -top-6 left-1/2 -translate-x-1/2 z-20" />
-              <div className="bg-[#FFF6BF] border-2 border-ink rounded-xl p-3.5 sm:p-4 shadow-[3px_3px_0px_#222126] rotate-[-2deg] max-w-[220px]">
+              <div className="bg-[#FFF6BF] border-2 border-ink rounded-xl p-3.5 sm:p-4 shadow-[3px_3px_0px_#480B20] rotate-[-2deg] max-w-[220px]">
                 <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-ink/75 pb-1 border-b border-ink/15 mb-1.5">
                   <span className="text-terracotta">✳</span>
                   <span>ODDLYYY RULE</span>
@@ -395,7 +395,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 <div
                   key={step.step}
                   className={cn(
-                    "group relative p-6 sm:p-7 rounded-2xl bg-[#FFFDF9] border-2 border-ink shadow-[4px_4px_0px_#222126] hover:shadow-[6px_6px_0px_#222126] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between",
+                    "group relative p-6 sm:p-7 rounded-2xl bg-[#FFFDF9] border-2 border-ink shadow-[4px_4px_0px_#480B20] hover:shadow-[6px_6px_0px_#480B20] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between",
                     rotation
                   )}
                 >
@@ -424,7 +424,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                     <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-ink/10">
                       <span
                         className={cn(
-                          "inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border shadow-[1.5px_1.5px_0px_#222126]",
+                          "inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border shadow-[1.5px_1.5px_0px_#480B20]",
                           badgeClass
                         )}
                       >
@@ -491,7 +491,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
               {service.faqs.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-2xl bg-[#FFFDF9] border-2 border-ink shadow-[4px_4px_0px_#222126] flex flex-col justify-between"
+                  className="p-6 rounded-2xl bg-[#FFFDF9] border-2 border-ink shadow-[4px_4px_0px_#480B20] flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-terracotta">

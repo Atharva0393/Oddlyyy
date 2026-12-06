@@ -116,7 +116,7 @@ export const LimelightNav = ({
   return (
     <nav
       aria-label={ariaLabel}
-      className={`relative inline-flex items-center overflow-hidden rounded-full border border-[#771D14]/14 bg-[#FFF6EC]/90 text-[#2B1810] px-2 ${className}`}
+      className={`relative inline-flex items-center overflow-hidden rounded-full border border-[#480B20]/14 bg-[#FFF3DF]/90 text-[#480B20] px-2 ${className}`}
     >
       {items.map(({ id, icon, label, onClick, href }, index) => {
         const isActive = activeIndex === index;
@@ -127,14 +127,14 @@ export const LimelightNav = ({
                   className: `transition-colors duration-150 ${
                     showLabel ? "w-3.5 h-3.5" : "w-6 h-6"
                   } ${
-                    isActive ? "text-[#D53F2D] opacity-100" : "text-[#633C2E] opacity-75 group-hover:opacity-100 group-hover:text-[#2B1810]"
+                    isActive ? "text-[#D90832] opacity-100" : "text-[#480B20]/80 opacity-75 group-hover:opacity-100 group-hover:text-[#480B20]"
                   } ${(icon.props as { className?: string })?.className || ""} ${iconClassName}`,
                 })
               : null}
             {showLabel && label ? (
               <span
                 className={`text-xs lg:text-[13px] font-primary font-semibold uppercase tracking-wider whitespace-nowrap transition-colors duration-150 ${
-                  isActive ? "text-[#2B1810]" : "text-[#633C2E] group-hover:text-[#2B1810]"
+                  isActive ? "text-[#480B20]" : "text-[#480B20]/80 group-hover:text-[#480B20]"
                 }`}
               >
                 {label}
@@ -189,13 +189,13 @@ export const LimelightNav = ({
 
       <div
         ref={limelightRef}
-        className={`absolute top-0 z-10 w-12 h-[4px] rounded-full bg-[#D53F2D] shadow-[0_8px_18px_rgba(213,63,45,0.42)] ${
+        className={`absolute top-0 z-10 w-12 h-[4px] rounded-full bg-[#D90832] shadow-[0_8px_18px_rgba(217, 8, 50,0.42)] ${
           isReady ? "transition-[left] duration-300 ease-in-out motion-reduce:transition-none" : ""
         } ${limelightClassName}`}
         style={{ left: "-999px" }}
         aria-hidden="true"
       >
-        <div className="absolute left-[-35%] top-[4px] w-[170%] h-12 [clip-path:polygon(5%_100%,25%_0,75%_0,95%_100%)] bg-gradient-to-b from-[#D53F2D]/25 via-[#E76A5C]/10 to-transparent pointer-events-none" />
+        <div className="absolute left-[-35%] top-[4px] w-[170%] h-12 [clip-path:polygon(5%_100%,25%_0,75%_0,95%_100%)] bg-gradient-to-b from-[#D90832]/25 via-[#FF414D]/10 to-transparent pointer-events-none" />
       </div>
     </nav>
   );

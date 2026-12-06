@@ -23,17 +23,17 @@ export const LaptopIllustration: React.FC<{ className?: string }> = ({
       height="68"
       rx="6"
       fill="#D9D0C7"
-      stroke="#202028"
+      stroke="#480B20"
       strokeWidth="1.5"
     />
     {/* Inner screen bezel */}
-    <rect x="33" y="23" width="94" height="58" rx="3" fill="#202028" />
+    <rect x="33" y="23" width="94" height="58" rx="3" fill="#480B20" />
     {/* Active screen - Terracotta */}
-    <rect x="35" y="25" width="90" height="54" rx="2" fill="#B34E34" />
+    <rect x="35" y="25" width="90" height="54" rx="2" fill="#D90832" />
     {/* Screen glare reflection */}
     <path d="M35 25 L105 25 L35 70 Z" fill="white" opacity="0.08" />
     {/* Oddlyyy Asterisk centered on screen */}
-    <g transform="translate(80, 52)" fill="#FAF3EE">
+    <g transform="translate(80, 52)" fill="#FFF3DF">
       {[0, 45, 90, 135].map((angle, i) => (
         <rect
           key={i}
@@ -45,21 +45,21 @@ export const LaptopIllustration: React.FC<{ className?: string }> = ({
           transform={`rotate(${angle})`}
         />
       ))}
-      <circle r="4.8" fill="#FAF3EE" />
+      <circle r="4.8" fill="#FFF3DF" />
     </g>
     {/* Laptop base / keyboard plate */}
     <path
       d="M16 94 L28 86 L132 86 L144 94 C146 95.5 144 98 141 98 L19 98 C16 98 14 95.5 16 94 Z"
       fill="#E5DDD3"
-      stroke="#202028"
+      stroke="#480B20"
       strokeWidth="1.5"
     />
     {/* Keyboard inset */}
     <path d="M32 88 L38 93 L122 93 L128 88 Z" fill="#C8BEB3" />
     {/* Trackpad notch */}
-    <path d="M72 95 H88" stroke="#202028" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M72 95 H88" stroke="#480B20" strokeWidth="1.5" strokeLinecap="round" />
     {/* Soft shadow */}
-    <ellipse cx="80" cy="106" rx="66" ry="7" fill="#202028" opacity="0.12" />
+    <ellipse cx="80" cy="106" rx="66" ry="7" fill="#480B20" opacity="0.12" />
   </svg>
 );
 
@@ -107,11 +107,11 @@ export const RobotMascot: React.FC<{ className?: string }> = ({
       fill="none"
     >
       {/* Antenna */}
-      <path d="M48 24 V10" stroke="#D18770" strokeWidth="3.5" strokeLinecap="round" />
-      <circle cx="48" cy="8" r="5.5" fill="#FAF3EE" stroke="#D18770" strokeWidth="2.5" />
+      <path d="M48 24 V10" stroke="#FFC19D" strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="48" cy="8" r="5.5" fill="#FFF3DF" stroke="#FFC19D" strokeWidth="2.5" />
       {/* Side ears */}
-      <rect x="5" y="30" width="8" height="17" rx="4" fill="#D18770" stroke="#A04C34" strokeWidth="1" />
-      <rect x="83" y="30" width="8" height="17" rx="4" fill="#D18770" stroke="#A04C34" strokeWidth="1" />
+      <rect x="5" y="30" width="8" height="17" rx="4" fill="#FFC19D" stroke="#D90832" strokeWidth="1" />
+      <rect x="83" y="30" width="8" height="17" rx="4" fill="#FFC19D" stroke="#D90832" strokeWidth="1" />
       {/* Head body */}
       <rect
         x="10"
@@ -120,29 +120,29 @@ export const RobotMascot: React.FC<{ className?: string }> = ({
         height="54"
         rx="22"
         fill="#E4C8B5"
-        stroke="#A04C34"
+        stroke="#D90832"
         strokeWidth="2.5"
       />
       {/* Visor face */}
-      <rect x="18" y="26" width="60" height="38" rx="16" fill="#202028" />
+      <rect x="18" y="26" width="60" height="38" rx="16" fill="#480B20" />
       {/* Smiling eyes */}
       <path
         d="M30 46 C30 38 39 38 39 46"
-        stroke="#FAF3EE"
+        stroke="#FFF3DF"
         strokeWidth="3.5"
         strokeLinecap="round"
         fill="none"
       />
       <path
         d="M57 46 C57 38 66 38 66 46"
-        stroke="#FAF3EE"
+        stroke="#FFF3DF"
         strokeWidth="3.5"
         strokeLinecap="round"
         fill="none"
       />
       {/* Cute blush cheeks */}
-      <circle cx="26" cy="52" r="3" fill="#D18770" opacity="0.9" />
-      <circle cx="70" cy="52" r="3" fill="#D18770" opacity="0.9" />
+      <circle cx="26" cy="52" r="3" fill="#FFC19D" opacity="0.9" />
+      <circle cx="70" cy="52" r="3" fill="#FFC19D" opacity="0.9" />
     </svg>
   </div>
 );
@@ -154,14 +154,14 @@ export const PagePeelCorner: React.FC<{ className?: string }> = ({
   <div className={className}>
     <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-md overflow-visible" fill="none">
       {/* Terracotta revealed underneath */}
-      <path d="M16 100 L100 16 L100 100 Z" fill="#B34E34" />
+      <path d="M16 100 L100 16 L100 100 Z" fill="#D90832" />
       {/* Underlying shadow */}
       <path d="M16 100 Q 52 82 100 16 L 100 100 Z" fill="#1A1513" opacity="0.35" />
       {/* Curled flap */}
       <path
         d="M16 100 C 46 95 78 78 100 16 C 82 58 58 82 16 100 Z"
         fill="url(#curl-grad-detail)"
-        stroke="rgba(32,32,40,0.14)"
+        stroke="rgba(72, 11, 32,0.14)"
         strokeWidth="0.8"
       />
       {/* Cylindrical roll highlight */}
@@ -172,7 +172,7 @@ export const PagePeelCorner: React.FC<{ className?: string }> = ({
       <defs>
         <linearGradient id="curl-grad-detail" x1="0" y1="1" x2="1" y2="0">
           <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="40%" stopColor="#FAF3EE" />
+          <stop offset="40%" stopColor="#FFF3DF" />
           <stop offset="100%" stopColor="#DEC2B0" />
         </linearGradient>
         <linearGradient id="curl-back-detail" x1="0" y1="1" x2="1" y2="0">
@@ -218,9 +218,9 @@ export const SwatchCardsIllustration: React.FC<{ className?: string }> = ({
 }) => (
   <div className={className}>
     {/* Back terracotta card */}
-    <div className="absolute right-1 bottom-1 w-20 h-22 sm:w-22 sm:h-24 rounded-2xl bg-[#B34E34] shadow-[0_8px_18px_rgba(0,0,0,0.18)] border border-[#9A3E26] rotate-14 flex items-center justify-center" />
+    <div className="absolute right-1 bottom-1 w-20 h-22 sm:w-22 sm:h-24 rounded-2xl bg-[#D90832] shadow-[0_8px_18px_rgba(0,0,0,0.18)] border border-[#9A3E26] rotate-14 flex items-center justify-center" />
     {/* Front cream card with asterisk */}
-    <div className="absolute right-4 bottom-2 w-20 h-22 sm:w-22 sm:h-24 rounded-2xl bg-[#FAF3EE] shadow-[0_12px_24px_rgba(32,32,40,0.12)] border border-ink/10 -rotate-3 flex items-center justify-center p-3">
+    <div className="absolute right-4 bottom-2 w-20 h-22 sm:w-22 sm:h-24 rounded-2xl bg-[#FFF3DF] shadow-[0_12px_24px_rgba(72, 11, 32,0.12)] border border-ink/10 -rotate-3 flex items-center justify-center p-3">
       <svg viewBox="0 0 40 40" className="w-10 h-10 text-terracotta" fill="currentColor">
         {[0, 45, 90, 135].map((angle, i) => (
           <rect
@@ -249,26 +249,26 @@ export const MegaphoneIllustration: React.FC<{ className?: string }> = ({
     fill="none"
   >
     {/* Radiating sound lines around opening */}
-    <path d="M42 28 L32 18" stroke="#B34E34" strokeWidth="2.5" strokeLinecap="round" />
-    <path d="M30 40 L18 36" stroke="#B34E34" strokeWidth="2.5" strokeLinecap="round" />
-    <path d="M26 56 L12 56" stroke="#B34E34" strokeWidth="2.5" strokeLinecap="round" />
-    <path d="M30 72 L18 78" stroke="#B34E34" strokeWidth="2.5" strokeLinecap="round" />
-    <path d="M42 86 L32 98" stroke="#B34E34" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M42 28 L32 18" stroke="#D90832" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M30 40 L18 36" stroke="#D90832" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M26 56 L12 56" stroke="#D90832" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M30 72 L18 78" stroke="#D90832" strokeWidth="2.5" strokeLinecap="round" />
+    <path d="M42 86 L32 98" stroke="#D90832" strokeWidth="2.5" strokeLinecap="round" />
 
     {/* Megaphone handle */}
     <path
       d="M102 78 L110 104 C111 107 108 110 105 109 L96 105 C94 104 93 102 93 100 L90 76 Z"
-      fill="#D18770"
-      stroke="#202028"
+      fill="#FFC19D"
+      stroke="#480B20"
       strokeWidth="1.5"
     />
     {/* Handle trigger */}
-    <path d="M102 86 C104 88 104 91 102 93" stroke="#202028" strokeWidth="2" strokeLinecap="round" />
+    <path d="M102 86 C104 88 104 91 102 93" stroke="#480B20" strokeWidth="2" strokeLinecap="round" />
     {/* Megaphone body cone (terracotta) */}
     <path
       d="M126 50 L52 26 C48 25 44 28 44 32 L44 80 C44 84 48 87 52 86 L126 62 Z"
-      fill="#B34E34"
-      stroke="#202028"
+      fill="#D90832"
+      stroke="#480B20"
       strokeWidth="1.5"
     />
     {/* Megaphone bell rim (cream) */}
@@ -278,7 +278,7 @@ export const MegaphoneIllustration: React.FC<{ className?: string }> = ({
       rx="8"
       ry="28"
       fill="#F4DDD2"
-      stroke="#202028"
+      stroke="#480B20"
       strokeWidth="1.5"
     />
     {/* Megaphone inner horn opening */}
@@ -290,13 +290,13 @@ export const MegaphoneIllustration: React.FC<{ className?: string }> = ({
       width="14"
       height="16"
       rx="5"
-      fill="#FAF3EE"
-      stroke="#202028"
+      fill="#FFF3DF"
+      stroke="#480B20"
       strokeWidth="1.5"
     />
-    <ellipse cx="138" cy="56" rx="3" ry="8" fill="#E5DDD3" stroke="#202028" strokeWidth="1.5" />
+    <ellipse cx="138" cy="56" rx="3" ry="8" fill="#E5DDD3" stroke="#480B20" strokeWidth="1.5" />
     {/* Drop shadow */}
-    <ellipse cx="82" cy="116" rx="42" ry="6" fill="#202028" opacity="0.1" />
+    <ellipse cx="82" cy="116" rx="42" ry="6" fill="#480B20" opacity="0.1" />
   </svg>
 );
 
@@ -313,8 +313,8 @@ export const PuzzleIllustration: React.FC<{ className?: string }> = ({
     <g transform="translate(62, 28) rotate(14)">
       <path
         d="M10 10 H35 C35 18 45 18 45 10 H70 V35 C62 35 62 45 70 45 V70 H45 C45 62 35 62 35 70 H10 V45 C18 45 18 35 10 35 Z"
-        fill="#B34E34"
-        stroke="#202028"
+        fill="#D90832"
+        stroke="#480B20"
         strokeWidth="1.5"
       />
       {/* 3D bevel edge */}
@@ -328,13 +328,13 @@ export const PuzzleIllustration: React.FC<{ className?: string }> = ({
       {/* Drop shadow */}
       <path
         d="M14 74 H39 C39 66 49 66 49 74 H74 V79 H49 C49 71 39 71 39 79 H14 Z"
-        fill="#202028"
+        fill="#480B20"
         opacity="0.18"
       />
       <path
         d="M10 10 H35 C35 18 45 18 45 10 H70 V35 C78 35 78 45 70 45 V70 H45 C45 62 35 62 35 70 H10 V45 C2 45 2 35 10 35 Z"
-        fill="#FAF3EE"
-        stroke="#202028"
+        fill="#FFF3DF"
+        stroke="#480B20"
         strokeWidth="1.5"
       />
       {/* 3D edge */}
@@ -343,7 +343,7 @@ export const PuzzleIllustration: React.FC<{ className?: string }> = ({
         fill="#E2D5CA"
       />
       {/* Inner tactile dot */}
-      <circle cx="40" cy="40" r="3" fill="#D18770" opacity="0.6" />
+      <circle cx="40" cy="40" r="3" fill="#FFC19D" opacity="0.6" />
     </g>
   </svg>
 );
@@ -365,14 +365,14 @@ export const SmartphoneIllustration: React.FC<{ className?: string }> = ({
         width="68"
         height="114"
         rx="14"
-        fill="#202028"
+        fill="#480B20"
         stroke="#101016"
         strokeWidth="2"
       />
       {/* Screen area */}
-      <rect x="4" y="4" width="60" height="106" rx="10" fill="#FAF3EE" />
+      <rect x="4" y="4" width="60" height="106" rx="10" fill="#FFF3DF" />
       {/* Dynamic Notch / speaker */}
-      <rect x="22" y="7" width="24" height="4" rx="2" fill="#202028" />
+      <rect x="22" y="7" width="24" height="4" rx="2" fill="#480B20" />
       {/* Screen gradient waves */}
       <defs>
         <clipPath id="phoneScreenExact">
@@ -387,10 +387,10 @@ export const SmartphoneIllustration: React.FC<{ className?: string }> = ({
       <g clipPath="url(#phoneScreenExact)">
         <rect x="4" y="4" width="60" height="106" fill="url(#phoneBgExact)" />
         {/* Soft fluid terracotta wave */}
-        <path d="M4 75 Q 34 60, 64 78 L64 110 L4 110 Z" fill="#B34E34" />
+        <path d="M4 75 Q 34 60, 64 78 L64 110 L4 110 Z" fill="#D90832" />
         <path d="M4 88 Q 30 72, 64 92 L64 110 L4 110 Z" fill="#9A3E26" opacity="0.6" />
         {/* Asterisk centered on screen */}
-        <g transform="translate(34, 48)" fill="#B34E34">
+        <g transform="translate(34, 48)" fill="#D90832">
           {[0, 45, 90, 135].map((angle, i) => (
             <rect
               key={i}
@@ -402,7 +402,7 @@ export const SmartphoneIllustration: React.FC<{ className?: string }> = ({
               transform={`rotate(${angle})`}
             />
           ))}
-          <circle r="3.5" fill="#B34E34" />
+          <circle r="3.5" fill="#D90832" />
         </g>
       </g>
       {/* Glossy reflection */}
@@ -421,9 +421,9 @@ export const OddJobsBadgeIllustration: React.FC<{ className?: string }> = ({
     fill="none"
   >
     <g transform="translate(24, 28) rotate(-6)">
-      <circle cx="56" cy="42" r="38" fill="#B34E34" stroke="#202028" strokeWidth="2" />
-      <circle cx="56" cy="42" r="32" fill="#FAF3EE" />
-      <g transform="translate(56, 42)" fill="#B34E34">
+      <circle cx="56" cy="42" r="38" fill="#D90832" stroke="#480B20" strokeWidth="2" />
+      <circle cx="56" cy="42" r="32" fill="#FFF3DF" />
+      <g transform="translate(56, 42)" fill="#D90832">
         {[0, 45, 90, 135].map((angle, i) => (
           <rect
             key={i}
@@ -435,7 +435,7 @@ export const OddJobsBadgeIllustration: React.FC<{ className?: string }> = ({
             transform={`rotate(${angle})`}
           />
         ))}
-        <circle r="4.5" fill="#B34E34" />
+        <circle r="4.5" fill="#D90832" />
       </g>
     </g>
   </svg>
@@ -502,7 +502,7 @@ export const ServiceTactileCard: React.FC<ServiceTactileCardProps> = ({
     <motion.div
       whileHover={{ y: -4, transition: { duration: 0.25 } }}
       className={cn(
-        "relative rounded-[28px] p-6 sm:p-7 flex flex-col justify-between overflow-visible transition-all duration-300 min-h-[250px] sm:min-h-[270px] w-full max-w-[340px] sm:max-w-[360px] bg-[#FBF6F0] text-ink border border-ink/10 shadow-[0_12px_28px_rgba(32,32,40,0.06),0_2px_6px_rgba(32,32,40,0.03)] hover:shadow-[0_18px_36px_rgba(32,32,40,0.1),0_4px_10px_rgba(32,32,40,0.05)] group select-none",
+        "relative rounded-[28px] p-6 sm:p-7 flex flex-col justify-between overflow-visible transition-all duration-300 min-h-[250px] sm:min-h-[270px] w-full max-w-[340px] sm:max-w-[360px] bg-[#FBF6F0] text-ink border border-ink/10 shadow-[0_12px_28px_rgba(72, 11, 32,0.06),0_2px_6px_rgba(72, 11, 32,0.03)] hover:shadow-[0_18px_36px_rgba(72, 11, 32,0.1),0_4px_10px_rgba(72, 11, 32,0.05)] group select-none",
         className
       )}
     >

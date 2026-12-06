@@ -59,7 +59,7 @@ export const EditorialProjectCard: React.FC<EditorialProjectCardProps> = ({
     ? "bg-[#0D121D]"
     : isMeraki
     ? "bg-[#E2EBE5]"
-    : "bg-[#FFF8EF]";
+    : "bg-[#FFF3DF]";
 
   const cardRef = useRef<HTMLElement>(null);
   const showcaseRef = useRef<HTMLDivElement>(null);
@@ -127,7 +127,7 @@ export const EditorialProjectCard: React.FC<EditorialProjectCardProps> = ({
         "p-6 sm:p-8 lg:p-9",
         "min-h-[460px] sm:min-h-[500px] lg:h-[530px] xl:h-[550px]",
         "flex flex-col justify-between",
-        "shadow-[0_12px_36px_rgba(32,32,40,0.08),0_2px_8px_rgba(32,32,40,0.04)]",
+        "shadow-[0_12px_36px_rgba(72, 11, 32,0.08),0_2px_8px_rgba(72, 11, 32,0.04)]",
         className
       )}
     >
@@ -196,7 +196,7 @@ export const EditorialProjectCard: React.FC<EditorialProjectCardProps> = ({
           aria-hidden="true"
         >
           {/* Desktop Contextual Hover Pill */}
-          <div className="hidden md:flex items-center gap-1.5 absolute bottom-3.5 right-3.5 z-30 px-3 py-1.5 rounded-full bg-[#222126] text-[#F7F6F0] border border-[#222126] shadow-[2px_2px_0px_#FFD84D] font-mono text-[11px] font-bold uppercase tracking-wider opacity-0 translate-y-2 group-hover/img:opacity-100 group-hover/img:translate-y-0 transition-all duration-200 pointer-events-none">
+          <div className="hidden md:flex items-center gap-1.5 absolute bottom-3.5 right-3.5 z-30 px-3 py-1.5 rounded-full bg-[#480B20] text-[#FFF3DF] border border-[#480B20] shadow-[2px_2px_0px_#FFD84D] font-mono text-[11px] font-bold uppercase tracking-wider opacity-0 translate-y-2 group-hover/img:opacity-100 group-hover/img:translate-y-0 transition-all duration-200 pointer-events-none">
             <span>View Case Study</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-[#FFD84D]" />
           </div>

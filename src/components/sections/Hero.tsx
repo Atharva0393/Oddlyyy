@@ -53,7 +53,7 @@ export const Hero: React.FC = () => {
     <section
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden min-h-screen min-h-[100svh] min-h-[100dvh] flex items-center pt-20 sm:pt-24 lg:pt-28 bg-[#F4E4DC]"
+      className="relative overflow-hidden min-h-screen min-h-[100svh] min-h-[100dvh] flex items-center pt-20 sm:pt-24 lg:pt-28 bg-[#FFF3DF]"
     >
       {/* ---------------------------------------------------- */}
       {/* 01. FULL-BLEED TACTILE TORN-PAPER BACKGROUND LAYER   */}
@@ -77,7 +77,7 @@ export const Hero: React.FC = () => {
 
         {/* Subtle mobile readability mask to ensure text always has high contrast on small screens */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#F4E4DC] via-[#F4E4DC]/85 to-transparent/10 lg:hidden pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-[#FFF3DF] via-[#FFF3DF]/85 to-transparent/10 lg:hidden pointer-events-none"
           aria-hidden="true"
         />
       </div>

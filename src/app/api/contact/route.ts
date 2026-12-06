@@ -230,19 +230,19 @@ export async function POST(req: NextRequest) {
 <head>
   <meta charset="utf-8">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #FAF7F2; color: #222126; margin: 0; padding: 24px; }
-    .card { max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 2px solid #222126; border-radius: 12px; box-shadow: 6px 6px 0px #222126; overflow: hidden; }
-    .header { background: #A04C34; color: #F7F6F0; padding: 20px 28px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #FFF3DF; color: #480B20; margin: 0; padding: 24px; }
+    .card { max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 2px solid #480B20; border-radius: 12px; box-shadow: 6px 6px 0px #480B20; overflow: hidden; }
+    .header { background: #D90832; color: #FFF3DF; padding: 20px 28px; }
     .header h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
     .header p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
     .content { padding: 28px; }
     .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
-    .meta-table td { padding: 8px 12px; border-bottom: 1px solid rgba(34,33,38,0.1); font-size: 14px; }
-    .meta-table td.label { font-weight: 700; width: 140px; color: rgba(34,33,38,0.65); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; }
-    .meta-table td.value { font-weight: 600; color: #222126; }
-    .pill { display: inline-block; padding: 3px 10px; background: #FFD84D; border: 1px solid #222126; border-radius: 99px; font-size: 12px; font-weight: 700; margin-right: 6px; margin-bottom: 4px; }
-    .message-box { background: #FAF7F2; border-left: 4px solid #A04C34; border-radius: 4px; padding: 18px 20px; margin-top: 16px; font-size: 15px; line-height: 1.6; color: #222126; white-space: pre-wrap; }
-    .footer { padding: 16px 28px; background: #F7F6F0; border-top: 1px solid rgba(34,33,38,0.1); font-size: 12px; color: rgba(34,33,38,0.6); text-align: center; }
+    .meta-table td { padding: 8px 12px; border-bottom: 1px solid rgba(72, 11, 32,0.1); font-size: 14px; }
+    .meta-table td.label { font-weight: 700; width: 140px; color: rgba(72, 11, 32,0.65); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; }
+    .meta-table td.value { font-weight: 600; color: #480B20; }
+    .pill { display: inline-block; padding: 3px 10px; background: #FFD84D; border: 1px solid #480B20; border-radius: 99px; font-size: 12px; font-weight: 700; margin-right: 6px; margin-bottom: 4px; }
+    .message-box { background: #FFF3DF; border-left: 4px solid #D90832; border-radius: 4px; padding: 18px 20px; margin-top: 16px; font-size: 15px; line-height: 1.6; color: #480B20; white-space: pre-wrap; }
+    .footer { padding: 16px 28px; background: #FFF3DF; border-top: 1px solid rgba(72, 11, 32,0.1); font-size: 12px; color: rgba(72, 11, 32,0.6); text-align: center; }
   </style>
 </head>
 <body>
@@ -259,7 +259,7 @@ export async function POST(req: NextRequest) {
         </tr>
         <tr>
           <td class="label">Email Address</td>
-          <td class="value"><a href="mailto:${escapeHtml(cleanEmail)}" style="color: #A04C34; font-weight: 700; text-decoration: underline;">${escapeHtml(cleanEmail)}</a></td>
+          <td class="value"><a href="mailto:${escapeHtml(cleanEmail)}" style="color: #D90832; font-weight: 700; text-decoration: underline;">${escapeHtml(cleanEmail)}</a></td>
         </tr>
         <tr>
           <td class="label">Company</td>
@@ -281,7 +281,7 @@ export async function POST(req: NextRequest) {
         </tr>
       </table>
 
-      <h3 style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(34,33,38,0.65); margin: 20px 0 8px;">Project Note & Goals:</h3>
+      <h3 style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(72, 11, 32,0.65); margin: 20px 0 8px;">Project Note & Goals:</h3>
       <div class="message-box">${escapeHtml(cleanMessage)}</div>
     </div>
     <div class="footer">

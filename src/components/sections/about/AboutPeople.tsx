@@ -72,7 +72,7 @@ export const AboutPeople: React.FC = () => {
             <StaggerItem key={pillar.title} className="h-full">
               <div
                 className={cn(
-                  "group relative p-6 sm:p-8 pt-7 sm:pt-9 rounded-2xl bg-[#FFF8D6] text-[#222126] border-2 border-[#222126] shadow-[4px_4px_0px_#222126] hover:shadow-[6px_6px_0px_#222126] hover:-translate-y-1.5 hover:rotate-0 transition-all duration-300 flex flex-col justify-start h-full",
+                  "group relative p-6 sm:p-8 pt-7 sm:pt-9 rounded-2xl bg-[#FFF8D6] text-[#480B20] border-2 border-[#480B20] shadow-[4px_4px_0px_#480B20] hover:shadow-[6px_6px_0px_#480B20] hover:-translate-y-1.5 hover:rotate-0 transition-all duration-300 flex flex-col justify-start h-full",
                   CARD_ROTATIONS[index % CARD_ROTATIONS.length]
                 )}
               >
@@ -84,10 +84,10 @@ export const AboutPeople: React.FC = () => {
                   className="absolute -top-5 sm:-top-6 left-1/2 -translate-x-1/2 z-20 group-hover:scale-110 transition-transform duration-200"
                 />
 
-                <h3 className="font-primary font-bold text-2xl sm:text-[26px] text-[#222126] tracking-tight group-hover:text-terracotta transition-colors duration-200 mb-3 sm:mb-4">
+                <h3 className="font-primary font-bold text-2xl sm:text-[26px] text-[#480B20] tracking-tight group-hover:text-terracotta transition-colors duration-200 mb-3 sm:mb-4">
                   {pillar.title}
                 </h3>
-                <p className="font-primary text-sm sm:text-base text-[#222126]/80 leading-relaxed font-normal">
+                <p className="font-primary text-sm sm:text-base text-[#480B20]/80 leading-relaxed font-normal">
                   {pillar.description}
                 </p>
               </div>

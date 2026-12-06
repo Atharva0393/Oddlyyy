@@ -104,8 +104,8 @@ export const NoticeBoardPin: React.FC<NoticeBoardPinProps> = ({
         </defs>
 
         {/* 1. Cast shadow of pin and needle on the paper */}
-        <ellipse cx="58" cy="191" rx="14" ry="4.5" fill="rgba(34,33,38,0.20)" />
-        <ellipse cx="50" cy="191.5" rx="4.5" ry="1.6" fill="rgba(34,33,38,0.38)" />
+        <ellipse cx="58" cy="191" rx="14" ry="4.5" fill="rgba(72, 11, 32,0.20)" />
+        <ellipse cx="50" cy="191.5" rx="4.5" ry="1.6" fill="rgba(72, 11, 32,0.38)" />
 
         {/* 2. Steel Needle */}
         <path d="M48.3 112h3.4l-.7 76-1 4-1-4z" fill="url(#nbp-needle)" />

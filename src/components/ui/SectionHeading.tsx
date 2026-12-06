@@ -46,7 +46,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         <div className="lg:col-span-7 space-y-3">
           {eyebrow && (
             <div className="flex items-center gap-2">
-              <span className="text-sm font-mono uppercase tracking-widest font-semibold flex items-center gap-1.5" style={{ color: isDark ? "#E4E0FC" : "#A04C34" }}>
+              <span className="text-sm font-mono uppercase tracking-widest font-semibold flex items-center gap-1.5" style={{ color: isDark ? "#FFC19D" : "#D90832" }}>
                 <span>*</span>
                 <span>{eyebrow}</span>
               </span>

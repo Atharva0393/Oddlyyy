@@ -17,19 +17,19 @@ export const PaperBadge: React.FC<PaperBadgeProps> = ({
   rotate = 0,
 }) => {
   const colorMap = {
-    yellow: "bg-[#FFD84D] text-[#222126] border-[#222126]",
-    mint: "bg-[#A9DCC4] text-[#222126] border-[#222126]",
-    pink: "bg-[#F3B5CB] text-[#222126] border-[#222126]",
-    blue: "bg-[#8299E8] text-white border-[#222126]",
-    lavender: "bg-[#D6D0F9] text-[#222126] border-[#222126]",
-    ink: "bg-[#222126] text-[#F7F6F0] border-[#222126]",
-    paper: "bg-[#FAF7F2] text-[#222126] border-[#222126]",
+    yellow: "bg-[#FFD84D] text-[#480B20] border-[#480B20]",
+    mint: "bg-[#A9DCC4] text-[#480B20] border-[#480B20]",
+    pink: "bg-[#F3B5CB] text-[#480B20] border-[#480B20]",
+    blue: "bg-[#8299E8] text-white border-[#480B20]",
+    lavender: "bg-[#D6D0F9] text-[#480B20] border-[#480B20]",
+    ink: "bg-[#480B20] text-[#FFF3DF] border-[#480B20]",
+    paper: "bg-[#FFF3DF] text-[#480B20] border-[#480B20]",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold uppercase tracking-wider border rounded-full shadow-[2px_2px_0px_#222126] transition-transform hover:-translate-y-0.5",
+        "inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold uppercase tracking-wider border rounded-full shadow-[2px_2px_0px_#480B20] transition-transform hover:-translate-y-0.5",
         colorMap[color],
         className
       )}

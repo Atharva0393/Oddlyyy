@@ -19,7 +19,7 @@ export const SmileyStamp: React.FC<SmileyStampProps> = ({
   return (
     <div
       className={cn(
-        "rounded-full bg-[#FFD84D] border-2 border-[#222126] flex items-center justify-center shadow-[3px_3px_0px_#222126] select-none shrink-0 transition-transform hover:scale-105",
+        "rounded-full bg-[#FFD84D] border-2 border-[#480B20] flex items-center justify-center shadow-[3px_3px_0px_#480B20] select-none shrink-0 transition-transform hover:scale-105",
         sizeClasses[size],
         className
       )}
@@ -28,10 +28,10 @@ export const SmileyStamp: React.FC<SmileyStampProps> = ({
       <svg
         viewBox="0 0 48 48"
         fill="none"
-        className="w-3/4 h-3/4 text-[#222126] stroke-current"
+        className="w-3/4 h-3/4 text-[#480B20] stroke-current"
       >
-        <circle cx="17" cy="19" r="2.5" fill="#222126" stroke="none" />
-        <circle cx="31" cy="19" r="2.5" fill="#222126" stroke="none" />
+        <circle cx="17" cy="19" r="2.5" fill="#480B20" stroke="none" />
+        <circle cx="31" cy="19" r="2.5" fill="#480B20" stroke="none" />
         <path
           d="M16 28C18 33 30 33 32 28"
           strokeWidth="3"

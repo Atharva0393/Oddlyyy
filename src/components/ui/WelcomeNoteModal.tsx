@@ -67,13 +67,13 @@ const CutePencilCharacter: React.FC<{ isExiting?: boolean }> = ({ isExiting }) =
         </defs>
 
         {/* Dynamic Cast Shadow below pencil */}
-        <ellipse cx="60" cy="192" rx="30" ry="6" fill="rgba(34,33,38,0.22)" />
+        <ellipse cx="60" cy="192" rx="30" ry="6" fill="rgba(72, 11, 32,0.22)" />
 
         {/* 1. Pink Eraser Top */}
         <path
           d="M 36 30 C 36 12, 84 12, 84 30 L 84 40 L 36 40 Z"
           fill="url(#eraserGrad)"
-          stroke="#222126"
+          stroke="#480B20"
           strokeWidth="3"
           strokeLinejoin="round"
         />
@@ -86,7 +86,7 @@ const CutePencilCharacter: React.FC<{ isExiting?: boolean }> = ({ isExiting }) =
           height="16"
           rx="2"
           fill="url(#ferruleGrad)"
-          stroke="#222126"
+          stroke="#480B20"
           strokeWidth="3"
         />
         <line x1="38" y1="44" x2="82" y2="44" stroke="#6B7280" strokeWidth="1.5" />
@@ -99,7 +99,7 @@ const CutePencilCharacter: React.FC<{ isExiting?: boolean }> = ({ isExiting }) =
           width="50"
           height="80"
           fill="url(#pencilYellowGrad)"
-          stroke="#222126"
+          stroke="#480B20"
           strokeWidth="3"
         />
         {/* Subtle facet lines */}
@@ -110,7 +110,7 @@ const CutePencilCharacter: React.FC<{ isExiting?: boolean }> = ({ isExiting }) =
         <path
           d="M 35 134 L 85 134 L 60 178 Z"
           fill="url(#woodGrad)"
-          stroke="#222126"
+          stroke="#480B20"
           strokeWidth="3"
           strokeLinejoin="round"
         />
@@ -125,8 +125,8 @@ const CutePencilCharacter: React.FC<{ isExiting?: boolean }> = ({ isExiting }) =
         {/* 5. Dark Graphite Point */}
         <path
           d="M 52 163 L 68 163 L 60 178 Z"
-          fill="#222126"
-          stroke="#222126"
+          fill="#480B20"
+          stroke="#480B20"
           strokeWidth="2"
           strokeLinejoin="round"
         />
@@ -140,12 +140,12 @@ const CutePencilCharacter: React.FC<{ isExiting?: boolean }> = ({ isExiting }) =
         {/* 7. Cute Kawaii Blinking Eyes */}
         <g className="animate-pencil-blink" style={{ transformOrigin: "60px 88px" }}>
           {/* Left Eye */}
-          <circle cx="48" cy="88" r="5" fill="#222126" />
+          <circle cx="48" cy="88" r="5" fill="#480B20" />
           <circle cx="46.5" cy="86.5" r="1.8" fill="#FFFFFF" />
           <circle cx="50" cy="89.5" r="0.8" fill="#FFFFFF" />
 
           {/* Right Eye */}
-          <circle cx="72" cy="88" r="5" fill="#222126" />
+          <circle cx="72" cy="88" r="5" fill="#480B20" />
           <circle cx="70.5" cy="86.5" r="1.8" fill="#FFFFFF" />
           <circle cx="74" cy="89.5" r="0.8" fill="#FFFFFF" />
         </g>
@@ -154,7 +154,7 @@ const CutePencilCharacter: React.FC<{ isExiting?: boolean }> = ({ isExiting }) =
         <path
           d="M 55 98 Q 60 104 65 98"
           fill="none"
-          stroke="#222126"
+          stroke="#480B20"
           strokeWidth="2.5"
           strokeLinecap="round"
         />
@@ -163,23 +163,23 @@ const CutePencilCharacter: React.FC<{ isExiting?: boolean }> = ({ isExiting }) =
         <path
           d="M 35 90 Q 22 98 28 108"
           fill="none"
-          stroke="#222126"
+          stroke="#480B20"
           strokeWidth="3"
           strokeLinecap="round"
         />
-        <circle cx="28" cy="108" r="4.5" fill="#FFD84D" stroke="#222126" strokeWidth="2.5" />
+        <circle cx="28" cy="108" r="4.5" fill="#FFD84D" stroke="#480B20" strokeWidth="2.5" />
 
         {/* 10. Right Waving Arm */}
         <g className={shouldReduceMotion ? "" : "animate-pencil-wave"} style={{ transformOrigin: "85px 86px" }}>
           <path
             d="M 85 86 Q 102 75 106 62"
             fill="none"
-            stroke="#222126"
+            stroke="#480B20"
             strokeWidth="3.5"
             strokeLinecap="round"
           />
           {/* Waving Hand Mitten */}
-          <circle cx="107" cy="59" r="6" fill="#FFD84D" stroke="#222126" strokeWidth="2.5" />
+          <circle cx="107" cy="59" r="6" fill="#FFD84D" stroke="#480B20" strokeWidth="2.5" />
           {/* Wave sparkles */}
           <path d="M 112 50 L 115 47 M 117 56 L 121 56 M 115 63 L 119 66" stroke="#C2410C" strokeWidth="2" strokeLinecap="round" />
         </g>
@@ -199,7 +199,7 @@ const PerchedPinBuddy: React.FC = () => {
     >
       <svg viewBox="0 0 46 46" fill="none" className="w-10 h-10 sm:w-11 sm:h-11 overflow-visible">
         {/* Cast shadow */}
-        <ellipse cx="23" cy="32" rx="13" ry="5" fill="rgba(34,33,38,0.28)" />
+        <ellipse cx="23" cy="32" rx="13" ry="5" fill="rgba(72, 11, 32,0.28)" />
 
         {/* Pin base collar / rim */}
         <circle cx="23" cy="22" r="16" fill="#7C2D12" />
@@ -223,17 +223,17 @@ const PerchedPinBuddy: React.FC = () => {
         />
 
         {/* Kawaii Tiny Eyes on Pin Dome */}
-        <circle cx="19" cy="19.5" r="1.6" fill="#222126" />
+        <circle cx="19" cy="19.5" r="1.6" fill="#480B20" />
         <circle cx="18.5" cy="18.8" r="0.6" fill="#FFFFFF" />
 
-        <circle cx="26" cy="19.5" r="1.6" fill="#222126" />
+        <circle cx="26" cy="19.5" r="1.6" fill="#480B20" />
         <circle cx="25.5" cy="18.8" r="0.6" fill="#FFFFFF" />
 
         {/* Sweet tiny smile */}
         <path
           d="M 21.5 22.5 Q 22.5 24 23.5 22.5"
           fill="none"
-          stroke="#222126"
+          stroke="#480B20"
           strokeWidth="1.2"
           strokeLinecap="round"
         />
@@ -359,12 +359,12 @@ export const WelcomeNoteModal: React.FC = () => {
             </div>
 
             {/* The Yellow Welcome Note Card */}
-            <div className="w-full bg-[#FFF3BD] text-[#222126] font-welcome rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 border-2 border-[#222126] shadow-[8px_8px_0px_#222126] relative overflow-visible">
+            <div className="w-full bg-[#FFF3BD] text-[#480B20] font-welcome rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 border-2 border-[#480B20] shadow-[8px_8px_0px_#480B20] relative overflow-visible">
               {/* Notice Board Pin Buddy pinning the note */}
               <PerchedPinBuddy />
 
               {/* Top Sub-Header Row */}
-              <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-[#222126]/15">
+              <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-[#480B20]/15">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#A9DCC4]/50 border border-[#1D4A38]/20 text-[#143B2B] text-xs font-welcome font-semibold tracking-normal">
                   <span className="text-sm leading-none">✳️</span>
                   <span>a tiny note from us</span>
@@ -378,7 +378,7 @@ export const WelcomeNoteModal: React.FC = () => {
                     type="button"
                     onClick={handleDismiss}
                     aria-label="Close welcome note"
-                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#222126]/30 bg-[#222126]/5 hover:bg-[#222126]/15 text-[#222126] flex items-center justify-center transition-colors cursor-pointer select-none"
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[#480B20]/30 bg-[#480B20]/5 hover:bg-[#480B20]/15 text-[#480B20] flex items-center justify-center transition-colors cursor-pointer select-none"
                   >
                     <span className="text-base leading-none font-bold">×</span>
                   </button>
@@ -389,7 +389,7 @@ export const WelcomeNoteModal: React.FC = () => {
               <div className="pt-4 pb-2">
                 <h3
                   id="welcome-note-title"
-                  className="font-welcome font-bold text-2xl sm:text-[28px] text-[#222126] tracking-tight leading-snug flex items-center gap-2"
+                  className="font-welcome font-bold text-2xl sm:text-[28px] text-[#480B20] tracking-tight leading-snug flex items-center gap-2"
                 >
                   <span>oh, hi there!</span>
                   <span className={cn("inline-block origin-bottom-right select-none", shouldReduceMotion ? "" : "animate-wave")}>
@@ -399,18 +399,18 @@ export const WelcomeNoteModal: React.FC = () => {
               </div>
 
               {/* Primary Narrative Message */}
-              <div className="space-y-3.5 pt-1 text-[15px] sm:text-base text-[#222126]/90 font-welcome leading-relaxed font-normal">
+              <div className="space-y-3.5 pt-1 text-[15px] sm:text-base text-[#480B20]/90 font-welcome leading-relaxed font-normal">
                 <p>
                   We&apos;re Oddlyyy: two young devs with too many ideas, too many tabs open, and a slightly unreasonable love for making cool things.
                 </p>
 
-                <p className="font-welcome italic text-[15px] sm:text-base text-[#222126] font-normal leading-relaxed pt-1">
+                <p className="font-welcome italic text-[15px] sm:text-base text-[#480B20] font-normal leading-relaxed pt-1">
                   Glad you found our little corner of the internet. ♡
                 </p>
               </div>
 
               {/* Sign-Off Line */}
-              <div className="pt-4 flex items-center justify-between border-t border-[#222126]/12 mt-4 text-xs sm:text-[13px] font-welcome text-[#222126]/75 font-medium">
+              <div className="pt-4 flex items-center justify-between border-t border-[#480B20]/12 mt-4 text-xs sm:text-[13px] font-welcome text-[#480B20]/75 font-medium">
                 <div className="flex items-center gap-1.5">
                   <span className="text-terracotta text-sm">•</span>
                   <span>the oddlyyy duo</span>
@@ -423,7 +423,7 @@ export const WelcomeNoteModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleDismiss}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#222126] hover:bg-terracotta text-[#FAF7F2] font-welcome font-bold text-sm sm:text-base shadow-[3px_3px_0px_#A04C34] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta active:scale-95 group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#480B20] hover:bg-terracotta text-[#FFF3DF] font-welcome font-bold text-sm sm:text-base shadow-[3px_3px_0px_#D90832] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta active:scale-95 group"
                 >
                   <span>Let&apos;s See</span>
                   <span className="text-base font-normal group-hover:translate-x-0.5 transition-transform duration-150">

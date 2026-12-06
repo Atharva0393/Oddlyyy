@@ -34,27 +34,27 @@ export const brandInformation: BrandInformation = {
   palette: [
     {
       name: "Warm Cream",
-      hex: "#F4E4DC",
+      hex: "#FFF3DF",
       role: "Primary background across all pages",
     },
     {
       name: "Odd Ink",
-      hex: "#202028",
+      hex: "#480B20",
       role: "Primary dark for typography, outlines, and inverted dark sections",
     },
     {
       name: "Terracotta",
-      hex: "#A04C34",
+      hex: "#D90832",
       role: "Primary accent for buttons, highlights, badges, and micro-interactions",
     },
     {
       name: "Soft Lavender",
-      hex: "#E4E0FC",
+      hex: "#FFC19D",
       role: "Secondary accent for cards, tags, and category chips",
     },
     {
       name: "Soft Mint",
-      hex: "#E4F0E8",
+      hex: "#FFC19D",
       role: "Secondary background for capability cards and alternating sections",
     },
   ],

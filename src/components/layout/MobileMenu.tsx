@@ -68,10 +68,10 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
               ? { duration: 0.1 }
               : { duration: 0.24, ease: MOTION_EASINGS.editorial }
           }
-          className="fixed inset-0 z-50 md:hidden flex flex-col justify-between bg-[#FFF4E8] text-[#2B1810]"
+          className="fixed inset-0 z-50 md:hidden flex flex-col justify-between bg-[#FFF3DF] text-[#480B20]"
         >
           {/* Top Bar with Brand & Close Button */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[#771D14]/14 bg-[#FFF6EC]/92 backdrop-blur-sm">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#480B20]/14 bg-[#FFF3DF]/92 backdrop-blur-sm">
             <Link
               href="/"
               onClick={onClose}
@@ -85,7 +85,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="w-9 h-9 rounded-full border border-[#771D14]/20 bg-[#FFF6EC] flex items-center justify-center text-[#2B1810] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D53F2D] transition-transform"
+              className="w-9 h-9 rounded-full border border-[#480B20]/20 bg-[#FFF3DF] flex items-center justify-center text-[#480B20] active:translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D90832] transition-transform"
             >
               <X className="w-5 h-5" />
             </button>
@@ -117,8 +117,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                     className={cn(
                       "group flex items-center justify-between p-4 rounded-2xl border transition-all select-none active:scale-[0.99]",
                       isActive
-                        ? "bg-[#D53F2D] text-[#FFF6EC] border-[#D53F2D] shadow-[0_8px_24px_rgba(213,63,45,0.22)]"
-                        : "bg-[#FFF6EC]/90 text-[#2B1810] border-[#771D14]/14 hover:bg-[#FFF6EC]"
+                        ? "bg-[#D90832] text-[#FFF3DF] border-[#D90832] shadow-[0_8px_24px_rgba(217, 8, 50,0.22)]"
+                        : "bg-[#FFF3DF]/90 text-[#480B20] border-[#480B20]/14 hover:bg-[#FFF3DF]"
                     )}
                   >
                     <div className="flex items-center gap-3">
@@ -126,8 +126,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                         className={cn(
                           "font-mono text-xs font-bold px-2 py-0.5 rounded-full",
                           isActive
-                            ? "bg-[#FFF6EC] text-[#D53F2D]"
-                            : "bg-[#F4B99D] text-[#2B1810]"
+                            ? "bg-[#FFF3DF] text-[#D90832]"
+                            : "bg-[#FFC19D] text-[#480B20]"
                         )}
                       >
                         {String(index + 1).padStart(2, "0")}
@@ -140,8 +140,8 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                       className={cn(
                         "w-5 h-5 transition-transform duration-200",
                         isActive
-                          ? "opacity-100 translate-x-0 text-[#FFF6EC]"
-                          : "opacity-60 text-[#2B1810] group-hover:opacity-100 group-hover:text-[#D53F2D] group-hover:translate-x-0.5"
+                          ? "opacity-100 translate-x-0 text-[#FFF3DF]"
+                          : "opacity-60 text-[#480B20] group-hover:opacity-100 group-hover:text-[#D90832] group-hover:translate-x-0.5"
                       )}
                     />
                   </Link>
@@ -159,13 +159,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                 ? { duration: 0.1 }
                 : { duration: 0.3, delay: 0.22, ease: MOTION_EASINGS.editorial }
             }
-            className="p-6 border-t border-[#771D14]/14 bg-[#FFF6EC]/95 space-y-4"
+            className="p-6 border-t border-[#480B20]/14 bg-[#FFF3DF]/95 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-serif italic text-lg text-[#2B1810]">
+              <span className="font-serif italic text-lg text-[#480B20]">
                 Good things happen here ✦
               </span>
-              <span className="text-xs font-mono text-[#A82D1E] uppercase">
+              <span className="text-xs font-mono text-[#D90832] uppercase">
                 Oddlyyy Studio
               </span>
             </div>

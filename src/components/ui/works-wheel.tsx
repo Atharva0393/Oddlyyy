@@ -258,14 +258,14 @@ export function WorksWheel({
   const activeItem = items[active];
 
   const renderServiceCard = (item: WorksWheelItem) => (
-    <span className="relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#A82D1E]/40 bg-[#D53F2D] p-6 sm:p-8 text-[#FFF4E8] shadow-[0_18px_48px_-12px_rgba(119,29,20,0.26)] transition-all duration-300 group-hover:border-[#FFF4E8]/35 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+    <span className="relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#D90832]/40 bg-[#D90832] p-6 sm:p-8 text-[#FFF3DF] shadow-[0_18px_48px_-12px_rgba(72, 11, 32,0.26)] transition-all duration-300 group-hover:border-[#FFF3DF]/35 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
       {/* TOP: Prominent Service Card Title + Subtle Explore Link */}
       <span className="flex items-start justify-between gap-4">
-        <h3 className="font-display text-[26px] sm:text-[30px] lg:text-[32px] uppercase tracking-[-0.02em] leading-[0.98] text-[#FFF4E8]">
+        <h3 className="font-display text-[26px] sm:text-[30px] lg:text-[32px] uppercase tracking-[-0.02em] leading-[0.98] text-[#FFF3DF]">
           {item.title}
         </h3>
         {action && item.href ? (
-          <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#FFF4E8]/25 bg-[#FFF4E8] px-3 py-1 font-sans text-[13px] font-medium text-[#542B21] transition-colors group-hover:bg-[#FFF4E8] group-hover:text-[#A82D1E]">
+          <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#FFF3DF]/25 bg-[#FFF3DF] px-3 py-1 font-sans text-[13px] font-medium text-[#542B21] transition-colors group-hover:bg-[#FFF3DF] group-hover:text-[#FF414D]">
             <span>{action}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
@@ -275,12 +275,12 @@ export function WorksWheel({
       {/* MIDDLE: Editorial Italic Statement + Readable Card Description */}
       <span className="my-auto py-4 space-y-3 text-left">
         {item.tagline ? (
-          <p className="font-serif italic text-[18px] sm:text-[19px] lg:text-[20px] leading-[1.35] text-[#FFF4E8]">
+          <p className="font-serif italic text-[18px] sm:text-[19px] lg:text-[20px] leading-[1.35] text-[#FFF3DF]">
             {item.tagline}
           </p>
         ) : null}
         {item.description ? (
-          <p className="text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.55] text-[#FFF4E8]/90">
+          <p className="text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.55] text-[#FFF3DF]/90">
             {item.description}
           </p>
         ) : null}
@@ -288,8 +288,8 @@ export function WorksWheel({
 
       {/* BOTTOM: Subtle Divider + Readable Deliverables */}
       {item.highlights && item.highlights.length > 0 ? (
-        <span className="block border-t border-[#FFF4E8]/20 pt-4 text-left">
-          <p className="text-[14px] sm:text-[15px] lg:text-[16px] font-medium leading-[1.45] text-[#FFF4E8]/90">
+        <span className="block border-t border-[#FFF3DF]/20 pt-4 text-left">
+          <p className="text-[14px] sm:text-[15px] lg:text-[16px] font-medium leading-[1.45] text-[#FFF3DF]/90">
             {item.highlights.join(" · ")}
           </p>
         </span>
@@ -301,7 +301,7 @@ export function WorksWheel({
     <section
       aria-label={label}
       className={cn(
-        "relative w-full select-none bg-transparent text-[#2B1810] md:h-full md:min-h-[34rem] md:overflow-hidden",
+        "relative w-full select-none bg-transparent text-[#480B20] md:h-full md:min-h-[34rem] md:overflow-hidden",
         className,
       )}
       {...props}
@@ -312,7 +312,7 @@ export function WorksWheel({
           <div key={`mobile-${item.title}`} className="space-y-5">
             <div className="space-y-3">
               {item.introHeadline ? (
-                <h2 className="font-display text-[clamp(2.25rem,9vw,3.25rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#D53F2D]">
+                <h2 className="font-display text-[clamp(2.25rem,9vw,3.25rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#D90832]">
                   {item.introHeadline}
                 </h2>
               ) : null}
@@ -342,7 +342,7 @@ export function WorksWheel({
         role="listbox"
         aria-label={label}
         aria-activedescendant={`works-wheel-${active}`}
-        className="hidden md:block absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#FFF4E8] active:cursor-grabbing"
+        className="hidden md:block absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#FFF3DF] active:cursor-grabbing"
         style={{ perspective: `${metrics.depth}px` }}
         onPointerDown={(event) => {
           drag.current = event.clientY;
@@ -414,7 +414,7 @@ export function WorksWheel({
       {/* Ring center title (Desktop only) */}
       <div
         ref={labelRef}
-        className="pointer-events-none hidden md:grid absolute inset-0 place-items-center text-center font-display uppercase tracking-[-0.02em] text-[#2B1810]"
+        className="pointer-events-none hidden md:grid absolute inset-0 place-items-center text-center font-display uppercase tracking-[-0.02em] text-[#480B20]"
         style={{ fontSize: metrics.title }}
       >
         {label}
@@ -426,7 +426,7 @@ export function WorksWheel({
         className="pointer-events-none hidden md:block absolute top-1/2 left-[4.5%] lg:left-[5%] w-[43%] lg:w-[44%] max-w-[580px] -translate-y-1/2 opacity-0"
       >
         {activeItem?.introHeadline ? (
-          <p className="font-display text-[clamp(2.5rem,4.7vw,4.75rem)] uppercase tracking-[-0.02em] leading-[0.9] text-[#D53F2D]">
+          <p className="font-display text-[clamp(2.5rem,4.7vw,4.75rem)] uppercase tracking-[-0.02em] leading-[0.9] text-[#D90832]">
             {activeItem.introHeadline}
           </p>
         ) : null}
@@ -439,8 +439,8 @@ export function WorksWheel({
 
       {/* Subtle bottom-left stage hint (Desktop only) */}
       {hint ? (
-        <div className="pointer-events-none hidden md:flex absolute bottom-5 left-6 z-10 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#2B1810]/85">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#D53F2D]" />
+        <div className="pointer-events-none hidden md:flex absolute bottom-5 left-6 z-10 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#480B20]/85">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#D90832]" />
           <span>{hint}</span>
         </div>
       ) : null}
