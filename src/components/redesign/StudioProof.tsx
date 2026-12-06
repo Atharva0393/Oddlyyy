@@ -58,24 +58,49 @@ export function StudioProof() {
       className="bg-transparent px-4 py-12 text-[#480B20] sm:px-6 lg:px-10 lg:py-20"
     >
       <div className="mx-auto max-w-[1440px]">
+        {/* Centered Fixed Section Heading */}
+        <div className="mb-10 flex justify-center text-center lg:mb-12">
+          <h2
+            id="miniature-studio-heading"
+            data-studio-reveal
+            className="font-display text-[clamp(2rem,3.6vw,3.35rem)] uppercase tracking-[-0.02em] leading-[0.98] text-[#480B20]"
+          >
+            BEYOND DESIGN,{" "}
+            <span className="inline-block rounded-full bg-[#D90832] px-4 py-0.5 font-serif italic font-semibold tracking-[-0.02em] lowercase text-[#FFF3DF] shadow-[0_12px_32px_rgba(72,11,32,0.18)]">
+              beyond the expected.
+            </span>
+          </h2>
+        </div>
+
         <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-12">
-          {/* LEFT COLUMN (~53%): Preserved Editorial Copy & CTAs */}
+          {/* LEFT COLUMN (~53%): Highlighted 3 Discipline Titles, Synced Copy & CTAs */}
           <div className="w-full lg:w-[53%]">
-            <h2
-              id="miniature-studio-heading"
+            <div
               data-studio-reveal
-              className="font-display uppercase tracking-[-0.02em] leading-[0.92] text-[#480B20]"
+              className="flex flex-wrap items-center gap-2.5"
+              role="tablist"
+              aria-label="Studio disciplines"
             >
-              <span className="flex flex-wrap items-center gap-3 sm:gap-4 text-[clamp(2.85rem,7.2vw,5.4rem)] lg:text-[4.75rem] xl:text-[5.5rem]">
-                <span>WE MAKE</span>
-                <span className="inline-flex items-center justify-center rounded-full bg-[#D90832] px-5 py-1 md:px-7 md:py-1.5 font-serif italic font-semibold tracking-[-0.02em] lowercase tracking-[-0.02em] text-[#FFF3DF] shadow-[0_12px_32px_rgba(72, 11, 32,0.20)] text-[clamp(2.1rem,5.5vw,3.9rem)] lg:text-[3.5rem] xl:text-[4.1rem]">
-                  digital
-                </span>
-              </span>
-              <span className="mt-2 block text-[clamp(2.6rem,6.8vw,5.25rem)] lg:text-[4.65rem] xl:text-[5.4rem] text-[#480B20]">
-                FEEL DIFFERENT.
-              </span>
-            </h2>
+              {DEPARTMENTS.map((dept) => {
+                const isActive = dept.index === activeDept.index;
+                return (
+                  <button
+                    key={dept.code}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => rotation.goToDepartment(dept.index)}
+                    className={`rounded-full px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 ${
+                      isActive
+                        ? "bg-[#D90832] text-[#FFF3DF] shadow-[0_6px_18px_rgba(217,8,50,0.28)]"
+                        : "border border-[#480B20]/20 bg-[#FFF3DF]/70 text-[#480B20]/75 hover:border-[#D90832]/50 hover:text-[#480B20]"
+                    }`}
+                  >
+                    {dept.label}
+                  </button>
+                );
+              })}
+            </div>
 
             <div
               data-studio-reveal
@@ -88,12 +113,12 @@ export function StudioProof() {
                   initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
-                  transition={{ duration: 0.28, ease: MOTION_EASINGS.editorial }}
+                  transition={{ duration: 0.22, ease: MOTION_EASINGS.editorial }}
                 >
-                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D90832]">
+                  <p className="inline-block rounded-full bg-[#FFC19D]/65 px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#480B20]">
                     {activeDept.code} — {activeDept.label}
                   </p>
-                  <p className="mt-2 font-primary text-base leading-relaxed text-[#480B20]/80 sm:text-lg">
+                  <p className="mt-3 font-primary text-base leading-relaxed text-[#480B20]/80 sm:text-lg">
                     {activeDept.description}
                   </p>
                 </motion.div>
