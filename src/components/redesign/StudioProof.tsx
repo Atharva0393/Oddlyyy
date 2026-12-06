@@ -77,7 +77,7 @@ export function StudioProof() {
           <div className="w-full lg:w-[53%]">
             <div
               data-studio-reveal
-              className="flex flex-wrap items-center gap-2.5"
+              className="flex flex-col items-start gap-2 sm:gap-2.5"
               role="tablist"
               aria-label="Studio disciplines"
             >
@@ -90,10 +90,10 @@ export function StudioProof() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => rotation.goToDepartment(dept.index)}
-                    className={`rounded-full px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 ${
+                    className={`text-left font-display text-[clamp(1.65rem,2.6vw,2.4rem)] uppercase tracking-[-0.02em] leading-[0.98] transition-colors duration-300 focus:outline-none ${
                       isActive
-                        ? "bg-[#D90832] text-[#FFF3DF] shadow-[0_6px_18px_rgba(217,8,50,0.28)]"
-                        : "border border-[#480B20]/20 bg-[#FFF3DF]/70 text-[#480B20]/75 hover:border-[#D90832]/50 hover:text-[#480B20]"
+                        ? "text-[#D90832]"
+                        : "text-[#480B20]/28 hover:text-[#D90832]/75"
                     }`}
                   >
                     {dept.label}
@@ -115,8 +115,8 @@ export function StudioProof() {
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
                   transition={{ duration: 0.22, ease: MOTION_EASINGS.editorial }}
                 >
-                  <p className="inline-block rounded-full bg-[#FFC19D]/65 px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#480B20]">
-                    {activeDept.code} — {activeDept.label}
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D90832]">
+                    {activeDept.code}
                   </p>
                   <p className="mt-3 font-primary text-base leading-relaxed text-[#480B20]/80 sm:text-lg">
                     {activeDept.description}
