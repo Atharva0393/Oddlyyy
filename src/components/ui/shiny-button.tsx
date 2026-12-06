@@ -13,7 +13,7 @@ function prefersReducedMotion() {
 }
 
 function subscribeToReducedMotion(callback: () => void) {
-  if (typeof window === "undefined") return () => {};
+  if (typeof window === "undefined") return () => { };
   const mediaQueryList = window.matchMedia(REDUCED_MOTION_QUERY);
   mediaQueryList.addEventListener("change", callback);
   return () => mediaQueryList.removeEventListener("change", callback);
@@ -42,17 +42,17 @@ export type ShinyButtonSize = "xs" | "sm" | "md" | "lg";
 
 const VARIANT_CLASSES: Record<ShinyButtonVariant, string> = {
   cream:
-    "bg-[#FFF3DF]/80 text-[#480B20] border border-[#480B20]/15 hover:bg-[#FFF3DF]/95",
+    "bg-[#D90832]/15 text-[#480B20] border border-[#D90832]/45 hover:bg-[#D90832] hover:text-[#FFF3DF]",
   ivory:
-    "bg-[#FFF3DF]/80 text-[#480B20] border border-[#480B20]/15 hover:bg-[#FFF3DF]/95",
+    "bg-[#D90832]/15 text-[#480B20] border border-[#D90832]/45 hover:bg-[#D90832] hover:text-[#FFF3DF]",
   cherry:
-    "bg-[#D90832]/90 text-[#FFF3DF] border border-[#FFF3DF]/25 hover:bg-[#FF414D]/95",
+    "bg-[#D90832] text-[#FFF3DF] border border-[#FFF3DF]/30 shadow-[0_6px_20px_rgba(217,8,50,0.28)] hover:bg-[#FF414D]",
   blue:
-    "bg-[#D90832]/90 text-[#FFF3DF] border border-[#FFF3DF]/25 hover:bg-[#FF414D]/95",
+    "bg-[#D90832] text-[#FFF3DF] border border-[#FFF3DF]/30 shadow-[0_6px_20px_rgba(217,8,50,0.28)] hover:bg-[#FF414D]",
   dark:
-    "bg-[#480B20]/90 text-[#FFF3DF] border border-[#FFF3DF]/25 hover:bg-[#480B20]",
+    "bg-[#480B20] text-[#FFF3DF] border border-[#FFF3DF]/25 hover:bg-[#D90832]",
   ghost:
-    "bg-[#FFC19D]/75 text-[#480B20] border border-[#480B20]/15 hover:bg-[#FFC19D]/90",
+    "bg-[#D90832]/20 text-[#480B20] border border-[#D90832]/40 hover:bg-[#D90832] hover:text-[#FFF3DF]",
 };
 
 const SIZE_CLASSES: Record<ShinyButtonSize, string> = {
@@ -125,9 +125,9 @@ export function ShinyButton({
   const customStyle: React.CSSProperties | undefined =
     fillColor || labelColor
       ? {
-          ...(fillColor ? { backgroundColor: fillColor } : {}),
-          ...(labelColor ? { color: labelColor } : {}),
-        }
+        ...(fillColor ? { backgroundColor: fillColor } : {}),
+        ...(labelColor ? { color: labelColor } : {}),
+      }
       : undefined;
 
   const inner = (
