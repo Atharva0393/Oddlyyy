@@ -1,39 +1,44 @@
 export interface DepartmentInfo {
   index: number;
+  modelIndex: number;
   code: string;
   label: string;
+  description: string;
   angle: number;
 }
 
 export const DEPARTMENTS: DepartmentInfo[] = [
   {
     index: 0,
-    code: "01 / 04",
-    label: "BRANDING & CREATIVE",
-    angle: 0,
+    modelIndex: 1,
+    code: "01 / 03",
+    label: "WEB DEVELOPMENT",
+    description:
+      "We build fast, responsive websites, e-commerce stores, and custom web applications designed to deliver seamless experiences and drive conversions.",
+    angle: -Math.PI / 2,
   },
   {
     index: 1,
-    code: "02 / 04",
-    label: "WEB DEVELOPMENT",
-    angle: Math.PI / 2,
+    modelIndex: 0,
+    code: "02 / 03",
+    label: "BRANDING & CREATIVE",
+    description:
+      "We craft distinctive brand identities through thoughtful strategy, refined visual design, and cohesive brand systems that inspire recognition, build trust, and leave a lasting impression.",
+    angle: 0,
   },
   {
     index: 2,
-    code: "03 / 04",
+    modelIndex: 2,
+    code: "03 / 03",
     label: "AI & AUTOMATION",
-    angle: Math.PI,
-  },
-  {
-    index: 3,
-    code: "04 / 04",
-    label: "DIGITAL PRODUCTS",
-    angle: (Math.PI * 3) / 2,
+    description:
+      "We develop intelligent AI solutions, automated workflows, and seamless system integrations that streamline operations, enhance productivity, and help businesses scale efficiently.",
+    angle: -Math.PI,
   },
 ];
 
 export const studioConfig = {
-  departmentCount: 4,
+  departmentCount: 3,
   departmentAngle: Math.PI / 2,
 
   dragSensitivity: 0.011,

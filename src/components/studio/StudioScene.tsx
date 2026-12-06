@@ -4,7 +4,7 @@ import React, { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { gsap } from "@/components/motion";
-import { studioConfig } from "./studioConfig";
+import { DEPARTMENTS, studioConfig } from "./studioConfig";
 import { StudioLighting } from "./StudioLighting";
 import { MiniatureStudioModel } from "./MiniatureStudioModel";
 import type { StudioRotationState } from "./useStudioRotation";
@@ -183,7 +183,7 @@ export const StudioScene: React.FC<StudioSceneProps> = ({
             />
             <StudioLighting isMobile={isMobile} />
             <MiniatureStudioModel
-              activeDepartment={rotation.activeDepartment}
+              activeDepartment={DEPARTMENTS[rotation.activeDepartment]?.modelIndex ?? 0}
               stepFrame={rotation.stepFrame}
               prefersReduced={prefersReduced}
               isMobile={isMobile}

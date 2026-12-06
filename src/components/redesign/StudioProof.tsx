@@ -2,12 +2,13 @@
 
 import React, { useRef, useState } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ShinyButton from "@/components/ui/shiny-button";
-import { gsap, useGSAP, GSAP_EASE } from "@/components/motion";
+import { gsap, useGSAP, GSAP_EASE, MOTION_EASINGS } from "@/components/motion";
 import { useStudioRotation } from "@/components/studio/useStudioRotation";
 import { StudioScene } from "@/components/studio/StudioScene";
 import { StudioControls } from "@/components/studio/StudioControls";
+import { DEPARTMENTS } from "@/components/studio/studioConfig";
 
 /**
  * Interactive Rotating Miniature Creative Studio section (replaces the old 4-column StudioProof grid).
@@ -48,6 +49,8 @@ export function StudioProof() {
     { scope: sectionRef, dependencies: [prefersReduced] }
   );
 
+  const activeDept = DEPARTMENTS[rotation.activeDepartment] ?? DEPARTMENTS[0];
+
   return (
     <section
       ref={sectionRef}
@@ -74,14 +77,28 @@ export function StudioProof() {
               </span>
             </h2>
 
-            <p
+            <div
               data-studio-reveal
-              className="mt-6 max-w-lg font-primary text-base leading-relaxed text-[#480B20]/80 sm:text-lg"
+              className="mt-6 min-h-[124px] max-w-lg"
+              aria-live="polite"
             >
-              An independent creative-tech studio crafting bespoke digital
-              platforms, intelligent AI automations, and distinctive brand
-              systems that refuse to blend in.
-            </p>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activeDept.index}
+                  initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
+                  transition={{ duration: 0.28, ease: MOTION_EASINGS.editorial }}
+                >
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D90832]">
+                    {activeDept.code} — {activeDept.label}
+                  </p>
+                  <p className="mt-2 font-primary text-base leading-relaxed text-[#480B20]/80 sm:text-lg">
+                    {activeDept.description}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
             <div
               data-studio-reveal

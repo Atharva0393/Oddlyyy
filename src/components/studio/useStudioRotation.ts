@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { studioConfig } from "./studioConfig";
+import { DEPARTMENTS, studioConfig } from "./studioConfig";
 
 export interface StudioRotationState {
   currentRotationRef: React.MutableRefObject<number>;
@@ -23,14 +23,40 @@ export interface StudioRotationState {
 }
 
 function normalizeDepartment(step: number): number {
-  const count = studioConfig.departmentCount;
+  const count = DEPARTMENTS.length;
   return ((step % count) + count) % count;
 }
 
+function shortestAngleTarget(current: number, baseAngle: number): number {
+  const twoPi = Math.PI * 2;
+  let diff = (baseAngle - current) % twoPi;
+  if (diff > Math.PI) diff -= twoPi;
+  if (diff < -Math.PI) diff += twoPi;
+  return current + diff;
+}
+
+function findNearestDepartment(angle: number): number {
+  const twoPi = Math.PI * 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  for (let i = 0; i < DEPARTMENTS.length; i++) {
+    let diff = (DEPARTMENTS[i].angle - angle) % twoPi;
+    if (diff > Math.PI) diff -= twoPi;
+    if (diff < -Math.PI) diff += twoPi;
+    const dist = Math.abs(diff);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = i;
+    }
+  }
+  return bestIdx;
+}
+
 export function useStudioRotation(prefersReduced: boolean): StudioRotationState {
-  // Default viewing angle slightly rotated (0) so Department 01 faces camera cleanly
-  const currentRotationRef = useRef<number>(0);
-  const targetRotationRef = useRef<number>(0);
+  // Default viewing angle faces Department 01 (Web Development)
+  const initialAngle = DEPARTMENTS[0].angle;
+  const currentRotationRef = useRef<number>(initialAngle);
+  const targetRotationRef = useRef<number>(initialAngle);
   const velocityRef = useRef<number>(0);
   const isDraggingRef = useRef<boolean>(false);
   const lastPointerXRef = useRef<number>(0);
@@ -78,10 +104,8 @@ export function useStudioRotation(prefersReduced: boolean): StudioRotationState 
       velocityRef.current = deltaAngle;
       markInteracted();
 
-      const nearest = Math.round(
-        -targetRotationRef.current / studioConfig.departmentAngle
-      );
-      syncDepartment(normalizeDepartment(nearest));
+      const nearest = findNearestDepartment(targetRotationRef.current);
+      syncDepartment(nearest);
     },
     [markInteracted, syncDepartment]
   );
@@ -105,11 +129,12 @@ export function useStudioRotation(prefersReduced: boolean): StudioRotationState 
         // Apply brief inertia projection before settling to nearest department
         const projected =
           targetRotationRef.current + velocityRef.current * 4.5;
-        const nearest = Math.round(
-          -projected / studioConfig.departmentAngle
+        const nearest = findNearestDepartment(projected);
+        targetRotationRef.current = shortestAngleTarget(
+          targetRotationRef.current,
+          DEPARTMENTS[nearest].angle
         );
-        targetRotationRef.current = -nearest * studioConfig.departmentAngle;
-        syncDepartment(normalizeDepartment(nearest));
+        syncDepartment(nearest);
       }
     },
     [markInteracted, syncDepartment]
@@ -118,40 +143,35 @@ export function useStudioRotation(prefersReduced: boolean): StudioRotationState 
   const rotateNext = useCallback(() => {
     markInteracted();
     velocityRef.current = 0;
-    const currentStep = Math.round(
-      -targetRotationRef.current / studioConfig.departmentAngle
+    const nextIdx = normalizeDepartment(activeDeptRef.current + 1);
+    targetRotationRef.current = shortestAngleTarget(
+      targetRotationRef.current,
+      DEPARTMENTS[nextIdx].angle
     );
-    const nextStep = currentStep + 1;
-    targetRotationRef.current = -nextStep * studioConfig.departmentAngle;
-    syncDepartment(normalizeDepartment(nextStep));
+    syncDepartment(nextIdx);
   }, [markInteracted, syncDepartment]);
 
   const rotatePrev = useCallback(() => {
     markInteracted();
     velocityRef.current = 0;
-    const currentStep = Math.round(
-      -targetRotationRef.current / studioConfig.departmentAngle
+    const prevIdx = normalizeDepartment(activeDeptRef.current - 1);
+    targetRotationRef.current = shortestAngleTarget(
+      targetRotationRef.current,
+      DEPARTMENTS[prevIdx].angle
     );
-    const prevStep = currentStep - 1;
-    targetRotationRef.current = -prevStep * studioConfig.departmentAngle;
-    syncDepartment(normalizeDepartment(prevStep));
+    syncDepartment(prevIdx);
   }, [markInteracted, syncDepartment]);
 
   const goToDepartment = useCallback(
     (index: number) => {
       markInteracted();
       velocityRef.current = 0;
-      const currentStep = Math.round(
-        -targetRotationRef.current / studioConfig.departmentAngle
+      const targetIdx = normalizeDepartment(index);
+      targetRotationRef.current = shortestAngleTarget(
+        targetRotationRef.current,
+        DEPARTMENTS[targetIdx].angle
       );
-      const currentMod = normalizeDepartment(currentStep);
-      let diff = index - currentMod;
-      // Shortest path across 4 departments
-      if (diff > 2) diff -= 4;
-      if (diff < -2) diff += 4;
-      const nextStep = currentStep + diff;
-      targetRotationRef.current = -nextStep * studioConfig.departmentAngle;
-      syncDepartment(normalizeDepartment(nextStep));
+      syncDepartment(targetIdx);
     },
     [markInteracted, syncDepartment]
   );
