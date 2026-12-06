@@ -2,8 +2,7 @@
 
 import type React from "react";
 import Link from "next/link";
-import { useId, useSyncExternalStore } from "react";
-import { GlassFilter } from "@/components/ui/liquid-glass-button";
+import { useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -111,11 +110,9 @@ export function ShinyButton({
   ariaLabel,
 }: ShinyButtonProps) {
   const reducedMotion = usePrefersReducedMotion();
-  const instanceId = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const filterId = `container-glass-${instanceId}`;
 
   const classes = cn(
-    "group relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full font-mono font-semibold uppercase whitespace-nowrap select-none",
+    "group relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full font-mono font-semibold uppercase whitespace-nowrap select-none backdrop-blur-md",
     "transition-[transform,background-color,box-shadow] duration-300 ease-out",
     !reducedMotion && "hover:scale-[1.03] active:scale-[0.98]",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D90832] focus-visible:ring-offset-2",
@@ -140,16 +137,9 @@ export function ShinyButton({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 rounded-full shadow-[0_0_6px_rgba(72,11,32,0.04),0_4px_14px_rgba(72,11,32,0.12),inset_3px_3px_0.5px_-3px_rgba(255,243,223,0.9),inset_-3px_-3px_0.5px_-3px_rgba(255,243,223,0.85),inset_1px_1px_1px_-0.5px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_-0.5px_rgba(255,255,255,0.5),inset_0_0_6px_6px_rgba(255,243,223,0.14),0_0_12px_rgba(255,243,223,0.2)] transition-all duration-300"
       />
-      {/* SVG turbulence backdrop displacement layer */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 isolate -z-10 overflow-hidden rounded-full"
-        style={{ backdropFilter: `url("#${filterId}")` }}
-      />
       <span className="pointer-events-none relative z-10 inline-flex items-center justify-center gap-2">
         {children ?? label}
       </span>
-      <GlassFilter id={filterId} />
     </>
   );
 
