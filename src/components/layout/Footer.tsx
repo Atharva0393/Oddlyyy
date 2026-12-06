@@ -25,10 +25,11 @@ export const Footer: React.FC = () => {
       timeZone=""
       timeLabel=""
       socials={[
-        { icon: "x", label: "X / Twitter", href: siteConfig.social.twitter },
-        { icon: "linkedin", label: "LinkedIn", href: siteConfig.social.linkedin },
-        { icon: "github", label: "GitHub", href: siteConfig.social.github },
-        { icon: "ig", label: "Instagram", href: siteConfig.social.instagram },
+        {
+          icon: "ig",
+          label: "Instagram",
+          href: "https://www.instagram.com/oddlyyy.studio?fqnt=aThtbHRjczM2bWpw&utm_source=qr",
+        },
       ]}
       columns={[
         {
