@@ -4,22 +4,19 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ShinyButton from "@/components/ui/shiny-button";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   gsap,
   ScrollTrigger,
   useGSAP,
   GSAP_MEDIA,
 } from "@/components/motion";
+import {
+  SpiralNotebookExplorer,
+  type NotebookServiceItem,
+} from "./SpiralNotebookExplorer";
 
-interface ServiceItem {
-  slug: string;
-  num: string;
-  title: string;
-  tagline: string;
-  deliverables: string[];
-  accentBg: string;
-}
+type ServiceItem = NotebookServiceItem;
 
 const SERVICES_INDEX: ServiceItem[] = [
   {
@@ -29,7 +26,8 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Bespoke Next.js, WebGL, and interactive product websites engineered for speed and memorability.",
     deliverables: ["Design Systems", "3D & Motion Web", "Custom CMS & E-commerce"],
-    accentBg: "bg-[#FFF3DF] text-[#480B20]",
+    stamp: "SHIPPED FAST",
+    note: "99+ Lighthouse & tactile motion",
   },
   {
     slug: "ai-automation",
@@ -38,7 +36,8 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Practical AI agents, internal knowledge tools, and workflow pipelines that remove repetitive manual work.",
     deliverables: ["Custom AI Agents", "RAG & Knowledge Bases", "API Orchestration"],
-    accentBg: "bg-[#FFC19D] text-[#480B20]",
+    stamp: "ZERO BUSYWORK",
+    note: "Autonomous flows that scale",
   },
   {
     slug: "brand-identity",
@@ -47,7 +46,8 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Distinctive visual systems, typography, logos, and art direction that refuse to blend into category templates.",
     deliverables: ["Visual Identity", "Logo & Marks", "Brand Guidelines"],
-    accentBg: "bg-[#FFF3DF] text-[#480B20]",
+    stamp: "UNMISTAKABLE",
+    note: "Type, color & unmistakable marks",
   },
   {
     slug: "content-campaigns",
@@ -56,7 +56,8 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Launch narratives, editorial copywriting, and campaign assets built to earn attention without generic noise.",
     deliverables: ["Launch Campaigns", "Art Direction", "Editorial Copy"],
-    accentBg: "bg-[#FFC19D] text-[#480B20]",
+    stamp: "CULTURE FIRST",
+    note: "Scroll-stopping launch stories",
   },
   {
     slug: "the-odd-jobs",
@@ -65,7 +66,8 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Experimental prototypes, interactive microsites, and unconventional creative engineering challenges.",
     deliverables: ["R&D Prototypes", "Interactive Stunts", "Custom Integrations"],
-    accentBg: "bg-[#FFF3DF] text-[#480B20]",
+    stamp: "STUDIO LAB",
+    note: "Weird ideas made delightfully real",
   },
   {
     slug: "business-systems",
@@ -74,7 +76,8 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Tailored internal dashboards, portals, and operational tooling designed around how your team actually works.",
     deliverables: ["Client Portals", "Internal Dashboards", "Workflow Tooling"],
-    accentBg: "bg-[#FFC19D] text-[#480B20]",
+    stamp: "SYSTEMS SYNC",
+    note: "Calm ops & connected tooling",
   },
   {
     slug: "mobile-app-development",
@@ -83,7 +86,8 @@ const SERVICES_INDEX: ServiceItem[] = [
     tagline:
       "Fast, tactile iOS and Android applications crafted with native-feeling motion and clean backend architecture.",
     deliverables: ["iOS & Android", "Product UX", "API & Sync"],
-    accentBg: "bg-[#FFF3DF] text-[#480B20]",
+    stamp: "POCKET NATIVE",
+    note: "60fps gesture-first experiences",
   },
 ];
 
@@ -168,19 +172,28 @@ export function ServicesPreview() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           {/* Interactive 7-Service List */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-5">
             <div className="flex flex-col divide-y divide-[#480B20]/14 border-y border-[#480B20]/14">
             {SERVICES_INDEX.map((service, idx) => {
               const isSelected = service.slug === activeService.slug;
+              const formattedNum = service.num.padStart(2, "0");
               return (
                 <div
                   key={service.slug}
                   data-pinned-service-row={service.slug}
                   data-active={isSelected ? "true" : "false"}
-                  className="group flex items-center justify-between gap-4 py-3 lg:py-2.5 xl:py-3"
+                  className="group relative flex items-center justify-between gap-3 py-3 lg:py-2.5 xl:py-3"
                 >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="active-service-indicator"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      aria-hidden="true"
+                      className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[#D90832]"
+                    />
+                  )}
                   <button
                     type="button"
                     aria-pressed={isSelected}
@@ -188,22 +201,22 @@ export function ServicesPreview() {
                       lastIndexRef.current = idx;
                       setSelectedSlug(service.slug);
                     }}
-                    className={`flex flex-1 items-baseline gap-4 text-left transition-transform duration-300 focus:outline-none ${
-                      isSelected ? "translate-x-2" : "translate-x-0"
+                    className={`flex flex-1 items-baseline gap-3.5 text-left transition-transform duration-300 focus:outline-none ${
+                      isSelected ? "translate-x-3" : "translate-x-0 pl-1"
                     }`}
                   >
                     <span
                       className={`font-mono text-xs font-bold transition-colors duration-300 ${
-                        isSelected ? "text-[#D90832]" : "text-[#480B20]/80"
+                        isSelected ? "text-[#D90832]" : "text-[#480B20]/70"
                       }`}
                     >
-                      {service.num}
+                      {formattedNum}
                     </span>
                     <span
-                      className={`font-sans text-lg font-bold tracking-tight transition-colors duration-300 sm:text-xl lg:text-[1.35rem] ${
+                      className={`font-sans text-lg font-bold tracking-tight transition-colors duration-300 sm:text-xl lg:text-[1.15rem] xl:text-[1.25rem] ${
                         isSelected
-                          ? "text-[#480B20]"
-                          : "text-[#480B20]/80 group-hover:text-[#D90832]"
+                          ? "text-[#D90832]"
+                          : "text-[#480B20]/82 group-hover:text-[#D90832]"
                       }`}
                     >
                       {service.title}
@@ -227,62 +240,25 @@ export function ServicesPreview() {
             </div>
 
             <div className="mt-4">
-              <ShinyButton href="/services" variant="blue" size="sm" className="w-fit shrink-0">
+              <ShinyButton href="/services" variant="cherry" size="sm" className="w-fit shrink-0">
                 <span>Explore all services</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </ShinyButton>
             </div>
           </div>
 
-          {/* Live Selected Service Dossier Card */}
-          <div className="lg:col-span-5">
-            <div
-              data-pinned-service-panel={activeService.slug}
-              className={`min-h-[310px] rounded-[24px] border border-[#480B20]/14 p-6 shadow-[0_20px_50px_rgba(72, 11, 32,0.09)] transition-colors duration-500 sm:p-7 ${activeService.accentBg}`}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={activeService.slug}
-                  initial={
-                    prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    prefersReduced ? { opacity: 0 } : { opacity: 0, y: -12 }
-                  }
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex h-full flex-col justify-between"
-                >
-                  <div>
-                    <h3 className="font-display text-2xl uppercase tracking-[-0.015em] leading-[0.98] sm:text-3xl">
-                      {activeService.title}
-                    </h3>
-
-                    <p className="mt-3 text-[16px] leading-[1.55] opacity-90 sm:text-[17px]">
-                      {activeService.tagline}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {activeService.deliverables.map((item) => (
-                        <span
-                          key={item}
-                          className="rounded-full border border-[#480B20]/14 bg-[#FFF3DF] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#480B20]"
-                        >
-                          {item}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 border-t border-current/15 pt-5">
-                    <ShinyButton href={`/services/${activeService.slug}`} variant="blue" size="sm">
-                      <span>Open {activeService.title}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </ShinyButton>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+          {/* Interactive Spiral-Bound Studio Notebook */}
+          <div className="lg:col-span-7">
+            <SpiralNotebookExplorer
+              services={SERVICES_INDEX}
+              activeIndex={activeIndex}
+              onSelectIndex={(idx) => {
+                const target = SERVICES_INDEX[idx];
+                if (!target) return;
+                lastIndexRef.current = idx;
+                setSelectedSlug(target.slug);
+              }}
+            />
           </div>
         </div>
       </div>
