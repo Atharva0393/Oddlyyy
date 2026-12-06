@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 
 export const xrayConfig = {
@@ -388,7 +387,7 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
           ))}
         </div>
 
-        {/* BOTTOM ROW: Aligned Pitch Outline + Wireframe CTAs */}
+        {/* BOTTOM ROW: Aligned Pitch Outline */}
         <div className="relative z-10 flex flex-col justify-between gap-5 border-t border-dashed border-white/40 pt-2 md:flex-row md:items-end">
           <div className="max-w-md pt-3">
             <p className="font-primary text-sm leading-relaxed text-[#FFF3DF]/85 sm:text-base">
@@ -396,17 +395,6 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
               platforms, intelligent AI automations, and distinctive brand
               systems that refuse to blend in.
             </p>
-          </div>
-
-          <div className="flex w-full flex-wrap items-center gap-3 pt-3 md:w-auto">
-            <div className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-dashed border-[#FFF3DF]/80 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FFF3DF] md:flex-initial">
-              <span>Start a Project</span>
-              <ArrowUpRight className="h-4 w-4 text-[#FFF3DF]" />
-            </div>
-            <div className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-dashed border-[#FFF3DF]/60 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FFF3DF] md:flex-initial">
-              <span>View Our Work</span>
-              <Play className="h-3.5 w-3.5 text-[#FFF3DF]" />
-            </div>
           </div>
         </div>
       </div>

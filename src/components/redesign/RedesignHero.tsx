@@ -1,15 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
-import ShinyButton from "@/components/ui/shiny-button";
 import InteractiveXRay from "@/components/ui/InteractiveXRay";
 import { RadialGlowBackground } from "@/components/ui/background-components";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Reveal,
   SplitText,
-  Magnetic,
   MOTION_EASINGS,
   gsap,
   useGSAP,
@@ -132,29 +129,13 @@ export const RedesignHero: React.FC = () => {
           ))}
         </div>
 
-        {/* BOTTOM ROW: Studio Pitch + Dual Pill CTAs */}
+        {/* BOTTOM ROW: Studio Pitch */}
         <div className="relative z-20 flex flex-col md:flex-row md:items-end justify-between gap-5 pt-2 border-t border-[#480B20]/14">
           <Reveal immediate delay={0.3} y={12} className="max-w-md pt-3">
             <p className="font-primary text-sm sm:text-base text-[#480B20]/80 leading-relaxed">
               An independent creative-tech studio crafting bespoke digital platforms,
               intelligent AI automations, and distinctive brand systems that refuse to blend in.
             </p>
-          </Reveal>
-
-          <Reveal immediate delay={0.36} y={12} className="flex flex-wrap items-center gap-3 w-full md:w-auto pt-3">
-            <Magnetic radius={95} strength={0.18}>
-              <ShinyButton href="/contact" variant="cherry" size="md" className="flex-1 md:flex-initial">
-                <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4 text-[#FFF3DF]" />
-              </ShinyButton>
-            </Magnetic>
-
-            <Magnetic radius={95} strength={0.18}>
-              <ShinyButton href="/work" variant="ivory" size="md" className="flex-1 md:flex-initial">
-                <span>View Our Work</span>
-                <Play className="w-3.5 h-3.5 fill-current text-[#D90832]" />
-              </ShinyButton>
-            </Magnetic>
           </Reveal>
         </div>
       </div>
