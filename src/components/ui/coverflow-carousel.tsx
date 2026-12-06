@@ -355,7 +355,7 @@ export function CoverflowCarousel({
           {active.href && (
             <Link
               href={active.href}
-              className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#480B20]/20 bg-[#FFF3DF] px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#480B20] transition-colors hover:border-[#D90832] hover:bg-[#D90832] hover:text-[#FFF3DF]"
+              className="relative mt-2.5 inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-[#480B20]/20 bg-[#FFF3DF]/75 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#480B20] shadow-[0_0_6px_rgba(72,11,32,0.04),0_4px_12px_rgba(72,11,32,0.10),inset_3px_3px_0.5px_-3px_rgba(255,243,223,0.9),inset_-3px_-3px_0.5px_-3px_rgba(255,243,223,0.85),inset_0_0_6px_4px_rgba(255,243,223,0.14)] backdrop-blur-md transition-[transform,background-color,border-color] duration-300 hover:scale-[1.04] hover:border-[#D90832] hover:bg-[#D90832]/90 hover:text-[#FFF3DF]"
             >
               <span>Open Case Study</span>
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
