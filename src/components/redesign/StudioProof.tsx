@@ -107,11 +107,7 @@ export function StudioProof() {
               onHotspotHover={setHotspotLabel}
               hotspotLabel={hotspotLabel}
             />
-            <StudioControls
-              activeDepartment={rotation.activeDepartment}
-              onPrev={rotation.rotatePrev}
-              onNext={rotation.rotateNext}
-            />
+            <StudioControls activeDepartment={rotation.activeDepartment} />
           </div>
         </div>
       </div>

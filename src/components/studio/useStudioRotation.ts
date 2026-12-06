@@ -156,7 +156,7 @@ export function useStudioRotation(prefersReduced: boolean): StudioRotationState 
     [markInteracted, syncDepartment]
   );
 
-  // Idle auto-advance every 12 seconds when user hasn't interacted
+  // Automatic quadrant rotation every 2 seconds (pauses while dragging)
   useEffect(() => {
     if (prefersReduced) return;
     const interval = setInterval(() => {
@@ -164,7 +164,7 @@ export function useStudioRotation(prefersReduced: boolean): StudioRotationState 
       if (Date.now() - lastInteractionTimeRef.current >= studioConfig.idleDelay) {
         rotateNext();
       }
-    }, 1000);
+    }, 250);
     return () => clearInterval(interval);
   }, [prefersReduced, rotateNext]);
 

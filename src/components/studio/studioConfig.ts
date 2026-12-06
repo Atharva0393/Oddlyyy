@@ -47,7 +47,7 @@ export const studioConfig = {
   maxParallaxAngle: 0.082, // ~4.7 deg
 
   idleRotationSpeed: 0.08,
-  idleDelay: 12000,
+  idleDelay: 2000,
 
   entranceDuration: 2.2,
   initialScale: 0.85,
