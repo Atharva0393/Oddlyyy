@@ -13,7 +13,6 @@ import {
   Loader2,
   Mail,
   MapPin,
-  Sparkles,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -61,11 +60,6 @@ const STUDIO_CHANNELS = [
   {
     icon: MapPin,
     label: "Remote-First Creative Studio · Operating Globally",
-    href: undefined,
-  },
-  {
-    icon: Sparkles,
-    label: "Direct to design & engineering leads · 1 business day reply",
     href: undefined,
   },
 ];
@@ -1191,7 +1185,7 @@ export default function ContactWithGlobe({
               })}
             </div>
 
-            <div className="relative overflow-hidden h-60 sm:h-64 rounded-2xl border border-[#480B20]/10 bg-[#FFF3DF]/45">
+            <div className="relative overflow-hidden h-60 sm:h-64">
               <GlobeWireframe
                 className="w-full aspect-square max-w-full absolute top-2 left-0"
                 variant="wireframesolid"

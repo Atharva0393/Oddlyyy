@@ -54,7 +54,7 @@ export const projectsData: ProjectItem[] = [
     images: {
       cover: "/images/projects/the-chess-project-cover.png",
       hero: "/images/projects/the-chess-project-cover.png",
-      gallery: ["/images/projects/the-chess-project-alt.png"],
+      gallery: [],
     },
     outcome:
       "Engineered an integrated educational operating system unifying course consumption, video streaming, and live masterclass coaching under a single authenticated platform.",

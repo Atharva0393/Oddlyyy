@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
   motion,
@@ -8,7 +9,6 @@ import {
   useReducedMotion,
   useSpring,
 } from "framer-motion";
-import ShinyButton from "@/components/ui/shiny-button";
 import { gsap, useGSAP, GSAP_EASE } from "@/components/motion";
 
 const STUDIO_CAPABILITIES = [
@@ -131,16 +131,9 @@ export function AboutHeroManifesto() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* LEFT SIDE: Asymmetrical Editorial Introduction */}
           <div className="lg:col-span-5">
-            <p
-              data-dossier-line
-              className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#D90832]"
-            >
-              ODDLYYY STUDIO DOSSIER
-            </p>
-
             <h2
               id="about-dossier-heading"
-              className="mt-4 font-display text-[clamp(2.45rem,4.2vw,3.85rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#480B20]"
+              className="font-display text-[clamp(2.45rem,4.2vw,3.85rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#480B20]"
             >
               <span data-dossier-line className="block">
                 WE TURN IDEAS INTO
@@ -160,15 +153,28 @@ export function AboutHeroManifesto() {
                 technology to help ambitious businesses move forward.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <ShinyButton href="/contact" variant="cherry" size="md">
+              <div className="mt-7 flex flex-col items-start gap-3.5 sm:flex-row sm:flex-nowrap sm:items-center sm:gap-4">
+                <Link
+                  href="/contact"
+                  className="group inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] bg-[#D90832] px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFF3DF] shadow-[0_8px_20px_-6px_rgba(217,8,50,0.42)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#B80629] hover:shadow-[0_12px_24px_-6px_rgba(217,8,50,0.48)] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#480B20] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF4E8] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                >
                   <span>Start a Project</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#FFF3DF]" aria-hidden="true" />
-                </ShinyButton>
-                <ShinyButton href="/work" variant="ivory" size="md">
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 text-[#FFF3DF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+                    aria-hidden="true"
+                  />
+                </Link>
+
+                <Link
+                  href="/work"
+                  className="group inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[14px] border border-[#480B20]/25 bg-[#FFFDF9]/80 px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#480B20] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#480B20]/50 hover:bg-[#FFC19D]/25 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#480B20] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF4E8] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                >
                   <span>View Our Work</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#D90832]" aria-hidden="true" />
-                </ShinyButton>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 text-[#480B20]/80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D90832] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+                    aria-hidden="true"
+                  />
+                </Link>
               </div>
             </div>
           </div>
@@ -247,16 +253,6 @@ export function AboutHeroManifesto() {
                       </div>
                     );
                   })}
-                </div>
-
-                {/* Closing Editorial Annotation */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#480B20]/14 bg-[#FFC19D]/15 px-5 py-3.5 sm:px-7">
-                  <p className="font-serif text-sm italic font-medium text-[#D90832] sm:text-base">
-                    Different disciplines. One creative mind.
-                  </p>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#480B20]/60">
-                    ODDLYYY STUDIO
-                  </span>
                 </div>
               </div>
             </motion.div>

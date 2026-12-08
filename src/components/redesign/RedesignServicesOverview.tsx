@@ -239,7 +239,7 @@ export const RedesignServicesOverview: React.FC = () => {
             items={SERVICE_WHEEL_ITEMS}
             label="Services '26"
             action="Explore"
-            hint="Scroll or drag to explore"
+            hint=""
             externalTurnRef={isPinnedViewport && !prefersReduced ? scrollTurnRef : undefined}
             disableWheel={isPinnedViewport && !prefersReduced}
           />

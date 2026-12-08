@@ -484,8 +484,8 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
         description={service.ctaDescription}
         primaryLabel={service.ctaButtonLabel}
         primaryHref={`/contact?service=${service.slug}`}
-        secondaryLabel="View all services"
-        secondaryHref="/services"
+        secondaryLabel={service.slug === "the-odd-jobs" ? undefined : "View all services"}
+        secondaryHref={service.slug === "the-odd-jobs" ? undefined : "/services"}
       />
     </div>
   );

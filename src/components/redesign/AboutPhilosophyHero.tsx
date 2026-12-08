@@ -21,11 +21,6 @@ export function AboutPhilosophyHero() {
       const tl = gsap.timeline({ defaults: { ease: GSAP_EASE.editorial } });
 
       tl.fromTo(
-        "[data-philo-eyebrow]",
-        { y: 14, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, clearProps: "transform" }
-      )
-        .fromTo(
           "[data-philo-display]",
           { y: 38, opacity: 0, clipPath: "inset(0 0 100% 0)" },
           {
@@ -34,8 +29,7 @@ export function AboutPhilosophyHero() {
             clipPath: "inset(0 0 0% 0)",
             duration: 0.72,
             clearProps: "transform,clipPath",
-          },
-          "-=0.28"
+          }
         )
         .fromTo(
           "[data-philo-serif]",
@@ -90,12 +84,37 @@ export function AboutPhilosophyHero() {
       className="relative flex min-h-[86svh] flex-col justify-center overflow-hidden border-b border-[#480B20]/20 px-4 pb-16 pt-28 text-[#FFF3DF] sm:px-8 sm:pt-32 lg:px-14 lg:pb-20 lg:pt-36"
       style={{
         background: [
-          "radial-gradient(ellipse 70% 55% at 50% 24%, rgba(255, 65, 77, 0.24) 0%, transparent 70%)",
-          "radial-gradient(ellipse 60% 60% at 88% 88%, rgba(72, 11, 32, 0.28) 0%, transparent 65%)",
-          "linear-gradient(158deg, #E20B36 0%, #D90832 48%, #B4062A 100%)",
+          "radial-gradient(ellipse 110% 95% at 50% 44%, transparent 46%, rgba(72, 11, 32, 0.38) 100%)",
+          "radial-gradient(ellipse 88% 72% at 50% 42%, rgba(217, 16, 61, 0.9) 0%, rgba(162, 13, 50, 0.96) 54%, #780D2B 100%)",
+          "linear-gradient(180deg, #780D2B 0%, #A20D32 30%, #D9103D 52%, #A20D32 78%, #780D2B 100%)",
         ].join(", "),
       }}
     >
+      {/* Subtle GPU-friendly animated radial light bloom behind headline */}
+      <motion.div
+        aria-hidden="true"
+        animate={
+          prefersReduced
+            ? undefined
+            : {
+                x: ["-2%", "2.5%", "-1.5%"],
+                y: ["-1.5%", "2%", "-1%"],
+                scale: [1, 1.04, 1],
+              }
+        }
+        transition={{
+          duration: 16,
+          repeat: Infinity,
+          repeatType: "mirror",
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute -inset-6 z-0 will-change-transform"
+        style={{
+          background:
+            "radial-gradient(ellipse 58% 48% at 50% 42%, rgba(234, 56, 85, 0.34) 0%, rgba(217, 16, 61, 0.14) 46%, transparent 76%)",
+        }}
+      />
+
       {/* Subtle animated editorial print texture */}
       <motion.div
         aria-hidden="true"
@@ -192,49 +211,7 @@ export function AboutPhilosophyHero() {
         +
       </motion.span>
 
-      {/* Floating Editorial Annotations (Desktop empty margin areas only) */}
-      <motion.div
-        aria-hidden="true"
-        data-philo-deco
-        animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute left-10 top-44 z-0 hidden flex-col items-start lg:flex xl:left-16"
-      >
-        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#FFC19D]/75">
-          NO BORROWED FORMULAS
-        </span>
-        <svg viewBox="0 0 96 10" className="mt-1 h-2 w-24" fill="none">
-          <path
-            d="M2 7C28 2 64 2 94 6"
-            stroke="#FFC19D"
-            strokeOpacity="0.6"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </motion.div>
-
-      <motion.div
-        aria-hidden="true"
-        data-philo-deco
-        animate={prefersReduced ? undefined : { y: [0, 5, 0] }}
-        transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-        className="pointer-events-none absolute bottom-14 left-12 z-0 hidden lg:block xl:left-20"
-      >
-        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#FFF3DF]/55">
-          MADE TO BE DIFFERENT
-        </span>
-      </motion.div>
-
       <div className="relative z-10 mx-auto w-full max-w-5xl text-center">
-        {/* Eyebrow */}
-        <p
-          data-philo-eyebrow
-          className="font-mono text-[11px] font-bold uppercase tracking-[0.26em] text-[#FFC19D] sm:text-xs"
-        >
-          THE ODDLYYY PHILOSOPHY
-        </p>
-
         {/* Dominant Typographic Headline */}
         <h1
           id="about-philosophy-heading"

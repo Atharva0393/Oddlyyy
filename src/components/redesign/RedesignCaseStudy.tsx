@@ -20,7 +20,7 @@ import { InnerClosingCta } from "./InnerClosingCta";
 
 export interface RedesignCaseStudyProps {
   project: ProjectItem;
-  nextProject: ProjectItem;
+  nextProject?: ProjectItem;
   relatedProjects: ProjectItem[];
 }
 
@@ -81,7 +81,6 @@ const editorialEase = [0.22, 1, 0.36, 1] as const;
  */
 export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
   project,
-  nextProject,
   relatedProjects,
 }) => {
   const prefersReduced = !!useReducedMotion();
@@ -237,7 +236,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
                 delay: prefersReduced ? 0 : 0.22,
                 ease: editorialEase,
               }}
-              className="group mt-8 sm:mt-10 rounded-[22px] border border-[#480B20]/18 bg-[#FFFDF9] p-2 sm:p-3 shadow-[0_24px_64px_rgba(72,11,32,0.14)]"
+              className="group mx-auto w-full max-w-2xl mt-8 sm:mt-10 rounded-[22px] border border-[#480B20]/18 bg-[#FFFDF9] p-2 sm:p-3 shadow-[0_24px_64px_rgba(72,11,32,0.14)]"
             >
               {/* Subtle Studio Window Header */}
               <div className="flex items-center justify-between px-2 pb-2 pt-0.5">
@@ -258,7 +257,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
                   alt={`${project.title} flagship visual`}
                   fill
                   priority
-                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  sizes="(max-width: 768px) 100vw, 672px"
                   className="object-cover transition-transform duration-700 ease-out md:group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
               </div>
@@ -429,19 +428,12 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
         </div>
       </section>
 
-      {/* 5. RELATED PROJECTS & NEXT PROJECT */}
+      {/* 5. RELATED PROJECTS */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-center justify-between">
           <h2 className="font-display text-3xl uppercase tracking-[-0.02em] text-[#480B20] sm:text-4xl">
             MORE WORK
           </h2>
-          <Link
-            href={`/work/${nextProject.slug}`}
-            className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#480B20] hover:underline"
-          >
-            <span>Next: {nextProject.title}</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

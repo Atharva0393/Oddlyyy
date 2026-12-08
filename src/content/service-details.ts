@@ -788,7 +788,7 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     ctaHighlightWord: "unordinary.",
     ctaDescription:
       "Tell us what you're imagining. If it's a creative problem that excites us and defies standard agency templates, we want to build it.",
-    ctaButtonLabel: "Let's Talk Odd",
+    ctaButtonLabel: "Let's Talk",
   },
 };
 

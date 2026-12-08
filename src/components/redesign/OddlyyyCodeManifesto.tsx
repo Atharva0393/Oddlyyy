@@ -390,9 +390,6 @@ export function OddlyyyCodeManifesto() {
                     <span className="font-display text-5xl leading-none text-[#D90832]">
                       {activePrinciple.num}
                     </span>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#480B20]/60">
-                      {activePrinciple.caption}
-                    </span>
                   </div>
 
                   <h3 className="mt-4 font-display text-[clamp(2.35rem,3.8vw,3.45rem)] uppercase tracking-[-0.02em] leading-[0.96] text-[#480B20]">
@@ -498,9 +495,6 @@ export function OddlyyyCodeManifesto() {
                 <div className="flex items-baseline gap-3">
                   <span className="font-display text-4xl leading-none text-[#D90832]">
                     {item.num}
-                  </span>
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#480B20]/60">
-                    {item.caption}
                   </span>
                 </div>
                 <h3 className="mt-2 font-display text-3xl uppercase tracking-[-0.02em] leading-[0.96] text-[#480B20]">

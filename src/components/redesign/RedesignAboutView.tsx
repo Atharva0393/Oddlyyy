@@ -134,8 +134,6 @@ export const RedesignAboutView: React.FC = () => {
         description="Bring us your brief, your rough idea, or your toughest technical challenge."
         primaryLabel="Start a conversation"
         primaryHref="/contact"
-        secondaryLabel="Explore services"
-        secondaryHref="/services"
       />
     </div>
   );
