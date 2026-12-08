@@ -5,13 +5,13 @@ import { useReducedMotion } from "framer-motion";
 import { gsap, ScrollTrigger, useGSAP } from "@/components/motion";
 
 const CAPABILITIES = [
-  "Digital Products",
+  "Web & Digital Platforms",
   "AI & Automation",
-  "Brand Identity",
-  "Content & Campaigns",
+  "Branding & Identity",
+  "Marketing & Content",
   "Business Systems",
-  "Mobile Experiences",
-  "Experimental Projects",
+  "Mobile Apps",
+  "The Odd Jobs",
 ];
 
 /**

@@ -3,12 +3,14 @@
 import * as React from "react";
 import { useEffect, useRef, useState, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import {
   AlertCircle,
   ArrowRight,
+  Check,
   CheckCircle2,
+  ChevronDown,
   Globe,
   Loader2,
   Mail,
@@ -715,10 +717,41 @@ function OddlyyyContactFormCard() {
   });
 
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [isServiceMenuOpen, setIsServiceMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const prefersReduced = !!useReducedMotion();
   const [selectedProject, setSelectedProject] = useState<{
     slug: string;
     title: string;
   } | null>(null);
+
+  useEffect(() => {
+    if (!isServiceMenuOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsServiceMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsServiceMenuOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isServiceMenuOpen]);
 
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -919,32 +952,169 @@ function OddlyyyContactFormCard() {
         </div>
       )}
 
-      {/* Service Discipline Pills */}
-      <div className="flex flex-col gap-2.5">
-        <label className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#480B20]">
-          1 / WHAT ARE WE BUILDING?
+      {/* Service Selection Dropdown */}
+      <div ref={dropdownRef} className="relative z-30 flex flex-col gap-2">
+        <label
+          id="contact-services-label"
+          htmlFor="contact-services-trigger"
+          className="text-sm font-semibold tracking-normal text-[#480B20]"
+        >
+          What are we building?
         </label>
-        <div className="flex flex-wrap gap-2">
-          {SERVICE_OPTIONS.map((srv) => {
-            const isSelected = selectedServices.includes(srv);
-            return (
-              <button
-                key={srv}
-                type="button"
-                data-contact-service={srv}
-                aria-pressed={isSelected}
-                onClick={() => toggleService(srv)}
-                className={cn(
-                  "rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-all duration-200",
-                  isSelected
-                    ? "border-[#480B20] bg-[#D90832] font-bold text-[#FFF3DF] shadow-[0_6px_18px_rgba(72,11,32,0.24)]"
-                    : "border-[#480B20]/20 bg-[#FFFDF9] text-[#480B20]/80 hover:border-[#D90832]/50 hover:bg-[#FFC19D]/20",
-                )}
+
+        <div className="relative">
+          <button
+            ref={triggerRef}
+            id="contact-services-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded={isServiceMenuOpen}
+            aria-labelledby="contact-services-label contact-services-trigger"
+            onClick={() => setIsServiceMenuOpen((prev) => !prev)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown" && !isServiceMenuOpen) {
+                e.preventDefault();
+                setIsServiceMenuOpen(true);
+              }
+            }}
+            className={cn(
+              "flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl border bg-[#FFFDF9] px-4 py-2.5 text-left text-sm transition-all duration-200 outline-none",
+              isServiceMenuOpen
+                ? "border-[#D90832] ring-2 ring-[#FFC19D]/45"
+                : "border-[#480B20]/20 hover:border-[#480B20]/35",
+              "focus-visible:border-[#D90832] focus-visible:ring-2 focus-visible:ring-[#FFC19D]/45",
+            )}
+          >
+            <span
+              className={cn(
+                "truncate",
+                selectedServices.length === 0
+                  ? "text-[#480B20]/45"
+                  : "font-medium text-[#480B20]",
+              )}
+            >
+              {selectedServices.length === 0
+                ? "Select a service"
+                : selectedServices.join(", ")}
+            </span>
+
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 shrink-0 text-[#480B20]/65 transition-transform duration-200 motion-reduce:transition-none",
+                isServiceMenuOpen && "rotate-180 text-[#D90832]",
+              )}
+              aria-hidden="true"
+            />
+          </button>
+
+          <AnimatePresence>
+            {isServiceMenuOpen && (
+              <motion.div
+                initial={
+                  prefersReduced
+                    ? { opacity: 1 }
+                    : { opacity: 0, y: -6, scale: 0.99 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={
+                  prefersReduced
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -4, scale: 0.99 }
+                }
+                transition={{
+                  duration: prefersReduced ? 0 : 0.18,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-[#480B20]/18 bg-[#FFFDF9] shadow-[0_20px_48px_rgba(72,11,32,0.16)]"
               >
-                {srv}
-              </button>
-            );
-          })}
+                <div
+                  role="listbox"
+                  aria-multiselectable="true"
+                  aria-labelledby="contact-services-label"
+                  className="max-h-72 overflow-y-auto p-1.5"
+                >
+                  {SERVICE_OPTIONS.map((srv, idx) => {
+                    const isSelected = selectedServices.includes(srv);
+                    return (
+                      <button
+                        key={srv}
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        data-contact-service={srv}
+                        onClick={() => toggleService(srv)}
+                        onKeyDown={(e) => {
+                          const options = Array.from(
+                            e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                              '[role="option"]',
+                            ) || [],
+                          );
+                          if (e.key === "ArrowDown") {
+                            e.preventDefault();
+                            options[(idx + 1) % options.length]?.focus();
+                          } else if (e.key === "ArrowUp") {
+                            e.preventDefault();
+                            options[
+                              (idx - 1 + options.length) % options.length
+                            ]?.focus();
+                          }
+                        }}
+                        className={cn(
+                          "flex min-h-[42px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-150 outline-none",
+                          isSelected
+                            ? "bg-[#FFC19D]/25 font-medium text-[#480B20]"
+                            : "text-[#480B20]/85 hover:bg-[#FFC19D]/15",
+                          "focus-visible:bg-[#FFC19D]/25 focus-visible:ring-1 focus-visible:ring-[#D90832]/40",
+                        )}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors",
+                            isSelected
+                              ? "border-[#D90832] bg-[#D90832] text-[#FFF3DF]"
+                              : "border-[#480B20]/30 bg-white",
+                          )}
+                        >
+                          {isSelected && <Check className="h-3 w-3 stroke-[2.5]" />}
+                        </span>
+                        <span className="truncate">{srv}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center justify-between border-t border-[#480B20]/10 bg-[#FFF3DF]/70 px-3 py-2">
+                  <span className="text-xs text-[#480B20]/65">
+                    {selectedServices.length === 0
+                      ? "Select one or more services"
+                      : `${selectedServices.length} selected`}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    {selectedServices.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedServices([])}
+                        className="text-xs font-medium text-[#480B20]/70 hover:text-[#D90832] transition-colors"
+                      >
+                        Clear
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsServiceMenuOpen(false);
+                        triggerRef.current?.focus();
+                      }}
+                      className="rounded-lg bg-[#480B20] px-3 py-1.5 text-xs font-semibold text-[#FFF3DF] hover:bg-[#D90832] transition-colors"
+                    >
+                      Done
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
@@ -1075,7 +1245,7 @@ export default function ContactWithGlobe({
   return (
     <section
       className={cn(
-        "relative w-full bg-[#FFF4E8] text-[#480B20] overflow-hidden py-14 sm:py-20",
+        "relative w-full bg-[#FFF4E8] text-[#480B20] overflow-x-clip py-14 sm:py-20",
         className,
       )}
     >
@@ -1198,12 +1368,6 @@ export default function ContactWithGlobe({
                 graticuleOpacity={0.14}
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#FFF4E8] via-[#FFF4E8]/70 to-transparent" />
-              <div className="pointer-events-none absolute bottom-3 left-4 flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[#D90832]" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#480B20]/70">
-                  Drag to rotate · Operating worldwide
-                </span>
-              </div>
             </div>
           </motion.div>
 

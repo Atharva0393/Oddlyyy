@@ -2,18 +2,21 @@
 
 import React, { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
+import { gsap } from "@/components/motion";
 
 export const xrayConfig = {
   defaultRadius: 72,
   expandedRadius: 135,
-  mobileDefaultRadius: 56,
-  mobileExpandedRadius: 96,
+  mobileDefaultRadius: 48,
+  mobileExpandedRadius: 88,
 
   positionEase: 0.16,
   radiusEase: 0.13,
 
-  idlePositionX: 0.76,
-  idlePositionY: 0.35,
+  idlePositionX: 0.88,
+  idlePositionY: 0.72,
+  mobileIdlePositionX: 0.84,
+  mobileIdlePositionY: 0.16,
 
   gridSize: 22,
 
@@ -70,20 +73,33 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
     const getExpandedRadius = () =>
       isMobile ? xrayConfig.mobileExpandedRadius : xrayConfig.expandedRadius;
 
-    let currentX = width * xrayConfig.idlePositionX;
-    let currentY = height * xrayConfig.idlePositionY;
-    let targetX = currentX;
-    let targetY = currentY;
+    const getRestingPosition = () => {
+      const r = getDefaultRadius();
+      const pad = isMobile ? 14 : 24;
+      const ratioX = isMobile
+        ? xrayConfig.mobileIdlePositionX
+        : xrayConfig.idlePositionX;
+      const ratioY = isMobile
+        ? xrayConfig.mobileIdlePositionY
+        : xrayConfig.idlePositionY;
 
-    let currentRadius: number = getDefaultRadius();
-    let targetRadius: number = currentRadius;
+      const x = Math.max(r + pad, Math.min(width - r - pad, width * ratioX));
+      const y = Math.max(r + pad, Math.min(height - r - pad, height * ratioY));
+      return { x, y, r };
+    };
+
+    const initialRest = getRestingPosition();
+    const state = {
+      x: initialRest.x,
+      y: initialRest.y,
+      r: initialRest.r,
+    };
 
     let isPointerInside = false;
     let isPressed = false;
-    let isInViewport = true;
-    let isTabVisible = !document.hidden;
-    let rafId: number | null = null;
-    let lastTime = performance.now();
+    const isCoarsePointer =
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches;
 
     const applyVisuals = (x: number, y: number, r: number) => {
       xrayLayer.style.setProperty("--lens-x", `${x.toFixed(2)}px`);
@@ -96,86 +112,80 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
       lens.style.height = `${(r * 2).toFixed(2)}px`;
     };
 
-    applyVisuals(currentX, currentY, currentRadius);
+    const syncVisuals = () => applyVisuals(state.x, state.y, state.r);
 
-    if (prefersReduced) {
+    syncVisuals();
+
+    if (prefersReduced || isCoarsePointer) {
       const resizeObserver = new ResizeObserver(() => {
         width = container.clientWidth || 1;
         height = container.clientHeight || 1;
         isMobile = width < 768;
-        applyVisuals(
-          width * xrayConfig.idlePositionX,
-          height * xrayConfig.idlePositionY,
-          getDefaultRadius(),
-        );
+        const rest = getRestingPosition();
+        state.x = rest.x;
+        state.y = rest.y;
+        state.r = rest.r;
+        syncVisuals();
       });
       resizeObserver.observe(container);
       return () => resizeObserver.disconnect();
     }
 
-    const step = (now: number) => {
-      rafId = null;
-      if (!isInViewport || !isTabVisible) return;
-
-      const dt = Math.min(now - lastTime, 64);
-      lastTime = now;
-      const frameScale = dt / 16.6667;
-
-      const posFactor = 1 - Math.pow(1 - xrayConfig.positionEase, frameScale);
-      const radFactor = 1 - Math.pow(1 - xrayConfig.radiusEase, frameScale);
-
-      currentX += (targetX - currentX) * posFactor;
-      currentY += (targetY - currentY) * posFactor;
-      currentRadius += (targetRadius - currentRadius) * radFactor;
-
-      applyVisuals(currentX, currentY, currentRadius);
-
-      const settled =
-        Math.abs(targetX - currentX) < 0.08 &&
-        Math.abs(targetY - currentY) < 0.08 &&
-        Math.abs(targetRadius - currentRadius) < 0.08;
-
-      if (!settled) {
-        rafId = requestAnimationFrame(step);
-      }
-    };
-
-    const ensureAnimating = () => {
-      if (rafId === null && isInViewport && isTabVisible) {
-        lastTime = performance.now();
-        rafId = requestAnimationFrame(step);
-      }
-    };
-
-    const updatePointerTarget = (clientX: number, clientY: number) => {
+    const clampPointerPosition = (clientX: number, clientY: number) => {
       const bounds = container.getBoundingClientRect();
-      targetX = Math.max(0, Math.min(bounds.width, clientX - bounds.left));
-      targetY = Math.max(0, Math.min(bounds.height, clientY - bounds.top));
-      ensureAnimating();
+      const pad = Math.min(state.r * 0.45, 36);
+      const nextX = Math.max(
+        pad,
+        Math.min(bounds.width - pad, clientX - bounds.left),
+      );
+      const nextY = Math.max(
+        pad,
+        Math.min(bounds.height - pad, clientY - bounds.top),
+      );
+      return { nextX, nextY };
+    };
+
+    const followPointer = (clientX: number, clientY: number) => {
+      const { nextX, nextY } = clampPointerPosition(clientX, clientY);
+      gsap.to(state, {
+        x: nextX,
+        y: nextY,
+        duration: 0.34,
+        ease: "power3.out",
+        overwrite: "auto",
+        onUpdate: syncVisuals,
+      });
     };
 
     const resetToIdle = () => {
       isPointerInside = false;
       isPressed = false;
-      targetX = width * xrayConfig.idlePositionX;
-      targetY = height * xrayConfig.idlePositionY;
-      targetRadius = getDefaultRadius();
-      ensureAnimating();
+      const rest = getRestingPosition();
+      gsap.to(state, {
+        x: rest.x,
+        y: rest.y,
+        r: rest.r,
+        duration: 0.95,
+        ease: "elastic.out(1, 0.78)",
+        overwrite: "auto",
+        onUpdate: syncVisuals,
+      });
     };
 
     const onPointerEnter = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       isPointerInside = true;
-      updatePointerTarget(e.clientX, e.clientY);
+      followPointer(e.clientX, e.clientY);
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch" && !isPressed) return;
+      if (e.pointerType === "touch") return;
       isPointerInside = true;
-      updatePointerTarget(e.clientX, e.clientY);
+      followPointer(e.clientX, e.clientY);
     };
 
     const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       const targetEl = e.target as HTMLElement | null;
       if (
@@ -187,20 +197,28 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
       }
       isPressed = true;
       isPointerInside = true;
-      updatePointerTarget(e.clientX, e.clientY);
-      targetRadius = getExpandedRadius();
-      ensureAnimating();
+      const { nextX, nextY } = clampPointerPosition(e.clientX, e.clientY);
+      gsap.to(state, {
+        x: nextX,
+        y: nextY,
+        r: getExpandedRadius(),
+        duration: 0.36,
+        ease: "power3.out",
+        overwrite: "auto",
+        onUpdate: syncVisuals,
+      });
     };
 
     const onPointerUpOrCancel = (e: PointerEvent) => {
-      if (!isPressed) return;
+      if (e.pointerType === "touch" || !isPressed) return;
       isPressed = false;
-      targetRadius = getDefaultRadius();
-      if (e.pointerType === "touch") {
-        resetToIdle();
-      } else {
-        ensureAnimating();
-      }
+      gsap.to(state, {
+        r: getDefaultRadius(),
+        duration: 0.42,
+        ease: "power3.out",
+        overwrite: "auto",
+        onUpdate: syncVisuals,
+      });
     };
 
     const onPointerLeave = (e: PointerEvent) => {
@@ -213,12 +231,8 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
     };
 
     const onVisibilityChange = () => {
-      isTabVisible = !document.hidden;
-      if (isTabVisible) {
-        ensureAnimating();
-      } else if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+      if (document.hidden) {
+        gsap.killTweensOf(state);
       }
     };
 
@@ -227,30 +241,16 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
       height = container.clientHeight || 1;
       isMobile = width < 768;
       if (!isPointerInside) {
-        targetX = width * xrayConfig.idlePositionX;
-        targetY = height * xrayConfig.idlePositionY;
+        const rest = getRestingPosition();
+        gsap.killTweensOf(state);
+        state.x = rest.x;
+        state.y = rest.y;
+        state.r = rest.r;
+        syncVisuals();
       }
-      if (!isPressed) {
-        targetRadius = getDefaultRadius();
-      }
-      ensureAnimating();
     });
 
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        isInViewport = entries[0]?.isIntersecting ?? true;
-        if (isInViewport) {
-          ensureAnimating();
-        } else if (rafId !== null) {
-          cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      },
-      { threshold: 0.01 },
-    );
-
     resizeObserver.observe(container);
-    intersectionObserver.observe(container);
 
     container.addEventListener("pointerenter", onPointerEnter);
     container.addEventListener("pointermove", onPointerMove);
@@ -262,9 +262,8 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
-      if (rafId !== null) cancelAnimationFrame(rafId);
+      gsap.killTweensOf(state);
       resizeObserver.disconnect();
-      intersectionObserver.disconnect();
       container.removeEventListener("pointerenter", onPointerEnter);
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("pointerdown", onPointerDown);
@@ -287,7 +286,7 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
           backgroundColor: xrayConfig.xrayBackground,
           backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.13) 1px, transparent 1px)`,
           backgroundSize: `${xrayConfig.gridSize}px ${xrayConfig.gridSize}px`,
-          clipPath: "circle(var(--lens-radius, 72px) at var(--lens-x, 76%) var(--lens-y, 35%))",
+          clipPath: "circle(var(--lens-radius, 72px) at var(--lens-x, 88%) var(--lens-y, 72%))",
         }}
       >
         {/* Structural Blueprint Guides & Corner Anchors */}
@@ -405,8 +404,8 @@ export const InteractiveXRay: React.FC<InteractiveXRayProps> = ({
         aria-hidden="true"
         className="pointer-events-none absolute z-40 -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
-          left: "76%",
-          top: "35%",
+          left: "88%",
+          top: "72%",
           width: `${xrayConfig.defaultRadius * 2}px`,
           height: `${xrayConfig.defaultRadius * 2}px`,
           border: `${xrayConfig.lensBorderWidth}px solid ${xrayConfig.accentColor}`,

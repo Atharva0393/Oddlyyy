@@ -42,6 +42,26 @@ export const RedesignHero: React.FC = () => {
       const mm = gsap.matchMedia();
 
       mm.add(GSAP_MEDIA.motionAllowed, () => {
+        gsap.fromTo(
+          "[data-hero-capsule]",
+          { clipPath: "inset(0 100% 0 0 round 9999px)" },
+          {
+            clipPath: "inset(0 0% 0 0 round 9999px)",
+            duration: 0.85,
+            delay: 0.12,
+            ease: "power3.out",
+            clearProps: "clipPath",
+          }
+        );
+
+        gsap.to("[data-hero-capsule-sheen]", {
+          xPercent: 420,
+          duration: 3.8,
+          repeat: -1,
+          repeatDelay: 4.2,
+          ease: "sine.inOut",
+        });
+
         gsap.to(cardRef.current, {
           scale: 0.965,
           y: -16,
@@ -52,6 +72,26 @@ export const RedesignHero: React.FC = () => {
             end: "bottom top",
             scrub: true,
           },
+        });
+      });
+
+      mm.add(GSAP_MEDIA.desktopMotion, () => {
+        gsap.to("[data-hero-ambient]", {
+          xPercent: 3.5,
+          yPercent: -2.5,
+          scale: 1.04,
+          duration: 16,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+
+        gsap.to("[data-hero-texture]", {
+          opacity: 0.055,
+          duration: 12,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
         });
       });
 
@@ -79,6 +119,28 @@ export const RedesignHero: React.FC = () => {
           mixBlendMode="multiply"
         />
 
+        {/* Subtle ambient peach radial light shift (Desktop motion-allowed) */}
+        <div
+          data-hero-ambient
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-8 z-0 will-change-transform"
+          style={{
+            background:
+              "radial-gradient(ellipse 52% 46% at 50% 44%, rgba(255, 193, 157, 0.28) 0%, rgba(255, 65, 77, 0.06) 48%, transparent 76%)",
+          }}
+        />
+
+        {/* Imperceptible fine print dot texture variation */}
+        <div
+          data-hero-texture
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 opacity-[0.03]"
+          style={{
+            backgroundImage: "radial-gradient(#480B20 0.75px, transparent 0.75px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+
         <InteractiveXRay
           containerRef={cardRef}
           activeWord={activeWord}
@@ -90,15 +152,39 @@ export const RedesignHero: React.FC = () => {
           <h1 className="font-display uppercase tracking-[-0.02em] leading-[0.92] text-[#480B20] select-none">
             <span className="flex flex-col md:flex-row md:items-center md:justify-center gap-2 md:gap-5 text-[clamp(2.85rem,11vw,5.25rem)] md:text-7xl lg:text-[6.25rem] xl:text-[7.25rem]">
               <SplitText text="WE MAKE" immediate stagger={0.05} />
-              <span className="inline-flex items-center justify-center self-start md:self-auto px-5 py-1 md:px-8 md:py-2 rounded-full bg-[#D90832] text-[#FFF3DF] shadow-[0_12px_32px_rgba(72, 11, 32,0.22)] font-serif italic font-semibold tracking-[-0.02em] lowercase tracking-[-0.02em] text-[clamp(2.1rem,8vw,4rem)] md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] min-w-[165px] md:min-w-[270px] overflow-hidden">
+              <span
+                data-hero-capsule
+                className="relative inline-flex items-center justify-center self-start md:self-auto px-5 pt-1.5 pb-2.5 md:px-8 md:pt-2 md:pb-3.5 rounded-full bg-[#D90832] text-[#FFF3DF] shadow-[0_12px_32px_rgba(72, 11, 32,0.22)] font-serif italic font-semibold tracking-[-0.02em] lowercase leading-[1.15] text-[clamp(2.1rem,8vw,4rem)] md:text-6xl lg:text-[4.5rem] xl:text-[5.25rem] min-w-[165px] md:min-w-[270px] overflow-hidden"
+              >
+                <span
+                  data-hero-capsule-sheen
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 skew-x-[-20deg] will-change-transform"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, transparent 0%, rgba(255, 243, 223, 0.16) 50%, transparent 100%)",
+                  }}
+                />
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={activeWord}
-                    initial={prefersReduced ? { opacity: 1 } : { y: 14, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={prefersReduced ? { opacity: 0 } : { y: -14, opacity: 0 }}
-                    transition={{ duration: 0.2, ease: MOTION_EASINGS.editorial }}
-                    className="inline-block"
+                    initial={
+                      prefersReduced
+                        ? { opacity: 1 }
+                        : { y: 10, opacity: 0, clipPath: "inset(0 0 100% 0)" }
+                    }
+                    animate={{
+                      y: 0,
+                      opacity: 1,
+                      clipPath: "inset(0 0 -14% 0)",
+                    }}
+                    exit={
+                      prefersReduced
+                        ? { opacity: 0 }
+                        : { y: -10, opacity: 0, clipPath: "inset(100% 0 0 0)" }
+                    }
+                    transition={{ duration: 0.32, ease: MOTION_EASINGS.editorial }}
+                    className="inline-block pb-[0.06em]"
                   >
                     {activeWord}
                   </motion.span>
