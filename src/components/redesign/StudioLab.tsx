@@ -48,7 +48,7 @@ export function StudioLab() {
     return [
       {
         id: "challenge",
-        num: "01",
+        num: "1",
         label: "THE CHALLENGE",
         title: "Complexity Behind Luxury",
         description: project.challenge,
@@ -58,7 +58,7 @@ export function StudioLab() {
       },
       {
         id: "thinking",
-        num: "02",
+        num: "2",
         label: "THE THINKING",
         title: "Effortless Charter Flow",
         description: project.approach,
@@ -68,7 +68,7 @@ export function StudioLab() {
       },
       {
         id: "build",
-        num: "03",
+        num: "3",
         label: "THE BUILD",
         title: "Full-Stack Reservation Engine",
         description: project.solution ?? project.overview,
@@ -78,7 +78,7 @@ export function StudioLab() {
       },
       {
         id: "outcome",
-        num: "04",
+        num: "4",
         label: "THE OUTCOME",
         title: "Direct-Fleet Operating System",
         description: project.outcome ?? project.summary,
@@ -103,7 +103,7 @@ export function StudioLab() {
           <div className="flex h-full flex-col justify-between lg:col-span-5">
             <div>
               <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#D90832]">
-                THE ODDLYYY APPROACH / 01–04
+                THE ODDLYYY APPROACH / 1–4
               </p>
 
               <h2

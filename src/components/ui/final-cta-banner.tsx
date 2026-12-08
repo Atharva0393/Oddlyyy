@@ -132,34 +132,34 @@ export default function FinalCtaBanner({
   // Variant A: Primary Closing CTA
   return (
     <section
-      className={`mx-auto max-w-3xl ${className}`}
+      className={`mx-auto max-w-[960px] ${className}`}
       aria-labelledby={headingId}
     >
       <div
-        className={`relative overflow-hidden rounded-[20px] md:rounded-[24px] border px-5 py-7 text-center sm:px-8 sm:py-9 lg:px-10 lg:py-10 shadow-[0_14px_40px_rgba(72,11,32,0.08)] ${surfaceBg} text-[#480B20]`}
+        className={`relative overflow-hidden rounded-[24px] md:rounded-[28px] border px-6 py-9 text-center sm:px-10 sm:py-11 lg:px-12 lg:py-12 shadow-[0_16px_48px_rgba(72,11,32,0.08)] ${surfaceBg} text-[#480B20]`}
       >
         <HalftoneFlowHero backgroundOnly palette={halftonePalette} dotSize={6} />
-        <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center">
+        <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center">
           <h2
             id={headingId}
-            className="font-display text-[clamp(1.65rem,3vw,2.5rem)] uppercase tracking-[-0.02em] leading-[0.96] text-[#480B20]"
+            className="font-display text-[clamp(2rem,3.6vw,3.1rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#480B20]"
           >
             {heading}
           </h2>
 
           {body && (
-            <p className="mt-3 max-w-md font-primary text-[14px] leading-[1.55] text-[#480B20]/80 sm:text-[15px]">
+            <p className="mt-4 max-w-lg font-primary text-[15px] leading-[1.58] text-[#480B20]/80 sm:text-[17px]">
               {body}
             </p>
           )}
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-            <ShinyButton href={primaryHref} variant="blue" size="sm">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <ShinyButton href={primaryHref} variant="blue" size="md">
               <span>{primaryLabel}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#FFF3DF]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4 text-[#FFF3DF]" aria-hidden="true" />
             </ShinyButton>
             {secondaryLabel && secondaryHref && (
-              <ShinyButton href={secondaryHref} variant="cream" size="sm">
+              <ShinyButton href={secondaryHref} variant="cream" size="md">
                 <span>{secondaryLabel}</span>
               </ShinyButton>
             )}

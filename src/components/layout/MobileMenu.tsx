@@ -130,7 +130,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                             : "bg-[#FFC19D] text-[#480B20]"
                         )}
                       >
-                        {String(index + 1).padStart(2, "0")}
+                        {String(index + 1)}
                       </span>
                       <span className="font-display text-2xl sm:text-3xl tracking-wide uppercase">
                         {item.label}

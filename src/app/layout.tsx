@@ -3,6 +3,7 @@ import { Anton, DM_Sans, Bodoni_Moda, Caveat, Yellowtail } from "next/font/googl
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/ui";
+import { CustomCursor } from "@/components/ui/custom-cursor";
 import { SmoothScroll } from "@/components/motion";
 import { SilkMeshSiteBackground } from "@/components/redesign/SilkMeshSiteBackground";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -139,13 +140,18 @@ export default function RootLayout({
       <body className="bg-[#FFF3DF] text-[#480B20] font-primary antialiased selection:bg-[#D90832] selection:text-[#FFF3DF] min-h-screen flex flex-col justify-between overflow-x-clip">
         <SilkMeshSiteBackground />
         <SmoothScroll />
-        <Header />
-        <main className="relative z-10 flex-1 overflow-x-clip">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <div className="relative z-10">
-          <Footer />
-        </div>
+        <CustomCursor
+          color="#D90832"
+          className="flex min-h-screen flex-1 flex-col justify-between"
+        >
+          <Header />
+          <main className="relative z-10 flex-1 overflow-x-clip">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <div className="relative z-10">
+            <Footer />
+          </div>
+        </CustomCursor>
       </body>
     </html>
   );

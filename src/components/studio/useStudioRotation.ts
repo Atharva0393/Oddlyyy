@@ -52,7 +52,10 @@ function findNearestDepartment(angle: number): number {
   return bestIdx;
 }
 
-export function useStudioRotation(prefersReduced: boolean): StudioRotationState {
+export function useStudioRotation(
+  prefersReduced: boolean,
+  isPaused = false
+): StudioRotationState {
   // Default viewing angle faces Department 01 (Web Development)
   const initialAngle = DEPARTMENTS[0].angle;
   const currentRotationRef = useRef<number>(initialAngle);
@@ -176,17 +179,17 @@ export function useStudioRotation(prefersReduced: boolean): StudioRotationState 
     [markInteracted, syncDepartment]
   );
 
-  // Automatic quadrant rotation every 2 seconds (pauses while dragging)
+  // Automatic quadrant rotation every ~3.4 seconds (pauses while dragging, hidden, or off-screen)
   useEffect(() => {
-    if (prefersReduced) return;
+    if (prefersReduced || isPaused) return;
     const interval = setInterval(() => {
-      if (isDraggingRef.current) return;
+      if (isDraggingRef.current || (typeof document !== "undefined" && document.hidden)) return;
       if (Date.now() - lastInteractionTimeRef.current >= studioConfig.idleDelay) {
         rotateNext();
       }
     }, 250);
     return () => clearInterval(interval);
-  }, [prefersReduced, rotateNext]);
+  }, [prefersReduced, isPaused, rotateNext]);
 
   // Delta-time-normalized interpolation called inside useFrame
   const stepFrame = useCallback(

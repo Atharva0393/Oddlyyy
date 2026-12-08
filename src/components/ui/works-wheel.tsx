@@ -209,7 +209,9 @@ export function WorksWheel({
             bow,
             m,
           );
-          card.style.opacity = m > 0.5 && Math.abs(d) > CULL ? "0" : "1";
+          const isCulled = m > 0.5 && Math.abs(d) > CULL;
+          card.style.opacity = isCulled ? "0" : "1";
+          card.style.pointerEvents = isCulled ? "none" : "auto";
           card.style.zIndex = String(Math.round(100 - Math.abs(d) * 2));
         }
         const face = card?.firstElementChild as HTMLElement | null;
@@ -254,20 +256,31 @@ export function WorksWheel({
   }, [to, last, disableWheel]);
 
   const drag = React.useRef<number | null>(null);
+  const dragStart = React.useRef<number | null>(null);
+  const didDrag = React.useRef(false);
   const settling = React.useRef(0);
   const activeItem = items[active];
 
   const renderServiceCard = (item: WorksWheelItem) => (
-    <span className="relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#D90832]/40 bg-[#D90832] p-6 sm:p-8 text-[#FFF3DF] shadow-[0_18px_48px_-12px_rgba(72, 11, 32,0.26)] transition-all duration-300 group-hover:border-[#FFF3DF]/35 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+    <span
+      style={{
+        background: [
+          "radial-gradient(ellipse 75% 65% at 22% 16%, rgba(240, 20, 61, 0.42) 0%, rgba(240, 20, 61, 0.14) 40%, transparent 72%)",
+          "radial-gradient(ellipse 70% 70% at 88% 92%, rgba(128, 4, 30, 0.34) 0%, transparent 65%)",
+          "linear-gradient(142deg, #DF0B37 0%, #D90832 38%, #BE072F 76%, #A7072B 100%)",
+        ].join(", "),
+      }}
+      className="relative flex size-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#D90832]/40 p-6 sm:p-8 text-[#FFF3DF] shadow-[0_18px_48px_-12px_rgba(72,11,32,0.26)] transition-all duration-300 group-hover:border-[#FFF3DF]/45 group-hover:-translate-y-0.5 group-hover:brightness-[1.03] group-hover:shadow-[0_24px_56px_-12px_rgba(72,11,32,0.34)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+    >
       {/* TOP: Prominent Service Card Title + Subtle Explore Link */}
       <span className="flex items-start justify-between gap-4">
         <h3 className="font-display text-[26px] sm:text-[30px] lg:text-[32px] uppercase tracking-[-0.02em] leading-[0.98] text-[#FFF3DF]">
           {item.title}
         </h3>
         {action && item.href ? (
-          <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#FFF3DF]/25 bg-[#FFF3DF] px-3 py-1 font-sans text-[13px] font-medium text-[#542B21] transition-colors group-hover:bg-[#FFF3DF] group-hover:text-[#FF414D]">
+          <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#FFF3DF]/25 bg-[#FFF3DF] px-3 py-1 font-sans text-[13px] font-medium text-[#542B21] transition-all duration-300 group-hover:bg-[#FFF3DF] group-hover:text-[#D90832] group-hover:scale-[1.03]">
             <span>{action}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </span>
         ) : null}
       </span>
@@ -323,7 +336,11 @@ export function WorksWheel({
               ) : null}
             </div>
             {item.href ? (
-              <Link href={item.href} className="group block w-full max-w-[500px]">
+              <Link
+                href={item.href}
+                aria-label={`Explore ${item.title}`}
+                className="group block w-full max-w-[500px] cursor-pointer rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#480B20] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FFF3DF]"
+              >
                 {renderServiceCard(item)}
               </Link>
             ) : (
@@ -346,16 +363,33 @@ export function WorksWheel({
         style={{ perspective: `${metrics.depth}px` }}
         onPointerDown={(event) => {
           drag.current = event.clientY;
-          event.currentTarget.setPointerCapture(event.pointerId);
+          dragStart.current = event.clientY;
+          didDrag.current = false;
         }}
         onPointerMove={(event) => {
-          if (drag.current === null) return;
+          if (drag.current === null || dragStart.current === null) return;
+          if (!didDrag.current && Math.abs(event.clientY - dragStart.current) > 6) {
+            didDrag.current = true;
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }
+          if (!didDrag.current) return;
           to(target.current + (drag.current - event.clientY) / DRAG_UNITS);
           drag.current = event.clientY;
         }}
-        onPointerUp={() => {
+        onPointerUp={(event) => {
+          if (didDrag.current && event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          }
           drag.current = null;
-          if (target.current > 1) to(Math.round(target.current));
+          dragStart.current = null;
+          if (didDrag.current && target.current > 1) {
+            to(Math.round(target.current));
+          }
+        }}
+        onPointerCancel={() => {
+          drag.current = null;
+          dragStart.current = null;
+          didDrag.current = false;
         }}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") to(Math.round(target.current) + 1);
@@ -375,10 +409,21 @@ export function WorksWheel({
               id: `works-wheel-${i}`,
               role: "option" as const,
               "aria-selected": i === active,
+              "aria-label": item.href ? `Explore ${item.title}` : undefined,
               ref: (node: HTMLElement | null) => {
                 cardRefs.current[i] = node;
               },
-              className: "group absolute [backface-visibility:hidden]",
+              className: cn(
+                "group absolute [backface-visibility:hidden]",
+                item.href &&
+                  "cursor-pointer rounded-[24px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#480B20] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FFF3DF]"
+              ),
+              onClick: (event: React.MouseEvent<HTMLElement>) => {
+                if (didDrag.current) {
+                  event.preventDefault();
+                  didDrag.current = false;
+                }
+              },
               style: {
                 width: metrics.cardW,
                 height: metrics.cardH,

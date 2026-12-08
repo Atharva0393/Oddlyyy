@@ -17,21 +17,21 @@ interface PersonalityItem {
 
 const PERSONALITY_ITEMS: PersonalityItem[] = [
   {
-    number: "01",
+    number: "1",
     statement: "CURIOUS BY DEFAULT.",
     description:
       "We ask questions, challenge assumptions and look beyond the obvious. The first idea isn't always the interesting one.",
     annotation: "ask three questions deeper",
   },
   {
-    number: "02",
+    number: "2",
     statement: "A LITTLE UNEXPECTED.",
     description:
       "We enjoy connecting things that don't usually belong together. That's often where the good stuff begins.",
     sparkle: true,
   },
   {
-    number: "03",
+    number: "3",
     statement: "OBSESSED WITH THE DETAILS.",
     description:
       "We care about how things look, feel and work. Because a great idea deserves an equally great execution.",

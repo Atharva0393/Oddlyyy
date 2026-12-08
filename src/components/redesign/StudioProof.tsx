@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ShinyButton from "@/components/ui/shiny-button";
@@ -18,8 +18,20 @@ import { DEPARTMENTS } from "@/components/studio/studioConfig";
 export function StudioProof() {
   const prefersReduced = !!useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const rotation = useStudioRotation(prefersReduced);
+  const [isInView, setIsInView] = useState(true);
+  const rotation = useStudioRotation(prefersReduced, !isInView);
   const [hotspotLabel, setHotspotLabel] = useState<string | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useGSAP(
     () => {
@@ -73,38 +85,42 @@ export function StudioProof() {
         </div>
 
         <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:gap-12">
-          {/* LEFT COLUMN (~53%): Highlighted 3 Discipline Titles, Synced Copy & CTAs */}
+          {/* LEFT COLUMN (~53%): Single Synchronised Dynamic Service Headline, Copy & CTAs */}
           <div className="w-full lg:w-[53%]">
             <div
               data-studio-reveal
-              className="flex flex-col items-start gap-2 sm:gap-2.5"
-              role="tablist"
-              aria-label="Studio disciplines"
+              className="relative min-h-[2.85rem] overflow-hidden sm:min-h-[3.25rem]"
+              aria-live="polite"
             >
-              {DEPARTMENTS.map((dept) => {
-                const isActive = dept.index === activeDept.index;
-                return (
-                  <button
-                    key={dept.code}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => rotation.goToDepartment(dept.index)}
-                    className={`text-left font-display text-[clamp(1.65rem,2.6vw,2.4rem)] uppercase tracking-[-0.02em] leading-[0.98] transition-colors duration-300 focus:outline-none ${
-                      isActive
-                        ? "text-[#D90832]"
-                        : "text-[#480B20]/28 hover:text-[#D90832]/75"
-                    }`}
-                  >
-                    {dept.label}
-                  </button>
-                );
-              })}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.h3
+                  key={activeDept.index}
+                  initial={
+                    prefersReduced
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 28, clipPath: "inset(0 0 100% 0)" }
+                  }
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    clipPath: "inset(0 0 0% 0)",
+                  }}
+                  exit={
+                    prefersReduced
+                      ? { opacity: 0, y: 0 }
+                      : { opacity: 0, y: -26, clipPath: "inset(100% 0 0 0)" }
+                  }
+                  transition={{ duration: 0.36, ease: MOTION_EASINGS.editorial }}
+                  className="font-display text-[clamp(1.85rem,3.1vw,2.75rem)] uppercase tracking-[-0.02em] leading-[1.02] text-[#D90832]"
+                >
+                  {activeDept.label}
+                </motion.h3>
+              </AnimatePresence>
             </div>
 
             <div
               data-studio-reveal
-              className="mt-6 min-h-[124px] max-w-lg"
+              className="mt-4 min-h-[124px] max-w-lg"
               aria-live="polite"
             >
               <AnimatePresence mode="wait" initial={false}>
@@ -113,12 +129,9 @@ export function StudioProof() {
                   initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}
-                  transition={{ duration: 0.22, ease: MOTION_EASINGS.editorial }}
+                  transition={{ duration: 0.28, ease: MOTION_EASINGS.editorial }}
                 >
-                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D90832]">
-                    {activeDept.code}
-                  </p>
-                  <p className="mt-3 font-primary text-base leading-relaxed text-[#480B20]/80 sm:text-lg">
+                  <p className="font-primary text-base leading-relaxed text-[#480B20]/80 sm:text-lg">
                     {activeDept.description}
                   </p>
                 </motion.div>

@@ -310,7 +310,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                       {getDeliverableIcon(item.iconName)}
                     </div>
                     <span className="font-mono text-xs sm:text-[13px] font-bold text-ink/40 group-hover:text-ink transition-colors tracking-widest px-2.5 py-1 rounded-md bg-ink/[0.04] border border-ink/10">
-                      {String(idx + 1).padStart(2, "0")} /
+                      {String(idx + 1)} /
                     </span>
                   </div>
 
@@ -327,7 +327,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 <div className="pt-5 mt-6 border-t border-ink/10 flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-terracotta bg-terracotta/10 px-2.5 py-1 rounded-md border border-terracotta/20">
                     <span className="w-1.5 h-1.5 rounded-full bg-terracotta" />
-                    <span>DELIVERABLE [{String(idx + 1).padStart(2, "0")}]</span>
+                    <span>DELIVERABLE [{String(idx + 1)}]</span>
                   </span>
                   <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-ink/50 group-hover:text-ink transition-colors">
                     <span className="uppercase tracking-wider text-[11px]">SPECS</span>
@@ -495,7 +495,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
                 >
                   <div className="space-y-3">
                     <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-terracotta">
-                      <span>0{idx + 1}</span>
+                      <span>{idx + 1}</span>
                       <span>/</span>
                       <span>FAQ</span>
                     </div>

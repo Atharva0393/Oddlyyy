@@ -60,8 +60,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 01 : Web Development & Digital Products
   "digital-platforms": {
     slug: "digital-platforms",
-    index: "01",
-    numberOnly: "01",
+    index: "1",
+    numberOnly: "1",
     name: "Web Development & Digital Products",
     shortName: "Web & Digital",
     categoryLabel: "Digital & Development",
@@ -119,7 +119,7 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
       "You're never left wondering what's happening behind the screen. ✦",
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Discovery & Strategy",
         description:
           "We analyze your business objectives, target audience, functional requirements, and technical scope to establish a clear project roadmap and development milestones.",
@@ -128,7 +128,7 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
         badgeColor: "terracotta",
       },
       {
-        step: "02",
+        step: "2",
         title: "UI/UX Design & Prototyping",
         description:
           "We translate requirements into intuitive user journeys, responsive interfaces, and interactive prototypes, refining usability and visual consistency before development.",
@@ -137,7 +137,7 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
         badgeColor: "yellow",
       },
       {
-        step: "03",
+        step: "3",
         title: "Development & Integration",
         description:
           "We build secure, scalable applications using modern frameworks, clean architecture, optimized code, and seamless API and third-party integrations.",
@@ -146,7 +146,7 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
         badgeColor: "blue",
       },
       {
-        step: "04",
+        step: "4",
         title: "Quality Assurance & Launch",
         description:
           "We conduct functional, responsive, compatibility, and performance testing before deployment, ensuring a stable release with proper documentation and handover.",
@@ -184,8 +184,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 02 : AI & Business Automation
   "ai-automation": {
     slug: "ai-automation",
-    index: "02",
-    numberOnly: "02",
+    index: "2",
+    numberOnly: "2",
     name: "AI & Business Automation",
     shortName: "AI & Automation",
     categoryLabel: "AI & Automation",
@@ -239,22 +239,22 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     processSectionSubtitle: "A structured process focused on security, accuracy, and measurable time savings.",
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Operations Audit",
         description: "Mapping your repetitive daily tasks to pinpoint bottlenecks and quantify hours that can be reclaimed.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Architecture & Logic",
         description: "Designing trigger rules, data mappings, fallback alerts, and privacy guardrails for your systems.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Build & Verification",
         description: "Configuring the pipelines, testing edge cases, and verifying strict data privacy and accuracy safeguards.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Deployment & Training",
         description: "Deploying live automations, onboarding your team with simple playbooks, and tracking hours saved.",
       },
@@ -288,8 +288,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 03 : Branding & Creative Studio
   "brand-identity": {
     slug: "brand-identity",
-    index: "03",
-    numberOnly: "03",
+    index: "3",
+    numberOnly: "3",
     name: "Branding & Creative Studio",
     shortName: "Branding & Creative",
     categoryLabel: "Branding & Creative",
@@ -343,22 +343,22 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     processSectionSubtitle: "A collaborative journey exploring visual personality, positioning, and craft.",
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Positioning & Discovery",
         description: "Auditing industry landscape, audience expectations, and uncovering your unique commercial edge.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Creative Exploration",
         description: "Presenting contrasting visual directions spanning moodboards, typography, and preliminary brand marks.",
       },
       {
-        step: "03",
+        step: "3",
         title: "System Expansion",
         description: "Developing the chosen concept across real-world digital screens, print collateral, and presentation decks.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Master Asset Delivery",
         description: "Delivering complete vector asset libraries, font specifications, and a living digital style manual.",
       },
@@ -392,8 +392,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 04 : Marketing & Content
   "content-campaigns": {
     slug: "content-campaigns",
-    index: "04",
-    numberOnly: "04",
+    index: "4",
+    numberOnly: "4",
     name: "Marketing & Content",
     shortName: "Marketing & Content",
     categoryLabel: "Marketing & Content",
@@ -447,22 +447,22 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     processSectionSubtitle: "A creative sequence turning product news into an unforgettable digital moment.",
     process: [
       {
-        step: "01",
+        step: "1",
         title: "The Creative Hook",
         description: "Uncovering the provocative angle that makes your announcement genuinely interesting to real people.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Asset & Story Production",
         description: "Writing sharp copy, designing interactive teaser elements, and producing high-energy motion loops.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Launch Orchestration",
         description: "Connecting waitlist mechanics, setting up conversion tracking, and coordinating rollout schedules.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Rollout & Review",
         description: "Going live, engaging incoming traffic, and analyzing conversion metrics to inform future growth.",
       },
@@ -495,8 +495,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 05 : Business Systems & Integrations
   "business-systems": {
     slug: "business-systems",
-    index: "06",
-    numberOnly: "06",
+    index: "6",
+    numberOnly: "6",
     name: "Business Systems & Integrations",
     shortName: "Systems & APIs",
     categoryLabel: "Business Systems & Integrations",
@@ -550,22 +550,22 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     processSectionSubtitle: "A disciplined engineering process ensuring data integrity and zero downtime.",
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Systems Mapping",
         description: "Auditing all software, databases, and APIs currently powering your operational workflows.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Schema & Flow Design",
         description: "Establishing unified data models, field validation rules, and automated fail-safe architectures.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Connector Build & Stress Test",
         description: "Developing robust API middleware with automated retry logic, idempotency, and error reporting.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Deployment & Monitoring",
         description: "Deploying live sync pipelines with real-time alerting and onboarding your operations team.",
       },
@@ -599,8 +599,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 06 : Mobile App Development
   "mobile-app-development": {
     slug: "mobile-app-development",
-    index: "07",
-    numberOnly: "07",
+    index: "7",
+    numberOnly: "7",
     name: "Mobile App Development",
     shortName: "Mobile Apps",
     categoryLabel: "Mobile App Development",
@@ -654,22 +654,22 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     processSectionSubtitle: "A sensory development process balancing fluid motion with rock-solid engineering.",
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Flow & Ergonomics",
         description: "Mapping primary user journeys, screen hierarchies, and thumb-friendly interactive zones.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Sensory UI & Motion",
         description: "Designing tactile layouts, fluid physics-based transitions, and subtle haptic feedback triggers.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Native Engineering",
         description: "Building fast, battery-efficient code backed by offline storage and real-time cloud synchronization.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Beta Testing & Release",
         description: "Coordinating TestFlight beta testing, App Store review compliance, and the public release rollout.",
       },
@@ -702,8 +702,8 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
   // 07 / Fallback : The Odd Jobs
   "the-odd-jobs": {
     slug: "the-odd-jobs",
-    index: "05",
-    numberOnly: "05",
+    index: "5",
+    numberOnly: "5",
     name: "The Odd Jobs",
     shortName: "The Odd Jobs",
     categoryLabel: "The Odd Jobs",
@@ -745,22 +745,22 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     processSectionSubtitle: "Agile, high-velocity sprints with zero bureaucratic delay.",
     process: [
       {
-        step: "01",
+        step: "1",
         title: "The Odd Brief",
         description: "Defining the unusual objective, target boundaries, and key measure of success.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Rapid Concept Feasibility",
         description: "Creating a quick working proof-of-concept within 48 to 72 hours.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Iterative Construction",
         description: "Refining the solution through hands-on testing, real feedback, and sensory craft.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Demonstration & Handover",
         description: "Delivering the finished solution with clear instructions, source files, and support.",
       },

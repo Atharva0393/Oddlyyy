@@ -64,7 +64,8 @@ export function CoverflowCarousel({
   const count = slides.length;
 
   const frameRef = React.useRef<HTMLDivElement>(null);
-  const cardRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+  const cardRefs = React.useRef<(HTMLElement | null)[]>([]);
+  const didDragRef = React.useRef(false);
   /** Fractional card index at the centre. The single source of truth. */
   const posRef = React.useRef(0);
   /** Where the current settle is headed. Stepping off `pos` instead would
@@ -117,7 +118,9 @@ export function CoverflowCarousel({
         `translateZ(${-depth * width * ramp}px) rotateY(${-tilt}deg)`;
 
       const edge = loop ? Math.min(1, Math.max(0, count / 2 - distance)) : 1;
-      card.style.opacity = String(Math.max(0, 1 - fade * distance) * edge);
+      const computedOpacity = Math.max(0, 1 - fade * distance) * edge;
+      card.style.opacity = String(computedOpacity);
+      card.style.pointerEvents = computedOpacity === 0 ? "none" : "auto";
       card.style.zIndex = String(100 - Math.round(distance));
     });
   }, [count, depth, fade, falloff, gap, loop, rotate]);
@@ -170,7 +173,7 @@ export function CoverflowCarousel({
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
-    event.currentTarget.setPointerCapture(event.pointerId);
+    didDragRef.current = false;
     targetRef.current = posRef.current;
     dragRef.current = {
       id: event.pointerId,
@@ -189,9 +192,16 @@ export function CoverflowCarousel({
     const pitch = widthRef.current * (1 + gap);
     if (!pitch) return;
 
-    if (Math.abs(event.clientX - drag.x) > 5) {
+    if (!drag.moved && Math.abs(event.clientX - drag.x) > 5) {
       drag.moved = true;
+      didDragRef.current = true;
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Ignore if pointer capture is unsupported
+      }
     }
+    if (!drag.moved) return;
 
     const now = performance.now();
     const previous = posRef.current;
@@ -207,7 +217,15 @@ export function CoverflowCarousel({
   const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.id !== event.pointerId) return;
+    if (drag.moved && event.currentTarget.hasPointerCapture(event.pointerId)) {
+      try {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      } catch {
+        // Ignore if already released
+      }
+    }
     dragRef.current = null;
+    if (!drag.moved) return;
     const carried = Math.max(-2, Math.min(2, drag.v * 0.18));
     settle(clamp(Math.round(posRef.current + carried)));
   };
@@ -263,7 +281,7 @@ export function CoverflowCarousel({
               nudge(1);
             }
           }}
-          className="cursor-grab overflow-hidden py-3 lg:py-4 outline-none ring-[#D90832] focus-visible:ring-2 active:cursor-grabbing"
+          className="pointer-events-none cursor-grab overflow-hidden py-3 lg:py-4 outline-none ring-[#D90832] focus-visible:ring-2 active:cursor-grabbing"
           style={{
             perspective: `calc(var(--cf-card) * ${perspective})`,
             touchAction: "pan-y",
@@ -276,34 +294,63 @@ export function CoverflowCarousel({
               transformStyle: "preserve-3d",
             }}
           >
-            {slides.map((slide, index) => (
-              <div
-                key={index}
-                ref={(node) => {
-                  cardRefs.current[index] = node;
-                }}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${index + 1} of ${count}`}
-                onClick={() => {
-                  if (index !== selected) goTo(index);
-                }}
-                className={cn(
-                  "absolute left-1/2 top-0 aspect-[16/10] overflow-hidden rounded-2xl border border-[#480B20]/15 bg-[#FFF3DF] shadow-[0_24px_60px_-15px_rgba(72,11,32,0.22)] will-change-transform",
-                  index !== selected && "cursor-pointer",
-                  cardClassName,
-                )}
-                style={{ width: "var(--cf-card)" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+            {slides.map((slide, index) => {
+              const cardContent = (
+                /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={slide.src}
                   alt={slide.alt}
                   draggable={false}
-                  className="h-full w-full select-none object-cover"
+                  className="h-full w-full select-none object-cover transition-transform duration-300 group-hover:scale-[1.025]"
                 />
-              </div>
-            ))}
+              );
+
+              const sharedCardClass = cn(
+                "group absolute left-1/2 top-0 aspect-[16/10] overflow-hidden rounded-2xl border border-[#480B20]/15 bg-[#FFF3DF] shadow-[0_24px_60px_-15px_rgba(72,11,32,0.22)] will-change-transform",
+                slide.href &&
+                  "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D90832] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FFF3DF]",
+                cardClassName,
+              );
+
+              if (slide.href) {
+                return (
+                  <Link
+                    key={index}
+                    href={slide.href}
+                    ref={(node) => {
+                      cardRefs.current[index] = node;
+                    }}
+                    aria-label={`Open ${slide.title ?? slide.alt} case study`}
+                    onClick={(event) => {
+                      if (didDragRef.current) {
+                        event.preventDefault();
+                        didDragRef.current = false;
+                      }
+                    }}
+                    className={sharedCardClass}
+                    style={{ width: "var(--cf-card)" }}
+                  >
+                    {cardContent}
+                  </Link>
+                );
+              }
+
+              return (
+                <div
+                  key={index}
+                  ref={(node) => {
+                    cardRefs.current[index] = node;
+                  }}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${index + 1} of ${count}`}
+                  className={sharedCardClass}
+                  style={{ width: "var(--cf-card)" }}
+                >
+                  {cardContent}
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -330,38 +377,61 @@ export function CoverflowCarousel({
       </div>
 
       {showCaption && active?.title && (
-        <div
-          key={selected}
-          className="mt-0.5 flex flex-col items-center px-6 text-center duration-300 animate-in fade-in"
-        >
-          <p className="font-display text-xl uppercase leading-tight tracking-tight text-[#480B20] sm:text-[1.65rem]">
-            {active.title}
-          </p>
-          {active.subtitle && (
-            <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D90832]">
-              {active.subtitle}
+        active.href ? (
+          <Link
+            key={selected}
+            href={active.href}
+            aria-label={`Open ${active.title} case study`}
+            className="group mx-auto mt-0.5 flex w-fit cursor-pointer flex-col items-center rounded-2xl px-6 py-1.5 text-center duration-300 animate-in fade-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D90832] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FFF3DF]"
+          >
+            <p className="font-display text-xl uppercase leading-tight tracking-tight text-[#480B20] transition-colors duration-300 group-hover:text-[#D90832] sm:text-[1.65rem]">
+              {active.title}
             </p>
-          )}
-          {active.meta && active.meta.length > 0 && (
-            <dl className="mt-2 w-full max-w-[260px] divide-y divide-[#480B20]/12 border-y border-[#480B20]/12 text-[12px]">
-              {active.meta.map((row) => (
-                <div key={row.label} className="flex justify-between py-1">
-                  <dt className="text-[#480B20]/80">{row.label}</dt>
-                  <dd className="font-medium text-[#480B20]">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          {active.href && (
-            <Link
-              href={active.href}
-              className="relative mt-2.5 inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-[#480B20]/20 bg-[#FFF3DF]/75 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#480B20] shadow-[0_0_6px_rgba(72,11,32,0.04),0_4px_12px_rgba(72,11,32,0.10),inset_3px_3px_0.5px_-3px_rgba(255,243,223,0.9),inset_-3px_-3px_0.5px_-3px_rgba(255,243,223,0.85),inset_0_0_6px_4px_rgba(255,243,223,0.14)] backdrop-blur-md transition-[transform,background-color,border-color] duration-300 hover:scale-[1.04] hover:border-[#D90832] hover:bg-[#D90832]/90 hover:text-[#FFF3DF]"
-            >
+            {active.subtitle && (
+              <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D90832]">
+                {active.subtitle}
+              </p>
+            )}
+            {active.meta && active.meta.length > 0 && (
+              <dl className="mt-2 w-full max-w-[260px] divide-y divide-[#480B20]/12 border-y border-[#480B20]/12 text-[12px]">
+                {active.meta.map((row) => (
+                  <div key={row.label} className="flex justify-between py-1">
+                    <dt className="text-[#480B20]/80">{row.label}</dt>
+                    <dd className="font-medium text-[#480B20]">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <span className="relative mt-2.5 inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-[#480B20]/20 bg-[#FFF3DF]/75 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#480B20] shadow-[0_0_6px_rgba(72,11,32,0.04),0_4px_12px_rgba(72,11,32,0.10),inset_3px_3px_0.5px_-3px_rgba(255,243,223,0.9),inset_-3px_-3px_0.5px_-3px_rgba(255,243,223,0.85),inset_0_0_6px_4px_rgba(255,243,223,0.14)] backdrop-blur-md transition-[transform,background-color,border-color,color] duration-300 group-hover:scale-[1.04] group-hover:border-[#D90832] group-hover:bg-[#D90832]/90 group-hover:text-[#FFF3DF]">
               <span>Open Case Study</span>
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </Link>
-          )}
-        </div>
+            </span>
+          </Link>
+        ) : (
+          <div
+            key={selected}
+            className="mt-0.5 flex flex-col items-center px-6 text-center duration-300 animate-in fade-in"
+          >
+            <p className="font-display text-xl uppercase leading-tight tracking-tight text-[#480B20] sm:text-[1.65rem]">
+              {active.title}
+            </p>
+            {active.subtitle && (
+              <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D90832]">
+                {active.subtitle}
+              </p>
+            )}
+            {active.meta && active.meta.length > 0 && (
+              <dl className="mt-2 w-full max-w-[260px] divide-y divide-[#480B20]/12 border-y border-[#480B20]/12 text-[12px]">
+                {active.meta.map((row) => (
+                  <div key={row.label} className="flex justify-between py-1">
+                    <dt className="text-[#480B20]/80">{row.label}</dt>
+                    <dd className="font-medium text-[#480B20]">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        )
       )}
 
       {showPagination && (

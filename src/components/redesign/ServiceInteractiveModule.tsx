@@ -115,22 +115,22 @@ export const ServiceInteractiveModule: React.FC<
   if (slug === "ai-automation") {
     const nodes = [
       {
-        title: "01. Inbound Trigger",
+        title: "1. Inbound Trigger",
         detail:
           "Webhooks, CRM events, or support messages ingested with strict schema validation.",
       },
       {
-        title: "02. Intelligent Agent",
+        title: "2. Intelligent Agent",
         detail:
           "Context-aware LLM routing with company knowledge retrieval and deterministic guardrails.",
       },
       {
-        title: "03. System Enrichment",
+        title: "3. System Enrichment",
         detail:
           "Automatic lookup and enrichment across Notion, Slack, HubSpot, or internal Postgres.",
       },
       {
-        title: "04. Verified Action",
+        title: "4. Verified Action",
         detail:
           "Structured replies, ticket routing, and audit-logged updates with dead-letter retry.",
       },
@@ -225,7 +225,7 @@ export const ServiceInteractiveModule: React.FC<
                 Expressive Italic Accent
               </p>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#FFC19D]">
-                MONOSPACE TECHNICAL METADATA / 01
+                MONOSPACE TECHNICAL METADATA / 1
               </p>
             </div>
           )}

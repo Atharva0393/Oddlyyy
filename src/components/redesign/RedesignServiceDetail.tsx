@@ -253,7 +253,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
                   className="flex items-start gap-4 rounded-2xl border border-[#480B20]/12 bg-white/85 p-5 shadow-[3px_3px_0px_#480B20]"
                 >
                   <span className="font-mono text-xs font-black text-[#480B20]">
-                    0{idx + 1}
+                    {idx + 1}
                   </span>
                   <p className="text-sm leading-relaxed text-[#480B20]/85 sm:text-base">
                     {problem}
@@ -296,7 +296,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-bold text-[#480B20]">
-                  0{idx + 1}
+                  {idx + 1}
                 </span>
                 <Check className="h-4 w-4 text-[#480B20]" />
               </div>

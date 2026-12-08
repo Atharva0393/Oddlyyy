@@ -4,8 +4,8 @@ import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ShinyButton from "@/components/ui/shiny-button";
-import { ArrowLeft, ArrowUpRight, Check, ExternalLink } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ProjectItem } from "@/types";
 import {
   gsap,
@@ -30,48 +30,54 @@ interface CaseStudyArtDirection {
   pillBg: string;
   surfaceCard: string;
   editorialTag: string;
+  statement: string;
 }
 
 const CASE_ART_DIRECTION: Record<string, CaseStudyArtDirection> = {
   "the-chess-project": {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(255, 193, 157,0.45)_0%,#FFFFFF_58%,#F4B99D_100%)]",
+      "bg-[radial-gradient(circle_at_72%_18%,rgba(255,193,157,0.34)_0%,rgba(255,243,223,0.92)_48%,#FFF4E8_100%)]",
     accentText: "text-[#D90832]",
-    pillBg: "bg-[#D90832] text-[#FFF3DF]",
+    pillBg: "border-[#480B20]/15 bg-[#FFFDF9]/90 text-[#480B20]",
     surfaceCard: "border-[#480B20]/12 bg-[#FFF3DF] text-[#480B20]",
-    editorialTag: "EDTECH ECOSYSTEM / LIVEKIT + VIDEO LEARNING",
+    editorialTag: "EdTech Ecosystem · Digital Platforms",
+    statement: "Unifying masterclass courses & live coaching.",
   },
   "meraki-designs": {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(255, 243, 223,0.65)_0%,#FFFFFF_62%,#F4B99D_100%)]",
+      "bg-[radial-gradient(circle_at_72%_18%,rgba(255,193,157,0.34)_0%,rgba(255,243,223,0.92)_48%,#FFF4E8_100%)]",
     accentText: "text-[#D90832]",
-    pillBg: "bg-[#480B20] text-[#FFF3DF]",
+    pillBg: "border-[#480B20]/15 bg-[#FFFDF9]/90 text-[#480B20]",
     surfaceCard: "border-[#480B20]/12 bg-[#FFF3DF] text-[#480B20]",
-    editorialTag: "SPATIAL ARCHITECTURE / EDITORIAL EXPERIENCE",
+    editorialTag: "Spatial Architecture · Corporate Websites",
+    statement: "Thoughtful spaces, framed in editorial clarity.",
   },
   "chicago-yachts": {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(255, 193, 157,0.4)_0%,#FFFFFF_60%,#FFF4E8_100%)]",
+      "bg-[radial-gradient(circle_at_72%_18%,rgba(255,193,157,0.34)_0%,rgba(255,243,223,0.92)_48%,#FFF4E8_100%)]",
     accentText: "text-[#D90832]",
-    pillBg: "bg-[#D90832] text-[#FFF3DF]",
+    pillBg: "border-[#480B20]/15 bg-[#FFFDF9]/90 text-[#480B20]",
     surfaceCard: "border-[#480B20]/12 bg-[#FFF3DF] text-[#480B20]",
-    editorialTag: "LUXURY MARITIME / CHARTER BOOKING ENGINE",
+    editorialTag: "Luxury Maritime · Booking & Commerce",
+    statement: "Direct-fleet luxury on Lake Michigan.",
   },
   payzero: {
     heroBg:
-      "bg-[radial-gradient(circle_at_50%_18%,rgba(255, 243, 223,0.6)_0%,#FFFFFF_62%,#F4B99D_100%)]",
+      "bg-[radial-gradient(circle_at_72%_18%,rgba(255,193,157,0.34)_0%,rgba(255,243,223,0.92)_48%,#FFF4E8_100%)]",
     accentText: "text-[#D90832]",
-    pillBg: "bg-[#480B20] text-[#FFF3DF]",
+    pillBg: "border-[#480B20]/15 bg-[#FFFDF9]/90 text-[#480B20]",
     surfaceCard: "border-[#480B20]/12 bg-[#FFF3DF] text-[#480B20]",
-    editorialTag: "RENEWABLE ENERGY / CORPORATE PLATFORM",
+    editorialTag: "Renewable Energy · Solar EPC",
+    statement: "Powering a brighter energy future.",
   },
 };
 
+const editorialEase = [0.22, 1, 0.36, 1] as const;
+
 /**
- * Stage E Case Study Layout (/work/[slug]).
- * Each flagship project receives tailored art direction, scroll-driven image
- * clipping reveals, structured challenge/approach/solution storytelling,
- * and verified deliverables/outcomes.
+ * Editorial Case Study Layout (/work/[slug]).
+ * Opens with a publication-grade hero: Top info bar, project identity + italic statement,
+ * framed flagship visual showcase, and 4-column metadata strip — with zero external live-site CTAs.
  */
 export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
   project,
@@ -102,131 +108,191 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
               start: "top 82%",
               once: true,
             },
-          }
+          },
         );
       });
 
       ScrollTrigger.refresh();
     },
-    { scope: pageRef, dependencies: [prefersReduced, project.slug] }
+    { scope: pageRef, dependencies: [prefersReduced, project.slug] },
   );
 
   const coverImage =
     project.images.cover || "/images/projects/the-chess-project-cover.png";
-  const galleryImages = (
-    project.images.gallery && project.images.gallery.length > 0
-      ? project.images.gallery
-      : [coverImage]
-  ).filter((src): src is string => Boolean(src));
+  const secondaryImages = (project.images.gallery || []).filter(
+    (src): src is string => Boolean(src) && src !== coverImage,
+  );
+
+  const metadataItems = [
+    { label: "CLIENT", value: project.client },
+    { label: "INDUSTRY", value: project.industry },
+    { label: "SCOPE", value: project.badge || project.projectCategory },
+    { label: "YEAR", value: project.year },
+  ];
 
   return (
     <div ref={pageRef} className="bg-transparent text-[#480B20]">
-      {/* 1. ART-DIRECTED CASE STUDY HERO */}
+      {/* 1. EDITORIAL PROJECT FEATURE HERO */}
       <section className="px-3 sm:px-5 pt-2 pb-10">
         <div
-          className={`relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] border border-[#480B20]/20 px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 shadow-[0_24px_70px_rgba(72, 11, 32,0.12)] ${art.heroBg}`}
+          className={`relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] border border-[#480B20]/15 px-5 py-7 sm:px-10 sm:py-10 lg:px-14 lg:py-12 shadow-[0_24px_70px_rgba(72,11,32,0.08)] ${art.heroBg}`}
         >
+          {/* Subtle editorial grid texture */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.14]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(72,11,32,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(72,11,32,0.1) 1px, transparent 1px)",
+              backgroundSize: "56px 56px",
+            }}
+          />
+
           <div className="relative z-10">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            {/* A. Top Information Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#480B20]/12 pb-5">
               <Link
                 href="/work"
-                className="inline-flex items-center gap-2 rounded-full border border-[#480B20]/25 bg-[#FFF3DF]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#480B20] transition-colors hover:bg-[#D90832] hover:text-[#FFF3DF]"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#480B20]/20 bg-[#FFFDF9]/85 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#480B20] transition-colors hover:border-[#D90832] hover:bg-[#D90832] hover:text-[#FFF3DF]"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>All Work</span>
+                <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
+                <span>ALL PROJECTS</span>
               </Link>
 
               <span
-                className={`rounded-full px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] ${art.pillBg}`}
+                className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] ${art.pillBg}`}
               >
                 {art.editorialTag}
               </span>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            {/* B. Project Identity */}
+            <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-8">
-                <h1 className="font-display text-[clamp(2.75rem,5.5vw,5.25rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#480B20]">
-                  <SplitText text={project.title} immediate stagger={0.05} />
+                <h1 className="font-display text-[clamp(2.75rem,5.4vw,4.9rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#480B20]">
+                  <span className="block">
+                    <SplitText text={project.title} immediate stagger={0.04} />
+                  </span>
+                  <motion.span
+                    initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: prefersReduced ? 0 : 0.6,
+                      delay: prefersReduced ? 0 : 0.16,
+                      ease: editorialEase,
+                    }}
+                    className="mt-1.5 block font-serif italic font-semibold tracking-[-0.02em] lowercase leading-[1.06] text-[#D90832] text-[0.52em] sm:text-[0.5em]"
+                  >
+                    {art.statement}
+                  </motion.span>
                 </h1>
-                <p className="mt-5 max-w-2xl text-[17px] leading-[1.6] text-[#480B20]/90 sm:text-[19px]">
+
+                <motion.p
+                  initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: prefersReduced ? 0 : 0.6,
+                    delay: prefersReduced ? 0 : 0.24,
+                    ease: editorialEase,
+                  }}
+                  className="mt-4 max-w-2xl text-[16px] leading-[1.6] text-[#480B20]/85 sm:text-[18px]"
+                >
                   {project.summary}
-                </p>
+                </motion.p>
               </div>
 
-              <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-                {project.liveUrl && (
-                  <ShinyButton href={project.liveUrl} variant="cream" size="sm">
-                    <span>Visit Live Site</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </ShinyButton>
-                )}
+              <motion.div
+                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: prefersReduced ? 0 : 0.6,
+                  delay: prefersReduced ? 0 : 0.3,
+                  ease: editorialEase,
+                }}
+                className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end"
+              >
                 <Magnetic strength={0.18}>
-                  <ShinyButton href={`/contact?project=${project.slug}`} variant="blue" size="sm">
-                    <span>Build Similar</span>
+                  <ShinyButton
+                    href={`/contact?project=${project.slug}`}
+                    variant="blue"
+                    size="sm"
+                  >
+                    <span>BUILD SOMETHING SIMILAR</span>
                     <ArrowUpRight className="h-4 w-4 text-[#FFF3DF]" />
                   </ShinyButton>
                 </Magnetic>
-              </div>
+              </motion.div>
             </div>
 
-            {/* Metadata Strip */}
-            <div className="mt-10 grid grid-cols-2 gap-4 border-t border-[#480B20]/15 pt-6 sm:grid-cols-4">
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#480B20]/70">
-                  CLIENT
-                </p>
-                <p className="mt-1 font-sans text-sm font-bold text-[#480B20] sm:text-base">
-                  {project.client}
-                </p>
+            {/* C. Main Project Visual — Framed Showcase */}
+            <motion.div
+              initial={
+                prefersReduced
+                  ? false
+                  : { opacity: 0, scale: 0.985, y: 18 }
+              }
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{
+                duration: prefersReduced ? 0 : 0.75,
+                delay: prefersReduced ? 0 : 0.22,
+                ease: editorialEase,
+              }}
+              className="group mt-8 sm:mt-10 rounded-[22px] border border-[#480B20]/18 bg-[#FFFDF9] p-2 sm:p-3 shadow-[0_24px_64px_rgba(72,11,32,0.14)]"
+            >
+              {/* Subtle Studio Window Header */}
+              <div className="flex items-center justify-between px-2 pb-2 pt-0.5">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#480B20]/25" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#D90832]/55" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FFC19D]" />
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#480B20]/55">
+                  {`${project.title.toUpperCase()} // CASE STUDY`}
+                </span>
+                <span className="w-8" aria-hidden="true" />
               </div>
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#480B20]/70">
-                  INDUSTRY
-                </p>
-                <p className="mt-1 font-sans text-sm font-bold text-[#480B20] sm:text-base">
-                  {project.industry}
-                </p>
+
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[14px] border border-[#480B20]/10 bg-[#FFF3DF]">
+                <Image
+                  src={coverImage}
+                  alt={`${project.title} flagship visual`}
+                  fill
+                  priority
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  className="object-cover transition-transform duration-700 ease-out md:group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
               </div>
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#480B20]/70">
-                  CATEGORY
-                </p>
-                <p className="mt-1 font-sans text-sm font-bold text-[#480B20] sm:text-base">
-                  {project.projectCategory}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#480B20]/70">
-                  YEAR
-                </p>
-                <p className="mt-1 font-sans text-sm font-bold text-[#480B20] sm:text-base">
-                  {project.year}
-                </p>
-              </div>
+            </motion.div>
+
+            {/* D. Project Metadata Strip */}
+            <div className="mt-8 grid grid-cols-2 gap-y-5 border-t border-[#480B20]/15 pt-6 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-[#480B20]/12">
+              {metadataItems.map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  initial={prefersReduced ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: prefersReduced ? 0 : 0.45,
+                    delay: prefersReduced ? 0 : 0.34 + idx * 0.06,
+                    ease: editorialEase,
+                  }}
+                  className={idx > 0 ? "sm:pl-6 pr-3" : "pr-3"}
+                >
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#480B20]/65">
+                    {item.label}
+                  </p>
+                  <p className="mt-1 font-sans text-sm font-bold text-[#480B20] sm:text-base">
+                    {item.value}
+                  </p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. HERO COVER VISUAL */}
-      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div
-          data-case-media
-          className="relative aspect-[16/9] w-full overflow-hidden rounded-[24px] border border-[#480B20]/20 bg-[#FFF3DF] shadow-2xl"
-        >
-          <Image
-            src={coverImage}
-            alt={`${project.title} flagship visual`}
-            fill
-            priority
-            sizes="(max-width: 1280px) 100vw, 1280px"
-            className="object-cover"
-          />
-        </div>
-      </section>
-
-      {/* 3. OVERVIEW, CHALLENGE, APPROACH & SOLUTION */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+      {/* 2. OVERVIEW, CHALLENGE, APPROACH & SOLUTION */}
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="font-display text-4xl uppercase tracking-[-0.02em] text-[#480B20] sm:text-4xl">
@@ -245,7 +311,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
               <span
                 className={`font-mono text-[11px] font-bold uppercase tracking-[0.18em] ${art.accentText}`}
               >
-                01 / THE CHALLENGE
+                1 / THE CHALLENGE
               </span>
               <p className="mt-3 text-base leading-relaxed text-[#480B20]/85">
                 {project.challenge}
@@ -256,7 +322,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
               <span
                 className={`font-mono text-[11px] font-bold uppercase tracking-[0.18em] ${art.accentText}`}
               >
-                02 / STRATEGY &amp; APPROACH
+                2 / STRATEGY &amp; APPROACH
               </span>
               <p className="mt-3 text-base leading-relaxed text-[#480B20]/85">
                 {project.approach}
@@ -270,7 +336,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
                 <span
                   className={`font-mono text-[11px] font-bold uppercase tracking-[0.18em] ${art.accentText}`}
                 >
-                  03 / ENGINEERED SOLUTION
+                  3 / ENGINEERED SOLUTION
                 </span>
                 <p className="mt-3 text-base leading-relaxed text-[#480B20]/85">
                   {project.solution}
@@ -281,11 +347,15 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
         </div>
       </section>
 
-      {/* 4. VISUAL GALLERY (if additional gallery images exist) */}
-      {galleryImages.length > 1 && (
+      {/* 3. VISUAL GALLERY (if additional distinct gallery images exist) */}
+      {secondaryImages.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {galleryImages.slice(1).map((imgSrc, idx) => (
+          <div
+            className={`grid grid-cols-1 gap-6 ${
+              secondaryImages.length > 1 ? "md:grid-cols-2" : "md:grid-cols-1"
+            }`}
+          >
+            {secondaryImages.map((imgSrc, idx) => (
               <div
                 key={`${imgSrc}-${idx}`}
                 data-case-media
@@ -295,7 +365,11 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
                   src={imgSrc}
                   alt={`${project.title} detail view ${idx + 1}`}
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes={
+                    secondaryImages.length > 1
+                      ? "(max-width: 768px) 100vw, 50vw"
+                      : "(max-width: 1280px) 100vw, 1280px"
+                  }
                   className="object-cover"
                 />
               </div>
@@ -304,7 +378,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
         </section>
       )}
 
-      {/* 5. DELIVERABLES, STACK & OUTCOMES */}
+      {/* 4. DELIVERABLES, STACK & OUTCOMES */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="rounded-[24px] border border-[#480B20]/15 bg-[#480B20] p-6 sm:p-8 text-[#FFF3DF]">
@@ -355,7 +429,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
         </div>
       </section>
 
-      {/* 6. RELATED PROJECTS & NEXT PROJECT */}
+      {/* 5. RELATED PROJECTS & NEXT PROJECT */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-center justify-between">
           <h2 className="font-display text-3xl uppercase tracking-[-0.02em] text-[#480B20] sm:text-4xl">
@@ -379,7 +453,10 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#480B20]/10">
                   <Image
-                    src={rel.images.cover || "/images/projects/the-chess-project-cover.png"}
+                    src={
+                      rel.images.cover ||
+                      "/images/projects/the-chess-project-cover.png"
+                    }
                     alt={rel.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
@@ -403,7 +480,7 @@ export const RedesignCaseStudy: React.FC<RedesignCaseStudyProps> = ({
         </div>
       </section>
 
-      {/* 7. CLOSING CTA */}
+      {/* 6. CLOSING CTA */}
       <InnerClosingCta
         variant="primary"
         surface="gallery"

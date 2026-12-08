@@ -9,7 +9,7 @@ export interface ProcessStage {
 
 export const processStages: ProcessStage[] = [
   {
-    step: "01",
+    step: "1",
     name: "The Brainstorm",
     tagline: "Unpacking the unusual and questioning the obvious.",
     description:
@@ -22,7 +22,7 @@ export const processStages: ProcessStage[] = [
     annotation: "where bold ideas live",
   },
   {
-    step: "02",
+    step: "2",
     name: "The Game Plan",
     tagline: "Turning creative vision into structured execution.",
     description:
@@ -35,7 +35,7 @@ export const processStages: ProcessStage[] = [
     annotation: "clarity over complexity",
   },
   {
-    step: "03",
+    step: "3",
     name: "The Making",
     tagline: "Bringing your brand and digital experience to life.",
     description:
@@ -48,7 +48,7 @@ export const processStages: ProcessStage[] = [
     annotation: "obsessive craft only",
   },
   {
-    step: "04",
+    step: "4",
     name: "The Big Reveal",
     tagline: "Deploying the exception to the world.",
     description:

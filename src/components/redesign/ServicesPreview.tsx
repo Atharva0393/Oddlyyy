@@ -178,7 +178,7 @@ export function ServicesPreview() {
             <div className="flex flex-col divide-y divide-[#480B20]/14 border-y border-[#480B20]/14">
             {SERVICES_INDEX.map((service, idx) => {
               const isSelected = service.slug === activeService.slug;
-              const formattedNum = service.num.padStart(2, "0");
+              const formattedNum = service.num;
               return (
                 <div
                   key={service.slug}

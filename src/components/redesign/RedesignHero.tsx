@@ -16,9 +16,9 @@ import {
 const CYCLING_WORDS = ["digital", "websites", "brands", "systems"];
 
 const MOBILE_PROOF = [
-  { title: "07 Disciplines", sub: "Web, AI, Brand & Apps", bg: "bg-[#FFF3DF] text-[#480B20]" },
+  { title: "7 Disciplines", sub: "Web, AI, Brand & Apps", bg: "bg-[#FFF3DF] text-[#480B20]" },
   { title: "Direct Makers", sub: "Zero account layers", bg: "bg-[#FFC19D] text-[#480B20]" },
-  { title: "04 Flagships", sub: "Live client builds", bg: "bg-[#FFF3DF] text-[#480B20]" },
+  { title: "4 Flagships", sub: "Live client builds", bg: "bg-[#FFF3DF] text-[#480B20]" },
   { title: "Remote-First", sub: "Independent studio", bg: "bg-[#FFC19D] text-[#480B20]" },
 ];
 

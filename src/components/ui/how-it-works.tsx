@@ -36,49 +36,38 @@ const Card = ({
   number,
   title,
   description,
-  colorTheme = "gallery",
   className = "",
   rotate = "",
   colors: customColors,
 }: CardProps) => {
-  const defaultBgColors = {
-    gallery: "bg-[#FAF8F3]",
-    tidal: "bg-[#EAE4D8]",
-    lavender: "bg-[#F3EFE6]/65",
-  };
-  const defaultTextColors = {
-    gallery: "text-[#020D33]",
-    tidal: "text-[#020D33]",
-    lavender: "text-[#020D33]",
-  };
-  const defaultBorderColors = {
-    gallery: "border-[#020D33]/12",
-    tidal: "border-[#116AF8]/20",
-    lavender: "border-[#20BCED]/25",
-  };
-
-  const bgColor = customColors?.bg || defaultBgColors[colorTheme];
-  const textColor = customColors?.text || defaultTextColors[colorTheme];
-  const borderColor = customColors?.border || defaultBorderColors[colorTheme];
+  const borderColor = customColors?.border || "border-[#D90832]/35";
 
   return (
     <div
       className={`relative w-full md:w-[310px] lg:w-[330px] transition-transform duration-300 md:hover:z-30 md:hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100 ${rotate} ${className}`}
     >
-      <div className="rounded-[24px] border border-[#020D33]/12 bg-white p-2.5 shadow-[0_16px_38px_-10px_rgba(2,13,51,0.10)]">
-        <Pin className="mx-auto mb-4 h-7 w-7 text-[#116AF8]" />
+      <div className="rounded-[24px] border border-[#480B20]/15 bg-[#FFF3DF] p-2.5 shadow-[0_18px_42px_-10px_rgba(72,11,32,0.16)]">
+        <Pin className="mx-auto mb-4 h-7 w-7 text-[#D90832]" />
         <div
-          className={`${bgColor} border ${borderColor} relative flex h-full flex-col overflow-hidden rounded-[16px] p-5`}
+          style={
+            customColors?.bg
+              ? undefined
+              : {
+                  background:
+                    "linear-gradient(155deg, #480B20 0%, #8A0624 38%, #D90832 76%, #FF414D 100%)",
+                }
+          }
+          className={`${customColors?.bg ?? ""} border ${borderColor} relative flex h-full flex-col overflow-hidden rounded-[16px] p-5`}
         >
           <span
-            className={`${textColor} mb-3 font-serif text-4xl italic leading-none`}
+            className={`${customColors?.text ?? "text-[#FFC19D]"} mb-3 font-serif text-4xl italic leading-none`}
           >
             {number}
           </span>
-          <h3 className="mb-2.5 font-display text-[26px] uppercase leading-[1.02] tracking-[-0.015em] text-[#020D33]">
+          <h3 className="mb-2.5 font-display text-[26px] uppercase leading-[1.02] tracking-[-0.015em] text-[#FFF3DF]">
             {title}
           </h3>
-          <p className="font-primary text-[15px] leading-[1.58] text-[#35445F]">
+          <p className="font-primary text-[15px] leading-[1.58] text-[#FFF3DF]/90">
             {description}
           </p>
         </div>
@@ -150,29 +139,18 @@ export default function HowItWorks({
 
   if (data.length === 0) return null;
 
-  let height = 980;
-  if (data.length === 1) height = 400;
-  else if (data.length === 2) height = 490;
-  else if (data.length === 3) height = 840;
-  else if (data.length === 4) height = 980;
-  else height = 1280;
+  let height = 840;
+  if (data.length === 1) height = 340;
+  else if (data.length === 2) height = 430;
+  else if (data.length === 3) height = 730;
+  else if (data.length === 4) height = 840;
+  else height = 1160;
 
   return (
     <LazyMotion features={domAnimation}>
       <div
-        className={`relative overflow-hidden rounded-[28px] border border-[#020D33]/12 bg-[#FAF8F3]/80 px-5 py-10 sm:px-8 md:py-16 ${className}`}
+        className={`relative bg-transparent px-2 py-4 sm:px-4 md:py-6 ${className}`}
       >
-        {/* Subtle notebook rule texture */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: "linear-gradient(#020D33 1px, transparent 1px)",
-            backgroundSize: "100% 32px",
-            marginTop: "4px",
-          }}
-        />
-
         <div className="relative z-10 mx-auto max-w-5xl">
           <div
             className="relative mx-auto flex h-auto w-full max-w-[1000px] flex-col space-y-6 md:block md:h-[var(--md-height)] md:space-y-0"
@@ -201,8 +179,8 @@ export default function HowItWorks({
                   return (
                     <m.path
                       d={pathD}
-                      stroke="#116AF8"
-                      strokeOpacity="0.4"
+                      stroke="#D90832"
+                      strokeOpacity="0.45"
                       strokeWidth="2"
                       strokeDasharray="8 6"
                       fill="none"
@@ -229,7 +207,7 @@ export default function HowItWorks({
               return (
                 <Card
                   key={step.title}
-                  number={`0${index + 1}`}
+                  number={String(index + 1)}
                   title={step.title}
                   description={step.description}
                   colorTheme={

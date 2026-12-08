@@ -118,7 +118,7 @@ export const SelectedWork: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs font-mono text-ink/60 uppercase tracking-wider">
                     <span className="font-bold text-terracotta">
-                      0{idx + 1} &bull; {project.projectCategory}
+                      {idx + 1} &bull; {project.projectCategory}
                     </span>
                     <span>{project.year}</span>
                   </div>

@@ -33,7 +33,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   };
 
   const formattedIndex =
-    typeof index === "number" ? String(index).padStart(2, "0") : index;
+    typeof index === "number" ? String(index) : index;
 
   const content = (
     <div

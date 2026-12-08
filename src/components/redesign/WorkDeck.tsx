@@ -15,7 +15,7 @@ const WORK_SLIDES: CoverflowSlide[] = [
     href: "/work/the-chess-project",
     meta: [
       { label: "Focus", value: "Interactive Curriculum" },
-      { label: "Index", value: "01 / 04" },
+      { label: "Index", value: "1 / 4" },
     ],
   },
   {
@@ -26,7 +26,7 @@ const WORK_SLIDES: CoverflowSlide[] = [
     href: "/work/meraki-designs",
     meta: [
       { label: "Focus", value: "Spatial Editorial Web" },
-      { label: "Index", value: "02 / 04" },
+      { label: "Index", value: "2 / 4" },
     ],
   },
   {
@@ -37,7 +37,7 @@ const WORK_SLIDES: CoverflowSlide[] = [
     href: "/work/chicago-yachts",
     meta: [
       { label: "Focus", value: "Charter Booking Engine" },
-      { label: "Index", value: "03 / 04" },
+      { label: "Index", value: "3 / 4" },
     ],
   },
   {
@@ -48,7 +48,7 @@ const WORK_SLIDES: CoverflowSlide[] = [
     href: "/work/payzero",
     meta: [
       { label: "Focus", value: "Solar Identity & Web" },
-      { label: "Index", value: "04 / 04" },
+      { label: "Index", value: "4 / 4" },
     ],
   },
 ];

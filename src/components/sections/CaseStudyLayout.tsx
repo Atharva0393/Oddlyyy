@@ -4,7 +4,6 @@ import Image from "next/image";
 import {
   ArrowLeft,
   CheckCircle2,
-  ExternalLink,
   ShieldCheck,
   Cpu,
   Layers,
@@ -210,21 +209,6 @@ const ProjectHeroGraphic: React.FC<{ project: ProjectItem }> = ({ project }) => 
           </div>
         </div>
       )}
-
-      {/* Floating Corner Live Link Pill */}
-      {project.liveUrl && (
-        <div className="absolute top-4 right-4 z-20">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream text-ink hover:bg-terracotta hover:text-cream text-xs font-mono font-bold transition-colors shadow-md"
-          >
-            <span>Live Website</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      )}
     </div>
   );
 };
@@ -253,17 +237,6 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
             <span className="font-mono text-xs text-ink/50 uppercase tracking-widest hidden sm:inline">
               Verified Client &bull; {project.year}
             </span>
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink text-cream hover:bg-terracotta transition-colors text-xs font-mono font-bold"
-              >
-                <span>Visit Live Site</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            )}
           </div>
         </div>
       </SectionContainer>
@@ -377,25 +350,13 @@ export const CaseStudyLayout: React.FC<CaseStudyLayoutProps> = ({
 
             <div className="p-6 rounded-2xl bg-cream border border-ink/15 space-y-1 shadow-sm">
               <span className="text-xs font-mono text-ink/50 uppercase tracking-wider block">
-                Production URL &amp; Status
+                Engagement Status
               </span>
               <span className="font-primary font-semibold text-lg text-ink block truncate">
-                {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-terracotta transition-colors inline-flex items-center gap-1.5"
-                  >
-                    <span>{project.liveUrl.replace("https://", "")}</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  </a>
-                ) : (
-                  "Production Deployed"
-                )}
+                Production Deployed
               </span>
               <span className="text-xs font-mono text-mint font-bold block">
-                Live &bull; Active Deployment
+                Case Study Archive &bull; {project.year}
               </span>
             </div>
           </div>

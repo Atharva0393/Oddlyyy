@@ -419,7 +419,7 @@ interface PaperService {
 
 const SERVICES_CONFIG: PaperService[] = [
   {
-    index: "01",
+    index: "1",
     category: "BUILD",
     title: "Web Development & Digital Products",
     description:
@@ -434,7 +434,7 @@ const SERVICES_CONFIG: PaperService[] = [
     illustration: <LaptopIllustration />,
   },
   {
-    index: "02",
+    index: "2",
     category: "AUTOMATE",
     title: "AI & Business Automation",
     description:
@@ -453,7 +453,7 @@ const SERVICES_CONFIG: PaperService[] = [
     illustration: <RobotIllustration />,
   },
   {
-    index: "03",
+    index: "3",
     category: "CREATE",
     title: "Branding & Creative Studio",
     description:
@@ -468,7 +468,7 @@ const SERVICES_CONFIG: PaperService[] = [
     illustration: <SwatchCardsIllustration />,
   },
   {
-    index: "04",
+    index: "4",
     category: "AMPLIFY",
     title: "Marketing & Content",
     description:
@@ -487,7 +487,7 @@ const SERVICES_CONFIG: PaperService[] = [
     illustration: <MegaphoneIllustration />,
   },
   {
-    index: "05",
+    index: "5",
     category: "CONNECT",
     title: "Business Systems & Integrations",
     description:
@@ -500,7 +500,7 @@ const SERVICES_CONFIG: PaperService[] = [
     illustration: <PuzzleIllustration />,
   },
   {
-    index: "06",
+    index: "6",
     category: "LAUNCH",
     title: "Mobile App Development",
     description:
@@ -557,9 +557,7 @@ export const TactileServicesShowcase: React.FC = () => {
                   totalCards,
                   Math.max(1, Math.round(self.progress * (totalCards - 1)) + 1)
                 );
-                counterRef.current.textContent = `${String(current).padStart(2, "0")} / ${String(
-                  totalCards
-                ).padStart(2, "0")}`;
+                counterRef.current.textContent = `${String(current)} / ${String(totalCards)}`;
               }
               // Give active card layered depth and subtle tilt
               const cardEls = track.querySelectorAll<HTMLElement>("[data-service-card]");
@@ -659,7 +657,7 @@ export const TactileServicesShowcase: React.FC = () => {
                 <div className="hidden lg:block mt-8 max-w-[220px]">
                   <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-ink/50 font-bold mb-1.5">
                     <span>Scroll to explore</span>
-                    <span ref={counterRef}>01 / {String(totalCards).padStart(2, "0")}</span>
+                    <span ref={counterRef}>1 / {String(totalCards)}</span>
                   </div>
                   <div className="h-1 w-full rounded-full bg-ink/10 overflow-hidden">
                     <div

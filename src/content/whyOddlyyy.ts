@@ -10,7 +10,7 @@ export interface WhyPillar {
 
 export const whyPillars: WhyPillar[] = [
   {
-    index: "01",
+    index: "1",
     title: "Creative Thinking",
     tagline: "Breaking free from boring corporate templates.",
     description:
@@ -20,7 +20,7 @@ export const whyPillars: WhyPillar[] = [
     annotation: "no safe mediocrity",
   },
   {
-    index: "02",
+    index: "2",
     title: "Strategy-Led Execution",
     tagline: "Provocative creativity backed by commercial rigor.",
     description:
@@ -30,7 +30,7 @@ export const whyPillars: WhyPillar[] = [
     annotation: "purpose in every pixel",
   },
   {
-    index: "03",
+    index: "3",
     title: "Design & Digital Craft Under One Roof",
     tagline: "Zero friction between creative vision and the final experience.",
     description:
@@ -40,7 +40,7 @@ export const whyPillars: WhyPillar[] = [
     annotation: "from vision to reality",
   },
   {
-    index: "04",
+    index: "4",
     title: "Flexible Collaboration",
     tagline: "Direct creator access with zero bureaucratic bloat.",
     description:
@@ -50,7 +50,7 @@ export const whyPillars: WhyPillar[] = [
     annotation: "talk straight to makers",
   },
   {
-    index: "05",
+    index: "5",
     title: "Solutions Built Around Actual Business Needs",
     tagline: "Bespoke digital solutions that solve real operational challenges.",
     description:

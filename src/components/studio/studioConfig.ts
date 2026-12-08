@@ -11,7 +11,7 @@ export const DEPARTMENTS: DepartmentInfo[] = [
   {
     index: 0,
     modelIndex: 1,
-    code: "01 / 03",
+    code: "1 / 3",
     label: "WEB DEVELOPMENT",
     description:
       "We build fast, responsive websites, e-commerce stores, and custom web applications designed to deliver seamless experiences and drive conversions.",
@@ -20,7 +20,7 @@ export const DEPARTMENTS: DepartmentInfo[] = [
   {
     index: 1,
     modelIndex: 0,
-    code: "02 / 03",
+    code: "2 / 3",
     label: "BRANDING & CREATIVE",
     description:
       "We craft distinctive brand identities through thoughtful strategy, refined visual design, and cohesive brand systems that inspire recognition, build trust, and leave a lasting impression.",
@@ -29,7 +29,7 @@ export const DEPARTMENTS: DepartmentInfo[] = [
   {
     index: 2,
     modelIndex: 2,
-    code: "03 / 03",
+    code: "3 / 3",
     label: "AI & AUTOMATION",
     description:
       "We develop intelligent AI solutions, automated workflows, and seamless system integrations that streamline operations, enhance productivity, and help businesses scale efficiently.",
@@ -52,7 +52,7 @@ export const studioConfig = {
   maxParallaxAngle: 0.082, // ~4.7 deg
 
   idleRotationSpeed: 0.08,
-  idleDelay: 2000,
+  idleDelay: 3400,
 
   entranceDuration: 2.2,
   initialScale: 0.85,

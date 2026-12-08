@@ -18,22 +18,22 @@ import { cn } from "@/lib/utils";
 
 const CODE_ITEMS = [
   {
-    num: "01",
+    num: "1",
     title: "✦ 01. QUESTION EVERYTHING.",
     note: "Because obvious is overrated.",
   },
   {
-    num: "02",
+    num: "2",
     title: "✦ 02. BREAK THE PATTERN.",
     note: "Different isn't a risk. It's the point.",
   },
   {
-    num: "03",
+    num: "3",
     title: "✦ 03. SWEAT THE SMALL STUFF.",
     note: "The little details make the big difference.",
   },
   {
-    num: "04",
+    num: "4",
     title: "✦ 04. LESS BLAH. MORE AHA!",
     note: "No fluff. Just ideas that work.",
   },
@@ -143,7 +143,7 @@ export const NotebookAboutPreview: React.FC = () => {
                         THE ODDLYYY CODE. <span className="text-terracotta">✳</span>
                       </span>
                       <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-[#FFD84D] border border-[#480B20] text-[#480B20] hidden lg:inline-block">
-                        {String(activeIndex + 1).padStart(2, "0")} / 04
+                        {activeIndex + 1} / 4
                       </span>
                     </div>
 

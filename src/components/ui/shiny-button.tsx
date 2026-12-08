@@ -56,10 +56,10 @@ const VARIANT_CLASSES: Record<ShinyButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ShinyButtonSize, string> = {
-  xs: "px-4 py-2 text-[11px] tracking-[0.14em]",
-  sm: "px-5 py-2.5 text-xs tracking-[0.14em]",
-  md: "px-6 py-3 text-xs tracking-[0.16em]",
-  lg: "px-8 py-3.5 text-[13px] tracking-[0.16em]",
+  xs: "px-5 py-2.5 text-[13px] tracking-[0.14em]",
+  sm: "px-6 py-3 text-[14px] tracking-[0.14em]",
+  md: "px-8 py-3.5 text-[15px] tracking-[0.16em]",
+  lg: "px-10 py-[18px] text-[16px] tracking-[0.16em]",
 };
 
 export interface ShinyButtonProps {

@@ -12,25 +12,25 @@ interface ProcessStep {
 
 const PROCESS_STEPS: ProcessStep[] = [
   {
-    number: "01",
+    number: "1",
     title: "TALK IT OUT",
     description:
       "We get to know you, your idea and what you're trying to make happen.",
   },
   {
-    number: "02",
+    number: "2",
     title: "FIND THE ANGLE",
     description:
       "We question the brief, explore possibilities and find a direction worth pursuing.",
   },
   {
-    number: "03",
+    number: "3",
     title: "MAKE SOME MAGIC",
     description:
       "We design, build, experiment and turn the idea into something real.",
   },
   {
-    number: "04",
+    number: "4",
     title: "MAKE IT MATTER",
     description:
       "We refine the details, test the experience and get the finished work ready for the world.",

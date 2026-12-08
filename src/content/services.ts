@@ -18,7 +18,7 @@ export const servicesData: ServiceItem[] = [
     title: "Digital & Development",
     slug: "digital-platforms",
     category: "Digital & Development",
-    index: "01",
+    index: "1",
     tagline: "Pretty is a bonus. Brilliant is the brief.",
     shortDescription:
       "We design and develop high-performing websites, e-commerce experiences, and custom digital solutions that bring your ideas to life and help your business grow.",
@@ -69,22 +69,22 @@ export const servicesData: ServiceItem[] = [
     ],
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Discovery & Strategy",
         description: "Clarifying business objectives, customer journeys, target milestones, and conversion paths.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Experience Design",
         description: "Crafting intuitive layouts, striking typography, and mobile-first interactive prototypes.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Build & Tool Integration",
         description: "Bringing the design to life with seamless functionality, connected tools, and fast loading speeds.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Quality Review & Launch",
         description: "Rigorous cross-device testing, speed audits, team training, and a confident public rollout.",
       },
@@ -113,7 +113,7 @@ export const servicesData: ServiceItem[] = [
     title: "AI & Automation",
     slug: "ai-automation",
     category: "AI & Automation",
-    index: "02",
+    index: "2",
     tagline: "Intelligent workflows and customer systems that save time and eliminate manual busywork.",
     shortDescription:
       "We create intelligent AI solutions and automated workflows that simplify operations, reduce repetitive tasks, and give your business more room to scale.",
@@ -164,22 +164,22 @@ export const servicesData: ServiceItem[] = [
     ],
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Operations Audit",
         description: "Mapping existing daily workflows to pinpoint repetitive bottlenecks and quantify time-savings.",
       },
       {
-        step: "02",
+        step: "2",
         title: "System Architecture",
         description: "Designing reliable automated workflows and seamless connections between your business tools.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Build & Verification",
         description: "Configuring intelligent logic, strict accuracy safeguards, and private data protection.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Deployment & Onboarding",
         description: "Launching the automations, training your team on everyday use, and tracking hours reclaimed.",
       },
@@ -208,7 +208,7 @@ export const servicesData: ServiceItem[] = [
     title: "Branding & Creative",
     slug: "brand-identity",
     category: "Branding & Creative",
-    index: "03",
+    index: "3",
     tagline: "We don't just make brands look good. We give them something to say.",
     shortDescription:
       "A brand is more than a logo. It's the personality people recognize, the story they connect with, and the impression that stays. We bring strategy, identity design, typography, and visual storytelling together to create brands with character, consistency, and a point of view.",
@@ -259,22 +259,22 @@ export const servicesData: ServiceItem[] = [
     ],
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Discovery & Market Position",
         description: "Auditing industry conventions, customer expectations, and your core point of difference.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Creative Exploration",
         description: "Presenting distinct visual directions spanning moodboards, typography, and raw marks.",
       },
       {
-        step: "03",
+        step: "3",
         title: "System Expansion",
         description: "Developing the chosen concept across real-world digital, physical, and presentation touchpoints.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Final Delivery & Guidelines",
         description: "Delivering complete asset suites, organized vector files, and comprehensive usage rules.",
       },
@@ -303,7 +303,7 @@ export const servicesData: ServiceItem[] = [
     title: "Marketing & Content",
     slug: "content-campaigns",
     category: "Marketing & Content",
-    index: "04",
+    index: "4",
     tagline: "Ordinary content gets scrolled past. Oddlyyy good content gets noticed.",
     shortDescription:
       "We create compelling content, strategic campaigns, and digital marketing experiences that strengthen your online presence, connect with the right audience, and turn attention into measurable growth.",
@@ -353,22 +353,22 @@ export const servicesData: ServiceItem[] = [
     ],
     process: [
       {
-        step: "01",
+        step: "1",
         title: "The Creative Hook",
         description: "Uncovering the memorable angle that makes your announcement genuinely interesting to people.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Asset & Story Production",
         description: "Producing interactive teaser pages, video snippets, and sharp copywriting.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Launch Orchestration",
         description: "Testing every customer step, setting up conversion tracking, and coordinating the rollout.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Activation & Review",
         description: "Going live, engaging the incoming audience, and analyzing customer response patterns.",
       },
@@ -392,7 +392,7 @@ export const servicesData: ServiceItem[] = [
     title: "The Odd Jobs",
     slug: "the-odd-jobs",
     category: "The Odd Jobs",
-    index: "05",
+    index: "5",
     tagline: "Some ideas don't fit neatly into categories. That's where we come in.",
     shortDescription:
       "For unusual business requirements, tailored creative explorations, and custom digital solutions that defy standard agency formulas.",
@@ -442,22 +442,22 @@ export const servicesData: ServiceItem[] = [
     ],
     process: [
       {
-        step: "01",
+        step: "1",
         title: "The Odd Brief",
         description: "Defining the unusual objective, target boundaries, and key measure of success.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Rapid Concept Feasibility",
         description: "Creating a quick working proof-of-concept within 48 to 72 hours.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Iterative Construction",
         description: "Refining the solution through hands-on testing, real feedback, and sensory craft.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Handover & Demonstration",
         description: "Delivering the finished solution with clear instructions and support.",
       },
@@ -485,7 +485,7 @@ export const servicesData: ServiceItem[] = [
     title: "Business Systems & Integrations",
     slug: "business-systems",
     category: "Business Systems & Integrations",
-    index: "06",
+    index: "6",
     tagline: "Different systems. One connected business.",
     shortDescription:
       "Behind every efficient business is technology that works together. We develop custom business applications, API integrations, centralized dashboards, and connected data systems that eliminate operational silos, simplify complex workflows, and create a reliable foundation for growth.",
@@ -533,22 +533,22 @@ export const servicesData: ServiceItem[] = [
     ],
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Systems Mapping",
         description: "Auditing all software, databases, and APIs currently powering your business.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Data Flow Architecture",
         description: "Designing unified schema mappings, validation rules, and automated fail-safes.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Integration Build & Testing",
         description: "Developing robust API connectors, testing edge cases, and verifying data consistency.",
       },
       {
-        step: "04",
+        step: "4",
         title: "Deployment & Team Training",
         description: "Deploying the live sync pipelines with real-time logging and training your operators.",
       },
@@ -576,7 +576,7 @@ export const servicesData: ServiceItem[] = [
     title: "Mobile App Development",
     slug: "mobile-app-development",
     category: "Mobile App Development",
-    index: "07",
+    index: "7",
     tagline: "Your next big idea is just a tap away.",
     shortDescription:
       "From the first tap to the most complex functionality, we build mobile applications that balance intuitive design with powerful engineering. Whether it's a startup MVP or a feature-rich business app, we bring together seamless interfaces, scalable architecture, and reliable performance to create experiences worth coming back to.",
@@ -624,22 +624,22 @@ export const servicesData: ServiceItem[] = [
     ],
     process: [
       {
-        step: "01",
+        step: "1",
         title: "Mobile Strategy & Flow",
         description: "Mapping user journeys, key screen architecture, and core thumb-zone ergonomics.",
       },
       {
-        step: "02",
+        step: "2",
         title: "Sensory UI & Motion Design",
         description: "Crafting visual layouts, custom typography, micro-interactions, and tactile haptic feedback.",
       },
       {
-        step: "03",
+        step: "3",
         title: "Engineering & Integration",
         description: "Building fast, battery-efficient code with offline caching and cloud sync.",
       },
       {
-        step: "04",
+        step: "4",
         title: "App Store Launch",
         description: "Managing TestFlight betas, App Store review compliance, and public release.",
       },

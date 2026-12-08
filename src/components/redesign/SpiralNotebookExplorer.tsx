@@ -102,7 +102,7 @@ function ServiceVisualSketch({ slug }: { slug: string }) {
           <div className="my-2 flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <div className="flex-1 rounded-lg border border-[#480B20]/22 bg-[#FFC19D]/25 px-2.5 py-2">
-                <span className="block font-mono text-[7px] uppercase text-[#480B20]/65">01 Trigger</span>
+                <span className="block font-mono text-[7px] uppercase text-[#480B20]/65">1 Trigger</span>
                 <span className="font-sans text-[10px] font-bold text-[#480B20]">Inbound Lead</span>
               </div>
               <svg width="22" height="14" viewBox="0 0 22 14" fill="none" className="shrink-0">
@@ -116,7 +116,7 @@ function ServiceVisualSketch({ slug }: { slug: string }) {
                 />
               </svg>
               <div className="flex-1 rounded-lg border-2 border-[#D90832] bg-[#D90832] px-2.5 py-2 text-[#FFF3DF]">
-                <span className="block font-mono text-[7px] uppercase text-[#FFC19D]">02 AI Core</span>
+                <span className="block font-mono text-[7px] uppercase text-[#FFC19D]">2 AI Core</span>
                 <span className="font-sans text-[10px] font-bold">Route &amp; Enrich</span>
               </div>
             </div>
@@ -413,7 +413,7 @@ export function SpiralNotebookExplorer({
 }: SpiralNotebookExplorerProps) {
   const prefersReduced = useReducedMotion();
   const activeService = services[activeIndex] ?? services[0];
-  const formattedNum = activeService.num.padStart(2, "0");
+  const formattedNum = activeService.num;
 
   return (
     <div
@@ -570,7 +570,7 @@ export function SpiralNotebookExplorer({
                         <button
                           key={s.slug}
                           type="button"
-                          aria-label={`Go to page ${s.num.padStart(2, "0")}: ${s.title}`}
+                          aria-label={`Go to page ${s.num}: ${s.title}`}
                           onClick={() => onSelectIndex(idx)}
                           className={`h-2 rounded-full transition-all duration-300 ${
                             isDotActive
@@ -607,12 +607,6 @@ export function SpiralNotebookExplorer({
             </motion.div>
           </AnimatePresence>
         </div>
-      </div>
-
-      {/* Subtle studio caption under notebook */}
-      <div className="mt-3 flex items-center justify-between px-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#480B20]/65">
-        <span>ODDLYYY STUDIO NOTEBOOK</span>
-        <span className="text-[#D90832]">SCROLL OR CLICK TO FLIP PAGES</span>
       </div>
     </div>
   );

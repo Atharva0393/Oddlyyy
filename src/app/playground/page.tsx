@@ -565,7 +565,7 @@ export default function DesignPlaygroundPage() {
                   Navigation Links
                 </span>
                 <div className="flex items-center gap-6">
-                  <NavLink href="#active" isActive badge="06">
+                  <NavLink href="#active" isActive badge="6">
                     Work
                   </NavLink>
                   <NavLink href="#inactive">Services</NavLink>
