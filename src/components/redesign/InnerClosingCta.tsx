@@ -37,7 +37,7 @@ export const InnerClosingCta: React.FC<InnerClosingCtaProps> = ({
   secondaryHref,
 }) => {
   return (
-    <div className="bg-transparent px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24">
+    <div className="bg-transparent px-4 pb-10 pt-4 sm:px-6 lg:px-8 lg:pb-14">
       <FinalCtaBanner
         variant={variant}
         surface={surface}
