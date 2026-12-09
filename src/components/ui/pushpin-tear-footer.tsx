@@ -442,7 +442,7 @@ const CSS =
   ".tpf a.tpf-status:hover span{text-decoration:underline;text-underline-offset:.2em}" +
   ".tpf-badge{left:50%;top:35.4%;transform:translate(-50%,-50%);width:max(15px,2.3cqmin);height:max(15px,2.3cqmin)}" +
   // link columns
-  ".tpf-col{top:27.5%;display:grid;gap:max(5px,.9cqmin);font-size:var(--fs)}" +
+  ".tpf-col{top:22%;display:grid;gap:max(5px,.9cqmin);font-size:var(--fs)}" +
   ".tpf-col.l{left:14%;justify-items:start}.tpf-col.r{right:14%;justify-items:end;text-align:right}" +
   ".tpf-col h3{all:unset;display:flex;align-items:center;gap:1em;margin-bottom:max(4px,.6cqmin);opacity:.75}" +
   ".tpf-col.r h3{flex-direction:row-reverse}" +
@@ -506,7 +506,7 @@ const CSS =
   ".tpf-news{top:18%}.tpf-pill{width:min(86cqw,320px)}" +
   ".tpf-status{top:23%;font-size:max(11px,2.9cqw);white-space:normal;text-align:center;max-width:88cqw;justify-content:center}" +
   ".tpf-badge{top:26.5%}" +
-  ".tpf-col{top:30%;gap:max(4px,.8cqmin);font-size:max(11px,2.9cqw)}" +
+  ".tpf-col{top:25.5%;gap:max(4px,.8cqmin);font-size:max(11px,2.9cqw)}" +
   ".tpf-col.l{left:6%;justify-items:start}.tpf-col.r{right:6%;justify-items:end}" +
   ".tpf-col li a{padding:2px 0;display:inline-block}" +
   ".tpf-col.l li a:hover{transform:translateX(3px)}.tpf-col.r li a:hover{transform:translateX(-3px)}" +
