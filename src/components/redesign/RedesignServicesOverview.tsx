@@ -22,8 +22,8 @@ const SERVICE_CARD_COPY: Record<
   }
 > = {
   "digital-platforms": {
-    headline: "WEB & DIGITAL PLATFORMS",
-    introHeadline: "YOUR WEBSITE SHOULD DO MORE THAN LOOK GOOD.",
+    headline: "Web Development & Digital Products",
+    introHeadline: "Web Development &\nDigital Products",
     introDescription:
       "Turn your digital presence into a business asset. We help businesses replace outdated websites and generic online experiences with platforms designed to build trust, engage visitors and support growth.",
     tagline: "Digital experiences designed to turn visitors into customers.",
@@ -40,8 +40,8 @@ const SERVICE_CARD_COPY: Record<
     glowColor: "#FFC19D",
   },
   "ai-automation": {
-    headline: "AI & AUTOMATION",
-    introHeadline: "GIVE YOUR TEAM ITS TIME BACK.",
+    headline: "AI & Automation",
+    introHeadline: "AI & Automation",
     introDescription:
       "Stop losing hours to repetitive admin, disconnected tools and manual processes. We create intelligent systems that take care of routine work, so your team can focus on decisions, customers and growth.",
     tagline: "Less repetitive work. More room to move forward.",
@@ -58,8 +58,8 @@ const SERVICE_CARD_COPY: Record<
     glowColor: "#FFF3DF",
   },
   "brand-identity": {
-    headline: "BRAND IDENTITY",
-    introHeadline: "BE THE BRAND PEOPLE REMEMBER.",
+    headline: "Brand Identity",
+    introHeadline: "Brand Identity",
     introDescription:
       "In a crowded market, looking like everyone else makes it harder to stand out. We help businesses develop a distinctive identity that communicates their value and builds recognition with the right audience.",
     tagline: "Make your brand recognisable, memorable and unmistakably yours.",
@@ -76,8 +76,8 @@ const SERVICE_CARD_COPY: Record<
     glowColor: "#FFF3DF",
   },
   "content-campaigns": {
-    headline: "CONTENT & CAMPAIGNS",
-    introHeadline: "MAKE YOUR BRAND HARD TO IGNORE.",
+    headline: "Content & Campaigns",
+    introHeadline: "Content & Campaigns",
     introDescription:
       "Having something to say is not enough if nobody notices. We help brands communicate consistently through purposeful content and creative campaigns that capture attention and keep audiences engaged.",
     tagline: "Give people a reason to stop, look and remember.",
@@ -94,8 +94,8 @@ const SERVICE_CARD_COPY: Record<
     glowColor: "#FFC19D",
   },
   "the-odd-jobs": {
-    headline: "THE ODD JOBS",
-    introHeadline: "SOME IDEAS NEED THEIR OWN RULES.",
+    headline: "The Odd Jobs",
+    introHeadline: "The Odd Jobs",
     introDescription:
       "Not every ambitious idea fits into a conventional service category. Bring us the unusual brief, experimental concept or unexpected challenge. We'll find a creative way to make it happen.",
     tagline: "For the ideas that don't fit inside a service category.",
@@ -112,8 +112,8 @@ const SERVICE_CARD_COPY: Record<
     glowColor: "#FFF3DF",
   },
   "business-systems": {
-    headline: "BUSINESS SYSTEMS",
-    introHeadline: "MAKE YOUR BUSINESS WORK AS ONE.",
+    headline: "Business Systems",
+    introHeadline: "Business Systems",
     introDescription:
       "When your tools don't communicate, your team ends up doing the connecting manually. We bring your business systems together to simplify operations and make everyday work more organised.",
     tagline: "Bring your tools, teams and processes together.",
@@ -130,8 +130,8 @@ const SERVICE_CARD_COPY: Record<
     glowColor: "#FFF3DF",
   },
   "mobile-app-development": {
-    headline: "MOBILE APP DEVELOPMENT",
-    introHeadline: "PUT YOUR NEXT BIG IDEA IN PEOPLE'S HANDS.",
+    headline: "Mobile App Development",
+    introHeadline: "Mobile App Development",
     introDescription:
       "When your product needs more than a website, a dedicated mobile experience can bring it closer to your customers. We turn product ideas into intuitive applications built around real user needs.",
     tagline: "Take your product from an idea to someone's everyday screen.",

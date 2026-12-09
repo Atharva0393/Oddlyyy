@@ -63,6 +63,8 @@ function measure(
 
 export type TiltedGridImage = {
   src: string;
+  /** Optional project title rendered on the tile. */
+  title?: string;
   /** Only used if you drop the decorative treatment; the band is aria-hidden. */
   alt?: string;
 };
@@ -251,6 +253,15 @@ export function TiltedGridHero({
                   ) : null}
                 </div>
               ))}
+              {img?.title ? (
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-full pt-2.5 text-center"
+                >
+                  <span className="font-primary text-xs sm:text-sm font-semibold tracking-[0.02em] text-[#480B20] whitespace-nowrap">
+                    {img.title}
+                  </span>
+                </div>
+              ) : null}
             </div>
           );
         })}

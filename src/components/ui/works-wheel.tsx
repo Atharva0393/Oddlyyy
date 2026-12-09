@@ -274,7 +274,7 @@ export function WorksWheel({
     >
       {/* TOP: Prominent Service Card Title + Subtle Explore Link */}
       <span className="flex items-start justify-between gap-4">
-        <h3 className="font-display text-[26px] sm:text-[30px] lg:text-[32px] uppercase tracking-[-0.02em] leading-[0.98] text-[#FFF3DF]">
+        <h3 className="font-display text-[22px] sm:text-[26px] lg:text-[28px] uppercase tracking-[-0.02em] leading-[0.98] text-[#FFF3DF] [text-wrap:balance]">
           {item.title}
         </h3>
         {action && item.href ? (
@@ -325,7 +325,7 @@ export function WorksWheel({
           <div key={`mobile-${item.title}`} className="space-y-5">
             <div className="space-y-3">
               {item.introHeadline ? (
-                <h2 className="font-display text-[clamp(2.25rem,9vw,3.25rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#D90832]">
+                <h2 className="font-display text-[clamp(2.1rem,8.5vw,3.15rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#D90832] whitespace-pre-line [text-wrap:balance]">
                   {item.introHeadline}
                 </h2>
               ) : null}
@@ -471,7 +471,7 @@ export function WorksWheel({
         className="pointer-events-none hidden md:block absolute top-1/2 left-[4.5%] lg:left-[5%] w-[43%] lg:w-[44%] max-w-[580px] -translate-y-1/2 opacity-0"
       >
         {activeItem?.introHeadline ? (
-          <p className="font-display text-[clamp(2.5rem,4.7vw,4.75rem)] uppercase tracking-[-0.02em] leading-[0.9] text-[#D90832]">
+          <p className="font-display text-[clamp(2.2rem,4.1vw,4.25rem)] uppercase tracking-[-0.02em] leading-[0.94] text-[#D90832] whitespace-pre-line [text-wrap:balance]">
             {activeItem.introHeadline}
           </p>
         ) : null}

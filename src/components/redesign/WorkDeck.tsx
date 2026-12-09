@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
   TiltedGridHero,
@@ -12,56 +11,25 @@ import ShinyButton from "@/components/ui/shiny-button";
 const WORK_BAND_IMAGES: TiltedGridImage[] = [
   {
     src: "/images/projects/the-chess-project-cover.png",
+    title: "The Chess Project",
     alt: "The Chess Project flagship platform",
   },
   {
     src: "/images/projects/meraki-designs-cover.webp",
+    title: "Meraki Designs",
     alt: "Meraki Designs architectural showcase",
   },
   {
     src: "/images/projects/chicago-yachts-cover.png",
+    title: "Chicago Yachts",
     alt: "Chicago Yachts charter platform",
   },
   {
     src: "/images/projects/payzero-cover.png",
+    title: "Payzero",
     alt: "Payzero solar energy website",
   },
-  {
-    src: "/images/projects/meraki-designs-interior.webp",
-    alt: "Meraki Designs interior architecture detail",
-  },
-  {
-    src: "/images/projects/chicago-yachts-lake.png",
-    alt: "Chicago Yachts Lake Michigan fleet",
-  },
-  {
-    src: "/images/projects/chicago-yachts-river.png",
-    alt: "Chicago Yachts Chicago River charter",
-  },
 ];
-
-const FEATURED_PROJECTS = [
-  {
-    title: "The Chess Project",
-    category: "EdTech Platform",
-    href: "/work/the-chess-project",
-  },
-  {
-    title: "Meraki Designs",
-    category: "Editorial Architecture",
-    href: "/work/meraki-designs",
-  },
-  {
-    title: "Chicago Yachts",
-    category: "Charter Booking Engine",
-    href: "/work/chicago-yachts",
-  },
-  {
-    title: "Payzero",
-    category: "Solar EPC Web",
-    href: "/work/payzero",
-  },
-] as const;
 
 /**
  * Curved 3D cylindrical showcase for the flagship Oddlyyy case studies.
@@ -98,21 +66,8 @@ export function WorkDeck() {
               </h2>
             </div>
 
-            {/* Bottom Project Quick Links & Work CTA */}
-            <div className="flex w-full max-w-4xl flex-col items-center gap-4">
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {FEATURED_PROJECTS.map((proj) => (
-                  <Link
-                    key={proj.href}
-                    href={proj.href}
-                    className="group inline-flex items-center gap-2 rounded-full border border-[#480B20]/18 bg-[#FFFDF9]/90 px-3.5 py-1.5 text-xs font-medium text-[#480B20] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D90832] hover:bg-[#D90832] hover:text-[#FFF3DF]"
-                  >
-                    <span>{proj.title}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 opacity-70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                  </Link>
-                ))}
-              </div>
-
+            {/* Bottom Work CTA */}
+            <div className="flex w-full max-w-4xl flex-col items-center">
               <ShinyButton href="/work" variant="blue" size="sm">
                 <span>Explore All Work</span>
                 <ArrowUpRight className="h-4 w-4 text-[#FFF3DF]" />

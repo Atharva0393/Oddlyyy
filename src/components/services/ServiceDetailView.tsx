@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { WebDevCapabilityIndex } from "@/components/services/WebDevCapabilityIndex";
 import {
   Globe,
   ShoppingBag,
@@ -264,6 +265,12 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
       {/* ------------------------------------------------------------------ */}
       {/* SECTION B : WHAT WE CAN BUILD / DELIVERABLES                       */}
       {/* ------------------------------------------------------------------ */}
+      {service.slug === "digital-platforms" ? (
+        <WebDevCapabilityIndex
+          subtitle={service.deliverablesSectionSubtitle}
+          deliverables={service.deliverables}
+        />
+      ) : (
       <section id="what-we-build" className="py-16 sm:py-24 border-b border-ink/10 scroll-mt-24">
         <SectionContainer>
           <div className="max-w-2xl mb-12 sm:mb-16 space-y-2.5">
@@ -341,6 +348,7 @@ export const ServiceDetailView: React.FC<ServiceDetailViewProps> = ({
           </div>
         </SectionContainer>
       </section>
+      )}
 
       {/* ------------------------------------------------------------------ */}
       {/* SECTION C : HOW WE WORK (STUDIO NOTICE BOARD PINNED PROCESS)       */}

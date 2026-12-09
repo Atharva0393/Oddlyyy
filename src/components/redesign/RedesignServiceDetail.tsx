@@ -19,6 +19,7 @@ import {
 } from "@/components/motion";
 import { InnerClosingCta } from "./InnerClosingCta";
 import HowItWorks from "@/components/ui/how-it-works";
+import { ServiceEditorialHero } from "@/components/services/ServiceEditorialHero";
 
 export interface RedesignServiceDetailProps {
   service: ServiceDetailConfig;
@@ -169,72 +170,8 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
 
   return (
     <div ref={pageRef} className="bg-transparent text-[#480B20]">
-      {/* 1. DISCIPLINE-TAILORED HERO */}
-      <section className="px-3 sm:px-5 pt-2 pb-10">
-        <div
-          className={`relative mx-auto max-w-[1440px] overflow-hidden rounded-[28px] border border-[#480B20]/20 px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 shadow-[0_24px_70px_rgba(72, 11, 32,0.12)] ${theme.heroGradient}`}
-        >
-          <div
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "linear-gradient(to bottom, rgba(72, 11, 32,0.12) 1px, transparent 1px)",
-              backgroundSize: "100% 36px",
-            }}
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-[#480B20]/25 bg-[#FFF3DF]/85 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[#480B20] transition-colors hover:bg-[#D90832] hover:text-[#FFF3DF]"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>All Services</span>
-              </Link>
-
-              {theme.experimentalCards && (
-                <span className="rounded-full border border-[#480B20] bg-[#FFC19D] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#480B20] -rotate-2">
-                  EXPERIMENTAL SANDBOX
-                </span>
-              )}
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-8">
-                <h1 className="font-display text-[clamp(2.75rem,5.5vw,5rem)] uppercase tracking-[-0.02em] leading-[0.92] text-[#480B20]">
-                  <SplitText text={service.name} immediate stagger={0.04} />
-                </h1>
-                <p
-                  style={{ color: theme.accentHex }}
-                  className="mt-4 font-serif text-xl italic sm:text-2xl"
-                >
-                  {service.tagline}
-                </p>
-              </div>
-
-              <div className="lg:col-span-4 lg:flex lg:justify-end">
-                <Magnetic strength={0.18}>
-                  <Link
-                    href={`/contact?service=${service.slug}`}
-                    className="inline-flex items-center gap-2.5 rounded-full bg-[#D90832] px-7 py-4 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#FFF3DF] shadow-[4px_4px_0px_#480B20] transition-transform hover:-translate-y-0.5"
-                  >
-                    <span>
-                      {service.primaryCtaLabel.replace("↗", "").trim()}
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#FFF3DF]" />
-                  </Link>
-                </Magnetic>
-              </div>
-            </div>
-
-            <p className="mt-6 max-w-3xl text-[17px] leading-[1.6] text-[#480B20]/90 sm:text-[19px]">
-              {service.introDescription}
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* 1. EDITORIAL SPLIT HERO (PER-DISCIPLINE VISUALS) */}
+      <ServiceEditorialHero service={service} />
 
       {/* 3. PROBLEMS WE SOLVE (MERINO EDITORIAL CONTRAST BAND) */}
       {problemsSolved.length > 0 && (
@@ -267,49 +204,56 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
 
       {/* 4. WHAT WE DELIVER */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="mb-10 max-w-3xl">
-          <h2 className="font-display text-[clamp(2.25rem,4.2vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#480B20]">
-            {service.deliverablesSectionTitle || "What we deliver"}
-          </h2>
-          {service.deliverablesSectionSubtitle && (
-            <p className="mt-3 text-[17px] leading-[1.6] text-[#480B20]/85 sm:text-[18px]">
-              {service.deliverablesSectionSubtitle}
-            </p>
-          )}
-        </div>
-
-        <div
-          data-deliverables-grid
-          className={`grid grid-cols-1 gap-5 ${theme.deliverablesCols}`}
-        >
-          {service.deliverables.map((item, idx) => (
-            <div
-              key={item.title}
-              data-deliverable-card
-              className={`rounded-[22px] border p-6 transition-all ${
-                theme.experimentalCards
-                  ? idx % 2 === 0
-                    ? "border-[#480B20]/25 bg-[#FFC19D] text-[#480B20] lg:-rotate-1 hover:rotate-0"
-                    : "border-[#480B20]/25 bg-[#FFF3DF] text-[#480B20] lg:rotate-1 hover:rotate-0"
-                  : "border-[#480B20]/15 bg-[#FFF3DF] text-[#480B20] hover:border-[#480B20]/45"
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold text-[#480B20]">
-                  {idx + 1}
-                </span>
-                <Check className="h-4 w-4 text-[#480B20]" />
-              </div>
-              <h3 className="mt-4 font-sans text-[22px] font-bold text-[#480B20]">
-                {item.title}
-              </h3>
-              <p className="mt-2.5 text-[15px] leading-[1.6] text-[#480B20]/85 sm:text-[16px]">
-                {item.description}
+          <div className="mb-10 max-w-3xl">
+            <h2 className="font-display text-[clamp(2.25rem,4.2vw,3.5rem)] uppercase tracking-[-0.02em] leading-[0.95] text-[#480B20]">
+              {service.deliverablesSectionTitle || "What we deliver"}
+            </h2>
+            {service.deliverablesSectionSubtitle && (
+              <p className="mt-3 text-[17px] leading-[1.6] text-[#480B20]/85 sm:text-[18px]">
+                {service.deliverablesSectionSubtitle}
               </p>
-            </div>
-          ))}
-        </div>
-      </section>
+            )}
+          </div>
+
+          <div
+            data-deliverables-grid
+            className={`grid grid-cols-1 gap-5 ${theme.deliverablesCols}`}
+          >
+            {service.deliverables.map((item, idx) => (
+              <div
+                key={item.title}
+                data-deliverable-card
+                style={{
+                  backgroundImage: [
+                    "radial-gradient(ellipse 75% 65% at 22% 16%, rgba(240, 20, 61, 0.42) 0%, rgba(240, 20, 61, 0.14) 40%, transparent 72%)",
+                    "radial-gradient(ellipse 70% 70% at 88% 92%, rgba(128, 4, 30, 0.34) 0%, transparent 65%)",
+                    "linear-gradient(142deg, #DF0B37 0%, #D90832 38%, #BE072F 76%, #A7072B 100%)",
+                  ].join(", "),
+                }}
+                className={`rounded-[24px] border border-[#D90832]/40 p-6 sm:p-7 text-[#FFF3DF] shadow-[0_18px_48px_-12px_rgba(72,11,32,0.26)] transition-all duration-300 hover:border-[#FFF3DF]/45 hover:-translate-y-0.5 hover:brightness-[1.03] hover:shadow-[0_24px_56px_-12px_rgba(72,11,32,0.34)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${
+                  theme.experimentalCards
+                    ? idx % 2 === 0
+                      ? "lg:-rotate-1 hover:rotate-0"
+                      : "lg:rotate-1 hover:rotate-0"
+                    : ""
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-[#FFF3DF]/80">
+                    {idx + 1}
+                  </span>
+                  <Check className="h-4 w-4 text-[#FFF3DF]" />
+                </div>
+                <h3 className="mt-4 font-sans text-[22px] font-bold text-[#FFF3DF]">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-[15px] leading-[1.6] text-[#FFF3DF]/90 sm:text-[16px]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
 
       {/* 5. OUR PROCESS */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -482,7 +426,7 @@ export const RedesignServiceDetail: React.FC<RedesignServiceDetailProps> = ({
           )
         }
         description={service.ctaDescription}
-        primaryLabel={service.ctaButtonLabel}
+        primaryLabel={service.ctaButtonLabel.replace(/↗/g, "").trim()}
         primaryHref={`/contact?service=${service.slug}`}
         secondaryLabel={service.slug === "the-odd-jobs" ? undefined : "View all services"}
         secondaryHref={service.slug === "the-odd-jobs" ? undefined : "/services"}

@@ -282,7 +282,7 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     ctaHighlightWord: "better.",
     ctaDescription:
       "Let's replace manual processes with intelligent workflows, AI-powered tools, and connected systems that keep your business moving without the constant busywork.",
-    ctaButtonLabel: "Let's Automate It ↗",
+    ctaButtonLabel: "Let's Automate It",
   },
 
   // 03 : Branding & Creative Studio
@@ -593,7 +593,7 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     ctaHighlightWord: "business.",
     ctaDescription:
       "Behind every efficient business is technology that works together. Let's build custom applications, API integrations, and reliable data pipelines that eliminate operational silos.",
-    ctaButtonLabel: "Connect Your Systems ↗",
+    ctaButtonLabel: "Connect Your Systems",
   },
 
   // 06 : Mobile App Development
@@ -696,7 +696,7 @@ export const serviceDetailsData: Record<string, ServiceDetailConfig> = {
     ctaHighlightWord: "delightful.",
     ctaDescription:
       "Let's design and engineer an application that feels tactile, fast, and worthy of a permanent spot on your users' home screens.",
-    ctaButtonLabel: "Let's Build Your App ↗",
+    ctaButtonLabel: "Let's Build Your App",
   },
 
   // 07 / Fallback : The Odd Jobs
